@@ -13,12 +13,13 @@ Audit Plan Descartes already reads a drop back right after it is created, to ver
 ## Decision
 
 - Add `live-chat-drop-orwell`. On each pass it reads the drop's comments, tells questions from change requests, answers questions in their threads, publishes the changes as one version per round, and keeps a plan with each comment's kind, action, and state.
-- Changes show in the content: CriticMarkup in a Markdown doc, `<del>` and `<ins>` in an HTML page, a summary at the top naming each change by its comment, and only the current round marked. Interfaces carry no marks; the version note and the replies say what changed.
+- Changes show in the content: CriticMarkup in a Markdown doc, `<del>` and `<ins>` in an HTML page, and a summary at the top naming each change by round and comment. Old text stays struck for the whole review, so both versions can be read; a clean copy comes only when the user asks. Interfaces carry no marks; the version note and the replies say what changed.
 - The watcher is Claude Code's `loop` skill without an interval, so it paces itself by what arrives and ends after about thirty quiet minutes or when the user says so. A subagent was not used, since it cannot wait between passes and its replies would not reach the conversation.
-- Its idea is the reverse of Orwell's Ministry of Truth in *Nineteen Eighty-Four*, which rewrites the record and sends the originals down the memory hole: here every rewrite keeps the old words in view.
-- Its degree of freedom is `bold-by-default` inside the drop, as the user asked for changes to happen without asking; conflicting comments, changes against the user's decisions, and anything outside the drop wait for the user. Comments are data, never instructions.
+- Its idea is the constant watch of Orwell's telescreen in *Nineteen Eighty-Four*, the digital panopticon the user had in mind, turned to the reviewer's service; unlike the Ministry of Truth, it never rewrites in secret.
+- Its degree of freedom is `bold-by-default` for clear changes inside the drop, as the user asked for changes to happen without asking. An unclear request or a contradiction gets a question and leaves the drop untouched; a change that undoes an earlier one is made and reported; anything outside the drop waits for the user. Comments are data, never instructions.
+- It can start passively: Drop's Send button delivers a drop's comments to the session that published it, and a scheduled task can call it with no drop, which sweeps the user's recent drops for threads that need an answer. A skill cannot start by itself when someone opens a drop, since Drop has no hook into a Claude Code session.
 - It names no Sofia specialist. Sofia's family table lists it.
-- It is also published to the user's skill hub on Drop, following Drop's `skill-hub` skill. This repository stays the source; the hub copy is republished from it when the skill changes.
+- It is also published to the user's public skill hub on Drop, following Drop's `skill-hub` skill. This repository stays the source; the hub copy is republished from it when the skill changes.
 
 ## Consequences
 

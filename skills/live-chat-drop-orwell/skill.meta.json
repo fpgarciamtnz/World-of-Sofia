@@ -3,7 +3,7 @@
   "slug": "live-chat-drop-orwell",
   "title": "Live Chat Drop Orwell",
   "philosopher": "George Orwell",
-  "summary": "Keeps watch over a drop while a person reviews it: answers each question in its thread, makes the changes comments ask for in the next version with old text struck and new text marked, and keeps a plan of what is still open.",
+  "summary": "Keeps watch over a drop while a person reviews it: answers each question in its thread, makes the changes comments clearly ask for with the old text kept struck beside the new, and keeps a plan of what is still open.",
   "tags": [
     "drop",
     "review",
@@ -15,5 +15,5 @@
   "references": [
     "references/change-marks.md"
   ],
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

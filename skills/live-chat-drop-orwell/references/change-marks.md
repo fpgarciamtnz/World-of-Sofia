@@ -1,6 +1,6 @@
 # Change marks
 
-How to show, inside the drop, what changed since the previous version. Mark only this version's changes, and clean the previous version's marks first.
+How to show, inside the drop, what this skill changed, keeping the old text readable beside the new for the whole review.
 
 ## Markdown doc
 
@@ -14,23 +14,21 @@ Drop renders CriticMarkup in Markdown docs:
 
 Mark the smallest span that changed, a word or a phrase, rather than the whole paragraph, so the reviewer sees the difference at a glance. When most of a paragraph changed, strike the old paragraph and insert the new one after it.
 
-Open the doc with a summary of the round, replaced on each version:
+Open the doc with a summary of the review, one line per round, newest first:
 
 ```md
 > [!NOTE]
 > **Cambios en v4:** comentario 3, el plazo pasa de dos a tres semanas; comentario 5, nueva sección de riesgos; comentario 7, se quita la tabla de costes.
+> **Cambios en v3:** comentario 1, se reescribe el objetivo (deshace la decisión de v2).
 ```
 
-Write the summary in the doc's language, one clause per change with its comment number.
+Write the summary in the doc's language, one clause per change with its comment number, and say when a change undoes an earlier one.
 
-## Cleaning the previous round
+## Earlier rounds
 
-Before marking a new version, turn the previous version's marks into plain text:
+Keep earlier rounds' marks: struck text stays struck and inserted text stays marked, so the reviewer can still read every version in the doc. When text this skill already changed changes again, strike the newest text too and insert the replacement after it, keeping the order of the versions: `{--dos semanas--}{--tres semanas--}{++un mes++}`.
 
-- `{--old--}` is deleted with its words.
-- `{++new++}` keeps its words without the marks.
-- `{~~old~>new~~}` keeps only `new`.
-- The previous summary alert is replaced by this version's.
+When the user asks for a clean copy, publish one version with the marks resolved: struck words deleted, inserted words kept as plain text, and the summary removed. Drop's version history keeps the marked versions.
 
 ## Code, diagrams, and other blocks
 
@@ -38,7 +36,7 @@ CriticMarkup does not work inside fenced code or Mermaid. For code, show the cha
 
 ## Removed sections
 
-A section or a block that leaves the doc stays for one version as a struck stub where it was, such as `{--Sección «Costes» eliminada (comentario 7)--}`, so the reviewer sees where it went. The next round's cleaning removes the stub.
+A section or a block that leaves the doc stays where it was, struck, so it can still be read. When it is long, keep it folded in `::details{summary="Eliminado en v4 (comentario 7)"}` with its text struck inside.
 
 ## HTML page
 

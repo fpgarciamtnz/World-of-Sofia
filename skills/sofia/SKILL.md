@@ -37,7 +37,7 @@ Load a specialist with the Skill tool, by the name the session lists, which may 
 | Something that may not earn its cost, or a radical rebuild | `earned-presence-kondo` | Keep or remove; or what to destroy, preserve, and rebuild |
 | A message or a screen that must land with its audience | `communication-review-ciceron` | Uptake, friction, and a better version; or an attention ranking and the smallest correction |
 | An animation in code, or a prompt for one | `banco-animaciones-aristoteles` | Candidate prompts, the chosen one adapted, or a checked HTML file |
-| A drop a person is reviewing: questions to answer, changes to make | `live-chat-drop-orwell` | Answers in each thread, a new version with old text struck and new text marked, the plan of what is open |
+| A drop a person is reviewing: questions to answer, changes to make | `live-chat-drop-orwell` | Answers in each thread, a new version with the old text kept struck beside the new, the plan of what is open |
 | A PEC or academic submission against its brief and rubric | `auditar-pec` | Requirement and rubric status, reference checks, the concepts it checked |
 
 `auditar-pec` starts only when the user types `/auditar-pec`, so the Skill tool cannot load it: when a task calls for it, tell the user to type it.
