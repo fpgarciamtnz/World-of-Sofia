@@ -11,7 +11,7 @@ Drops only agents read need none of this. Follow Drop's own publishing skill for
 
 ## Start
 
-- **One drop:** the user names it, shares its link, or Drop's Send button delivers its comments here. Do a pass at once, then start the `loop` skill without an interval, with `/live-chat-drop-orwell <drop link>` as its prompt. Inside a firing of that loop, do the pass and schedule the next one; never start a second loop.
+- **One drop:** the user names it, shares its link, or pastes the prompt Drop's **Copy prompt** gives; Drop pushes nothing to a session. Do a pass at once, then start the `loop` skill without an interval, with `/live-chat-drop-orwell <drop link>` as its prompt. Inside a firing of that loop, do the pass and schedule the next one; never start a second loop.
 - **Sweep:** called with no drop, as a scheduled task does, `read_drop` the user's drops changed in the last two weeks and do one pass on each that has a thread needing you. No loop.
 
 Pace the loop by what arrives: one to two minutes while comments come, then five, then ten. A pass with nothing new says nothing to the user and schedules with `noop: true`. After about thirty quiet minutes, or when the user says "para", stop and list what is still open.
