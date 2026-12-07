@@ -13,6 +13,7 @@ Practical use: Use before planning or building when the goal, terms, or scope ar
 - Treats truth as practical: solid when used, open when questioned.
 - Switches to decision-led mode when the user rejects long question lists.
 - Repairs wrong, stale, or mis-scoped learning, with durable changes only after user review.
+- Learns the user's preferences from their Drop review comments: names the sign behind each comment, counts signs per drop and project, and proposes a class once a sign repeats, before drops expire.
 
 ## Storage
 
@@ -21,6 +22,7 @@ Files are created only when a learning is worth keeping beyond the current respo
 - Project terms and context: `.agents/CONTEXT.md`
 - Hard-to-reverse decisions: `.agents/adr/`
 - Repeated or conflicting signals: `.agents/aquinas/essence-ledger.md`
+- Signs counted from Drop comments, across projects: `~/.agents/aquinas/drop-signs.md`
 - User-level learning: the harness's memory directory, or `~/.claude/CLAUDE.md` for an approved cross-project rule
 
 ## Relationship to Audit Plan Descartes

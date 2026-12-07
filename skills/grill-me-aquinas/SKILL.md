@@ -1,6 +1,6 @@
 ---
 name: grill-me-aquinas
-description: "Clarify intent, scope, terminology, and project essence before planning or implementation. Use for fuzzy requests, preference discovery, radical redesign signals, an explicit grill-me session, or when the user says a skill learned something wrong."
+description: "Clarify intent, scope, terminology, and project essence before planning or implementation. Use for fuzzy requests, preference discovery, radical redesign signals, an explicit grill-me session, when the user says a skill learned something wrong, or to learn the user's preferences from their Drop review comments."
 ---
 
 # Grill Me Aquinas
@@ -60,6 +60,7 @@ Write as little as possible, and create files lazily, only for something worth k
 - Terms and stable context: `.agents/CONTEXT.md`.
 - Decisions that are hard to reverse, surprising without context, and trade-off based: `.agents/adr/NNNN-slug.md`.
 - Repeated or conflicting signals not ready for those files: `.agents/aquinas/essence-ledger.md`.
+- Signs counted from the user's Drop comments, across projects: `~/.agents/aquinas/drop-signs.md`.
 - User-level learning: the session's persistent memory directory, when the harness provides one. Propose a change to `~/.claude/CLAUDE.md` only for a stable cross-project rule the user approves, since that file loads in every project.
 
 Most points need no file and belong in the response or handoff.
@@ -67,6 +68,10 @@ Most points need no file and belong in the response or handoff.
 ## Relearning
 
 When the user says the skill learned wrong, acts from old memory, or ignores new corrections, restate the expected behavior, the actual behavior, and the suspected memory. Inspect the stored learning before asking, then ask one repair question with a recommended answer and propose one revision. Apply durable memory changes only after the user reviews them, because a wrong repair would persist across sessions. The failure types and revision actions are in the reference.
+
+## Learning From Drop Reviews
+
+The user's comments on drops are corrections made on real work, so they are the best evidence of their preferences, and counting them across drops supplies the repetition promotion needs. Count signs per drop, not per comment, promote only by count or an explicit working instruction, and only read Drop. Drops expire in about a month, so a sign not counted by then is lost. Read [references/drop-signs.md](references/drop-signs.md) before a sweep. When grilling or relearning, check the tally before asking, since a counted sign may already answer.
 
 ## Handoffs
 
