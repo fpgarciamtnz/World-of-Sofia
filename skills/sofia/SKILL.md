@@ -42,7 +42,7 @@ Load a specialist with the Skill tool, by the name the session lists, which may 
 
 `auditar-pec` starts only when the user types `/auditar-pec`, so the Skill tool cannot load it: when a task calls for it, tell the user to type it.
 
-Some pairings already live inside the specialists: Magallanes is audited by Descartes, Aquinas gives Descartes the essence to preserve, and Auditar PEC loads Aquinas and then Descartes. Let them run as they are written and do not load the same specialist twice for one pass.
+Some pairings already live inside the specialists: Magallanes is audited by Descartes, Aquinas gives Descartes the essence to preserve, Aquinas asks Ortega for the origin of each Drop comment it counts, and Auditar PEC loads Aquinas and then Descartes. Let them run as they are written and do not load the same specialist twice for one pass.
 
 ## Order within a phase
 

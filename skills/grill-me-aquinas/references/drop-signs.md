@@ -22,14 +22,27 @@ Give each comment one kind:
 
 Then name the sign behind it: a short phrase, in the user's words, for the preference the comment shows, such as "cut what adds nothing". Reuse an existing sign before creating one, since a preference split across two names never reaches its count. Most `change` and `question` comments concern only their drop and carry no sign; leave them out as accidents.
 
+## Finding The Origin
+
+A sign can repeat for two different reasons, and they weigh differently.
+
+- **One root, showing again.** The work stands on one mistaken belief, such as a wrong pricing model, a misread brief, or a rule in a skill, and every part built on it draws the same comment, in one drop or across many. However many comments it draws, that is one piece of evidence. It is also a finding in itself: a foundational mistake, fixed once at its root rather than once per comment.
+- **Different origins, same sign.** The sign appears in work that went wrong for unrelated reasons. This is the evidence promotion needs, because the preference held in contexts that share nothing else: a stable form across different matter, in the terms of the essence map.
+
+Find the origin with `implicit-explicit-ortega`: a comment is a crack, and Ortega locates the belief that was holding there. Ask it two questions about each comment that carries a sign: what did the work take for granted that this comment broke, and what does the user take for granted that made the break visible? The first answer is the origin; the second is the sign. Comments whose first answers match share a root. When Ortega is not installed, ask the same two questions directly.
+
+When a comment's origin is unclear, record it as unknown rather than guessing it into an existing root, since a wrong merge hides independent evidence and a wrong split invents it.
+
 ## Counting And Promoting
 
-Count drops, not comments: fourteen comments in one review are one occasion. For each sign keep the drops, the projects (a drop's folder or label, otherwise its subject), the first and last date seen, and one to three quotes with their drop.
+Count origins, not comments or drops. Fourteen comments on one root are one occasion, and two unrelated mistakes in one drop are two. For each sign keep its origins, each with the drops where it appeared, the projects (a drop's folder or label, otherwise its subject), the first and last date seen, and one to three quotes with their drop.
 
-- In one drop: case evidence, one line in the tally.
-- In two or more drops: a clustered candidate, classed `habit` or `potency`.
-- In two or more projects, or a working instruction seen twice: propose it as user learning.
+- One origin: case evidence, one line in the tally.
+- Two or more independent origins: a clustered candidate, classed `habit` or `potency`.
+- Independent origins in two or more projects, or a working instruction seen twice: propose it as user learning.
 - `law` only when the user states it.
+
+A root that keeps appearing is reported separately, as a repair to whatever it came from, such as a skill, a project's context, or a plan, and not as a preference.
 
 One comment is enough for a candidate when it is an explicit working instruction or contradicts a skill's written instruction. Comments show dislikes better than likes, because silence is not approval, so a sign built only from approvals stays a candidate. When a newer comment contradicts a sign, the newer one wins, and the sign drops back to `potency`.
 
@@ -41,7 +54,8 @@ Keep it in `~/.agents/aquinas/drop-signs.md`, at user level because one person's
 sign: "cut what adds nothing"
 kind: rejection
 class: habit
-drops: 4
+origins:
+  - { root: "", drops: [""] }
 projects: 2
 first_seen: ""
 last_seen: ""
@@ -54,6 +68,6 @@ proposed: ""
 
 ## Output
 
-Show the signs that are new or that crossed a threshold first, each with its counts, quotes, proposed class, and where it would go: the session's memory, a project's `.agents/CONTEXT.md`, or a revision to a skill whose instruction it contradicts, which is a Relearning repair rather than memory. Store durable learning only after the user reviews it. A sweep at least every two weeks loses nothing to expiry; offer to schedule one when none exists.
+Show the signs that are new or that crossed a threshold first, then the roots that keep appearing. Give each sign its origins, quotes, proposed class, and where it would go: the session's memory, a project's `.agents/CONTEXT.md`, or a revision to a skill whose instruction it contradicts, which is a Relearning repair rather than memory. Store durable learning only after the user reviews it. A sweep at least every two weeks loses nothing to expiry; offer to schedule one when none exists.
 
-The sweep is finished when every comment of the user's in reach is counted or deliberately left out, the tally is saved, and every sign that crossed a threshold is in front of the user with its proposed class.
+The sweep is finished when every comment of the user's in reach is counted or deliberately left out, each counted one has an origin or is marked unknown, the tally is saved, and every sign that crossed a threshold is in front of the user with its proposed class.

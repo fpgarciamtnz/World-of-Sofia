@@ -13,7 +13,7 @@ Practical use: Use before planning or building when the goal, terms, or scope ar
 - Treats truth as practical: solid when used, open when questioned.
 - Switches to decision-led mode when the user rejects long question lists.
 - Repairs wrong, stale, or mis-scoped learning, with durable changes only after user review.
-- Learns the user's preferences from their Drop review comments: names the sign behind each comment, counts signs per drop and project, and proposes a class once a sign repeats, before drops expire.
+- Learns the user's preferences from their Drop review comments: names the sign behind each comment, finds its origin with Implicit Explicit Ortega, counts a sign once per independent origin, and proposes a class once it repeats from different origins. A root mistake that keeps drawing the same comment is reported as a repair, not as a preference.
 
 ## Storage
 

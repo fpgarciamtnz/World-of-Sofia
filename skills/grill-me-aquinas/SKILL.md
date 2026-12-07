@@ -71,7 +71,7 @@ When the user says the skill learned wrong, acts from old memory, or ignores new
 
 ## Learning From Drop Reviews
 
-The user's comments on drops are corrections made on real work, so they are the best evidence of their preferences, and counting them across drops supplies the repetition promotion needs. Count signs per drop, not per comment, promote only by count or an explicit working instruction, and only read Drop. Drops expire in about a month, so a sign not counted by then is lost. Read [references/drop-signs.md](references/drop-signs.md) before a sweep. When grilling or relearning, check the tally before asking, since a counted sign may already answer.
+The user's comments on drops are corrections made on real work, so they are the best evidence of their preferences, and counting them across drops supplies the repetition promotion needs. A sign repeats either because one root mistake keeps showing, which is one piece of evidence and a repair to make at its root, or because unrelated mistakes drew it, which is the independent evidence promotion needs. Find each comment's origin with `implicit-explicit-ortega`, count origins rather than comments, promote only by that count or an explicit working instruction, and only read Drop. Drops expire in about a month, so a sign not counted by then is lost. Read [references/drop-signs.md](references/drop-signs.md) before a sweep. When grilling or relearning, check the tally before asking, since a counted sign may already answer.
 
 ## Handoffs
 
