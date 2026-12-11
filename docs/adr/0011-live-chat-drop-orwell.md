@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted, 2026-12-01. Adds a skill to the family Sofia coordinates.
+Accepted, 2026-12-01. Adds a skill to the family Sofia coordinates. Its watcher, sweep, triage, plan, and change marks are superseded by [ADR 0013](0013-orwell-answers-in-chat.md).
 
 ## Context
 

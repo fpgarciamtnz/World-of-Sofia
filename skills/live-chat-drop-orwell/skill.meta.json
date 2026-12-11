@@ -3,7 +3,7 @@
   "slug": "live-chat-drop-orwell",
   "title": "Live Chat Drop Orwell",
   "philosopher": "George Orwell",
-  "summary": "Keeps watch over a drop while a person reviews it: answers each question in its thread, makes the changes comments clearly ask for with the old text kept struck beside the new, and keeps a plan of what is still open.",
+  "summary": "Answers a drop's review in the chat: short answers stay in the thread, long answers and options go to the chat instead, with a one-line pointer in the thread, woken by Drop's own watch.",
   "tags": [
     "drop",
     "review",
@@ -12,8 +12,6 @@
   "status": "alpha",
   "sourceRepo": "https://github.com/fpgarciamtnz/World-of-Sofia/tree/main/skills/live-chat-drop-orwell",
   "installCommand": "npx skills add fpgarciamtnz/World-of-Sofia --skill live-chat-drop-orwell",
-  "references": [
-    "references/change-marks.md"
-  ],
-  "version": "0.3.1"
+  "references": [],
+  "version": "0.4.0"
 }
