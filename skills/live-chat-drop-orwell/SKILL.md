@@ -7,11 +7,7 @@ description: "Answer a drop's review in this chat, not in its threads, whenever 
 
 Orwell's telescreen receives and transmits on the same screen. Drop's watch is the receiving half: it wakes you when the reviewer comments. This skill adds the transmitting half: an answer too long or too wide for a thread comes to this chat instead, because the user does not want to read long answers as replies under a comment.
 
-Everything else is Drop's. Follow its tools guide for replies, versions, suggestions, and resolving.
-
-## Watch
-
-Start Drop's watch as the `how` in the `watch` field of `publish` and `reply` says. For a drop that is not yours, the watch prompt mints one. When it wakes you, `read_drop`, answer what needs you, and watch again with the newest URL a `reply` or `publish` returned. Stop on 410, or when the user says "para".
+Everything else is Drop's: its watch decides when you look, and its tools guide says how to reply, publish, and resolve. Do none of that work a second time. Never poll, loop, schedule, or re-read the drop on your own, and add no step the watch already does: each one spends tokens for nothing. Orwell only decides where an answer goes.
 
 ## Where each answer goes
 

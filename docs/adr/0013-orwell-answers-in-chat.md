@@ -12,7 +12,7 @@ Compared with that, Orwell 0.3 repeated most of it with a weaker watch: a `loop`
 
 ## Decision
 
-- Orwell watches with Drop's watch, as its `how` says, and stops on 410 or when the user says so.
+- Orwell does nothing Drop's watch does, and does not restate it: it never polls, loops, schedules, or re-reads the drop on its own. The user's first concern is tokens, and a second watcher, or a step the watch already does, spends them for nothing. (Amended the same day: 0.4.0 still told the agent to start the watch and re-read the drop after each wake-up, repeating the watch prompt.)
 - A short answer goes in its thread. A long answer, or one with options, goes in the chat and not in the thread, opening with the comment's number and words; options sit side by side, in a table where they compare, with the one Orwell would pick, and the user chooses in the chat. The thread gets one line pointing to the session that `reply` links when `agent` carries it, so it does not look unanswered.
 - An answer the user gives in the chat counts as their reply in the thread; Orwell acts on it in the drop and notes the decision there in one line.
 - Removed: the `loop` watcher and its pacing, the scheduled sweep, the triage of comments into kinds, the plan, the change marks and `references/change-marks.md`, and the limits section. Drop's guide covers what each did, or the user no longer wants it.

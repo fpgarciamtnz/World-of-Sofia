@@ -13,5 +13,5 @@
   "sourceRepo": "https://github.com/fpgarciamtnz/World-of-Sofia/tree/main/skills/live-chat-drop-orwell",
   "installCommand": "npx skills add fpgarciamtnz/World-of-Sofia --skill live-chat-drop-orwell",
   "references": [],
-  "version": "0.4.0"
+  "version": "0.4.1"
 }
