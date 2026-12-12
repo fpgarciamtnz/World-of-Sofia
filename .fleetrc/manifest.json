@@ -1,0 +1,17 @@
+{
+  "$schema": "https://unpkg.com/fleetrc@0.2.0/schema.json",
+  "agents": ["claude-code", "codex"],
+  "sources": [
+    {
+      "id": "sofia",
+      "git": "fpgarciamtnz/World-of-Sofia",
+      "path": "~/Desktop/World-of-Sofia",
+      "skills": "skills/*",
+      "instructions": {
+        "claude-code": "agents/CLAUDE.md",
+        "codex": "agents/AGENTS.md"
+      },
+      "mcp": "agents/mcp.json"
+    }
+  ]
+}
