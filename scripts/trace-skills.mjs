@@ -2,16 +2,25 @@
 // session logs, and print where they landed. Reads only; writes nothing.
 //
 //   npm run trace -- [--since 2026-12-01] [--skill slug] [--misses 10] [--json]
+//                    [--judge [--judge-model sonnet]] [--html report.html]
+//
+// --judge asks a model, headless and without tools, to read each flagged run and
+// say whether the miss is real; verdicts are cached in ~/.cache/sofia-tracers.
+// --html writes a self-contained visual report.
 //
 // A skill's expectations live in its own skill.meta.json under "tracers", which
 // the model never loads, or in ~/.agents/tracers.json for skills from elsewhere.
 
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { homedir } from "node:os";
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { homedir, hostname, tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
+import { applyVerdict, diagnose } from "./lib/trace-doctor.mjs";
+import { judgeAll, judgeKey, verdictSchema } from "./lib/trace-judge.mjs";
+import { renderReport, runsPerWeek } from "./lib/trace-report.mjs";
 import { flashTurn, fromScratchFolder, looksLikeCorrection, misses, parseClaudeSession, parseCodexSession, summarize } from "./lib/tracers.mjs";
 
 const home = homedir();
@@ -20,7 +29,10 @@ const { values: options } = parseArgs({
     since: { type: "string" },
     skill: { type: "string" },
     misses: { type: "string", default: "10" },
-    json: { type: "boolean", default: false }
+    json: { type: "boolean", default: false },
+    judge: { type: "boolean", default: false },
+    "judge-model": { type: "string", default: "sonnet" },
+    html: { type: "string" }
   }
 });
 
@@ -131,8 +143,70 @@ const missed = selected
   .map((flash) => ({ ...flash, misses: misses(flash) }))
   .filter((flash) => flash.misses.length > 0);
 
+// Verdicts from earlier runs stay valid: a run's logs do not change.
+const cacheDir = join(home, ".cache", "sofia-tracers");
+const cacheFile = join(cacheDir, "verdicts.json");
+const verdictCache = readJson(cacheFile) ?? {};
+let judgeSummary = null;
+if (options.judge) {
+  const model = options["judge-model"];
+  // The judge runs from a scratch folder, so even a stray log of it is left out as a test.
+  const judgeDir = join(tmpdir(), "claude", "sofia-tracer-judge");
+  mkdirSync(judgeDir, { recursive: true });
+  const run = async (prompt) => {
+    const result = spawnSync(
+      "claude",
+      ["-p", "--model", model, "--tools", "", "--setting-sources", "", "--strict-mcp-config", "--no-session-persistence", "--disable-slash-commands",
+        "--output-format", "json", "--json-schema", JSON.stringify(verdictSchema)],
+      { input: prompt, cwd: judgeDir, encoding: "utf8", maxBuffer: 32 * 1024 * 1024, timeout: 300_000 }
+    );
+    if (result.error) throw result.error;
+    const out = parseJson(result.stdout);
+    if (!out || out.is_error) throw new Error(out?.result ?? (result.stderr || "no output").slice(0, 300));
+    return out.structured_output;
+  };
+  const pending = missed.filter((flash) => !verdictCache[judgeKey(flash)]);
+  if (pending.length > 0 && !options.json) console.error(`Judging ${pending.length} flagged runs with ${model}…`);
+  const { judged, failures } = await judgeAll(missed, { cache: verdictCache, run });
+  mkdirSync(cacheDir, { recursive: true });
+  writeFileSync(cacheFile, JSON.stringify(verdictCache, null, 2));
+  for (const failure of failures) console.error(`  could not judge ${failure.key}: ${failure.error}`);
+  judgeSummary = { model, judged, failures: failures.length };
+}
+const verdictOf = (flash) => verdictCache[judgeKey(flash)] ?? null;
+const findings = diagnose({ flashes: selected, idle, verdictOf });
+const judgedCount = missed.filter(verdictOf).length;
+// The table and the page count runs as judged; without verdicts this is the raw count.
+const judgedRows = summarize(selected.map((flash) => applyVerdict(flash, verdictOf(flash))));
+const judgeNote = judgedCount > 0 ? { model: judgeSummary?.model ?? "a model", judged: judgedCount, unjudged: missed.length - judgedCount, failures: judgeSummary?.failures ?? 0 } : null;
+
+if (options.html) {
+  const times = selected.map((flash) => flash.at).filter(Boolean).sort();
+  writeFileSync(
+    options.html,
+    renderReport({
+      machine: hostname(),
+      generatedAt: new Date().toISOString(),
+      period: { from: options.since ?? times[0], to: times.at(-1) },
+      runs: selected.length,
+      sessions: new Set(selected.map((flash) => flash.session)).size,
+      tests: tests.length,
+      installed: installed.size,
+      rows: judgedRows,
+      idle,
+      findings,
+      specs: Object.keys(specs),
+      weeks: runsPerWeek(selected),
+      judge: judgeNote
+    })
+  );
+  if (!options.json) console.error(`Wrote ${options.html}`);
+}
+
 if (options.json) {
-  console.log(JSON.stringify({ rows, missed, idle, specs: Object.keys(specs), testRuns: tests.length }, null, 2));
+  // The reply and skill text are for the judge; the JSON stays small.
+  const lean = (flash) => ({ ...flash, reply: undefined, body: undefined, verdict: verdictOf(flash) });
+  console.log(JSON.stringify({ rows, missed: missed.map(lean), idle, findings, specs: Object.keys(specs), testRuns: tests.length }, null, 2));
   process.exit(0);
 }
 
@@ -145,7 +219,7 @@ function oneLine(text, width) {
   return flat.length > width ? `${flat.slice(0, width - 1)}…` : flat;
 }
 
-const table = rows.map((row) => ({
+const table = judgedRows.map((row) => ({
   skill: row.onDisk === false ? `${row.slug} (?)` : row.slug,
   fired: String(row.fired),
   "slash/model/read": `${row.how.slash}/${row.how.model}/${row.how.read}`,

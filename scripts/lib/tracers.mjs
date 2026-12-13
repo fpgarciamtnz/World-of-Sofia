@@ -240,6 +240,9 @@ export function flashTurn(turn, specs, known) {
       with: withSkills,
       unasked,
       noReply,
+      // Kept for a reader who judges the run; never printed whole.
+      reply: text,
+      body: body ?? null,
       kickedBack: [...turn.steers, turn.nextPrompt].some(looksLikeCorrection),
       nextPrompt: turn.nextPrompt,
       steers: turn.steers ?? []

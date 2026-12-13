@@ -35,3 +35,12 @@ The first run on the Windows computer showed four ways the tracer misjudged runs
 - **Skips a turn that left no reply.** There is nothing for the words to land in.
 
 It also lists the skills installed in `~/.claude`, `~/.codex` and `~/.agents` that never ran. Skills that `skillOverrides` hides from the model are kept apart, because their silence is a setting, not a trigger that misses.
+
+## Revision, 2026-12-13: a judge, a doctor and a page
+
+Telling a real miss from the tracer's own mistake took opening each run by hand. Now a model does that reading, and the result is a report anyone can scan.
+
+- **`--judge`** sends each flagged run to `claude -p` with no tools, no settings, no MCP servers and no saved session, started from a scratch folder. The model gets the skill text as loaded, the prompt, the reply and the user's next words, and answers with one of five verdicts: `real`, `other-words`, `wrong-skill`, `unfinished` or `correction-elsewhere`. It adds a reason and a fix. Verdicts are cached in `~/.cache/sofia-tracers/verdicts.json`, so a run is judged once; Sonnet judged the first ten runs in about a minute. The counts use the verdicts: words said another way count as landed, and an unfinished turn is not checked.
+- **The doctor** (`scripts/lib/trace-doctor.mjs`) reports findings the way Vite Doctor does: a code, why it matters, the fix and the runs behind it. The codes are SKT0001 never loads, SKT0002 hidden and unused, SKT0003 the reply misses what the skill asks, SKT0004 ran without its partner, SKT0005 corrected right after, SKT0006 loads on prompts it is not for, and SKT0007 the tracer spec is too narrow. A miss nobody has judged counts as the skill's and says so. Vite Doctor itself is not used: its rules read JavaScript and Vue inside one project, and this evidence is session logs outside any project.
+- **`--html <file>`** writes one self-contained page: headline numbers, the findings, runs per skill and per week, the specs, and the installed skills that never ran.
+- Fixes are proposals. A skill changes only through this repository, after the change is checked.
