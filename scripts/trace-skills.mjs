@@ -3,21 +3,32 @@
 //
 //   npm run trace -- [--since 2026-12-01] [--skill slug] [--misses 10] [--json]
 //                    [--judge [--judge-model sonnet]] [--html report.html]
+//                    [--inspect [--inspect-model haiku] [--inspect-max 10]]
+//                    [--norms [--norms-model sonnet]]
 //
 // --judge asks a model, headless and without tools, to read each flagged run and
 // say whether the miss is real; verdicts are cached in ~/.cache/sofia-tracers.
+// --inspect is customs: a sample of runs (one in three, and the first of each skill
+// version) is put to the agent that ran it, in a throwaway copy of its session that
+// is never saved, and its declaration is checked against the log.
+// --norms turns the skills and instruction files this user can change into norms
+// and looks for pairs that cannot both be followed.
 // --html writes a self-contained visual report.
+// Every model call runs on the claude CLI's own login: on a subscription it spends
+// the plan's usage, not money. Each answer is cached, so a run is asked once.
 //
 // A skill's expectations live in its own skill.meta.json under "tracers", which
 // the model never loads, or in ~/.agents/tracers.json for skills from elsewhere.
 
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { homedir, hostname, tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
+import { checkDeclaration, checkPairs, declarationSchema, inspectionPrompt, normPrompt, normSchema, pairPrompt, pairSchema, sampleForInspection, textErrata } from "./lib/customs.mjs";
 import { applyVerdict, diagnose } from "./lib/trace-doctor.mjs";
 import { judgeAll, judgeKey, verdictSchema } from "./lib/trace-judge.mjs";
 import { renderReport, runsPerWeek } from "./lib/trace-report.mjs";
@@ -32,6 +43,11 @@ const { values: options } = parseArgs({
     json: { type: "boolean", default: false },
     judge: { type: "boolean", default: false },
     "judge-model": { type: "string", default: "sonnet" },
+    inspect: { type: "boolean", default: false },
+    "inspect-model": { type: "string", default: "haiku" },
+    "inspect-max": { type: "string", default: "10" },
+    norms: { type: "boolean", default: false },
+    "norms-model": { type: "string", default: "sonnet" },
     html: { type: "string" }
   }
 });
@@ -124,7 +140,7 @@ const tests = [];
 for (const { path, parse, cwd } of sessions) {
   const turns = parse(readFileSync(path, "utf8").split("\n"), known);
   for (const turn of turns) {
-    for (const flash of flashTurn(turn, specs, known)) (fromScratchFolder(cwd) ? tests : flashes).push({ ...flash, session: path });
+    for (const flash of flashTurn(turn, specs, known)) (fromScratchFolder(cwd) ? tests : flashes).push({ ...flash, session: path, cwd });
   }
 }
 
@@ -148,33 +164,162 @@ const cacheDir = join(home, ".cache", "sofia-tracers");
 const cacheFile = join(cacheDir, "verdicts.json");
 const verdictCache = readJson(cacheFile) ?? {};
 let judgeSummary = null;
+// Model calls run from a scratch folder, so even a stray log of one is left out as a test.
+const scratch = join(tmpdir(), "claude", "sofia-tracer-judge");
+// One headless call: no tools, no settings or hooks, no MCP servers, nothing saved.
+function askClaude({ prompt, model, schema, cwd = scratch, resume = null }) {
+  mkdirSync(scratch, { recursive: true });
+  const args = ["-p", "--model", model, "--tools", "", "--setting-sources", "", "--strict-mcp-config", "--no-session-persistence", "--disable-slash-commands",
+    "--output-format", "json", "--json-schema", JSON.stringify(schema)];
+  // A resumed session is forked first, so the agent's own log is never touched.
+  if (resume) args.push("--resume", resume, "--fork-session");
+  const result = spawnSync("claude", args, { input: prompt, cwd, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, timeout: 600_000 });
+  if (result.error) throw result.error;
+  const out = parseJson(result.stdout);
+  if (!out || out.is_error) throw new Error(String(out?.result ?? (result.stderr || "no output")).slice(0, 300));
+  if (!out.structured_output) throw new Error("the answer did not match the schema");
+  return out.structured_output;
+}
+const saveCache = (name, value) => {
+  mkdirSync(cacheDir, { recursive: true });
+  writeFileSync(join(cacheDir, name), JSON.stringify(value, null, 2));
+};
 if (options.judge) {
   const model = options["judge-model"];
-  // The judge runs from a scratch folder, so even a stray log of it is left out as a test.
-  const judgeDir = join(tmpdir(), "claude", "sofia-tracer-judge");
-  mkdirSync(judgeDir, { recursive: true });
-  const run = async (prompt) => {
-    const result = spawnSync(
-      "claude",
-      ["-p", "--model", model, "--tools", "", "--setting-sources", "", "--strict-mcp-config", "--no-session-persistence", "--disable-slash-commands",
-        "--output-format", "json", "--json-schema", JSON.stringify(verdictSchema)],
-      { input: prompt, cwd: judgeDir, encoding: "utf8", maxBuffer: 32 * 1024 * 1024, timeout: 300_000 }
-    );
-    if (result.error) throw result.error;
-    const out = parseJson(result.stdout);
-    if (!out || out.is_error) throw new Error(out?.result ?? (result.stderr || "no output").slice(0, 300));
-    return out.structured_output;
-  };
   const pending = missed.filter((flash) => !verdictCache[judgeKey(flash)]);
   if (pending.length > 0 && !options.json) console.error(`Judging ${pending.length} flagged runs with ${model}…`);
-  const { judged, failures } = await judgeAll(missed, { cache: verdictCache, run });
-  mkdirSync(cacheDir, { recursive: true });
-  writeFileSync(cacheFile, JSON.stringify(verdictCache, null, 2));
+  const { judged, failures } = await judgeAll(missed, { cache: verdictCache, run: async (prompt) => askClaude({ prompt, model, schema: verdictSchema }) });
+  saveCache("verdicts.json", verdictCache);
   for (const failure of failures) console.error(`  could not judge ${failure.key}: ${failure.error}`);
   judgeSummary = { model, judged, failures: failures.length };
 }
 const verdictOf = (flash) => verdictCache[judgeKey(flash)] ?? null;
-const findings = diagnose({ flashes: selected, idle, verdictOf });
+
+// Customs. Only Claude Code runs can be asked: a Codex session cannot be forked yet.
+const inspectionCache = readJson(join(cacheDir, "inspections.json")) ?? {};
+// Only skills this repository owns go through customs: the ones a finding can change.
+const repoSkills = join(dirname(fileURLToPath(import.meta.url)), "..", "skills");
+const owned = new Set((existsSync(repoSkills) ? readdirSync(repoSkills) : []).filter((slug) => existsSync(join(repoSkills, slug, "SKILL.md"))));
+const sample = sampleForInspection(selected.filter((flash) => owned.has(flash.slug)), { key: judgeKey });
+// Newest first, one skill at a time, so a small cap still reaches every skill.
+function spread(list) {
+  const queues = new Map();
+  for (const item of [...list].sort((a, b) => (b.flash.at ?? "").localeCompare(a.flash.at ?? ""))) queues.set(item.flash.slug, [...(queues.get(item.flash.slug) ?? []), item]);
+  const order = [];
+  while ([...queues.values()].some((queue) => queue.length > 0)) for (const queue of queues.values()) if (queue.length > 0) order.push(queue.shift());
+  return order;
+}
+// A turn the session later compacted is gone from the agent's context: asking it would get a guess.
+const askable = ({ flash }) => !flash.session.includes(`${join(".codex", "sessions")}`) && !flash.noReply && !flash.compactedAfter && flash.cwd && existsSync(flash.cwd);
+let customsNote = null;
+if (options.inspect) {
+  const model = options["inspect-model"];
+  const pending = spread(sample.filter(askable).filter(({ flash }) => !inspectionCache[judgeKey(flash)])).slice(0, Number(options["inspect-max"]));
+  if (pending.length > 0 && !options.json) console.error(`Customs: asking ${pending.length} runs with ${model}, in throwaway copies of their sessions…`);
+  let failed = 0;
+  for (const { flash } of pending) {
+    try {
+      const declaration = askClaude({ prompt: inspectionPrompt(flash), model, schema: declarationSchema, cwd: flash.cwd, resume: basename(flash.session, ".jsonl") });
+      inspectionCache[judgeKey(flash)] = { declaration, model, askedAt: new Date().toISOString() };
+      saveCache("inspections.json", inspectionCache);
+      if (!options.json) console.error(`  ${flash.slug} ${(flash.at ?? "").slice(0, 16)}: answered`);
+    } catch (error) {
+      failed += 1;
+      console.error(`  could not ask ${judgeKey(flash)}: ${String(error?.message ?? error)}`);
+    }
+  }
+  customsNote = { model, failed };
+}
+const inspections = sample.map(({ flash, why }) => {
+  const canAsk = askable({ flash });
+  const answer = canAsk ? inspectionCache[judgeKey(flash)] : null;
+  return { flash, why, askable: canAsk, compacted: flash.compactedAfter, declaration: answer?.declaration ?? null, model: answer?.model ?? null, check: answer ? checkDeclaration(flash, answer.declaration, { known }) : null };
+});
+
+// Errata in the text of the skills this repository owns. Exact, and free.
+const errata = [];
+const ownedSkills = [];
+for (const slug of owned) {
+  const dir = join(repoSkills, slug);
+  const skillFile = join(dir, "SKILL.md");
+  const files = new Set();
+  walk(dir, 4, (path) => files.add(path.slice(dir.length + 1).replace(/\\/g, "/")));
+  const body = readFileSync(skillFile, "utf8");
+  ownedSkills.push({ path: skillFile, level: "skill", source: slug, text: body });
+  const items = textErrata({ slug, body, files, skills: known });
+  if (items.length > 0) errata.push({ slug, items });
+}
+
+// Norms from what this user can change: their own skills, their global
+// instructions, and the instruction files of the projects their sessions ran in.
+const normsCache = readJson(join(cacheDir, "norms.json")) ?? { files: {} };
+let conflicts = [];
+let normsNote = null;
+if (options.norms) {
+  const model = options["norms-model"];
+  const files = [...ownedSkills];
+  const globalFile = join(home, ".claude", "CLAUDE.md");
+  if (existsSync(globalFile)) files.push({ path: globalFile, level: "user", source: "~/.claude/CLAUDE.md", text: readFileSync(globalFile, "utf8") });
+  const realDirs = new Set(sessions.filter((session) => session.cwd && !fromScratchFolder(session.cwd)).map((session) => session.cwd));
+  for (const dir of realDirs) {
+    for (const name of ["CLAUDE.md", "AGENTS.md"]) {
+      const path = join(dir, name);
+      if (existsSync(path)) files.push({ path, level: "project", project: dir, source: `${basename(dir)}/${name}`, text: readFileSync(path, "utf8") });
+    }
+  }
+  let failed = 0;
+  const norms = [];
+  const used = new Set();
+  for (const file of files) {
+    const hash = createHash("sha256").update(normPrompt(file)).digest("hex");
+    used.add(hash);
+    if (!normsCache.files[hash]) {
+      try {
+        if (!options.json) console.error(`  reading the rules in ${file.source}…`);
+        normsCache.files[hash] = askClaude({ prompt: normPrompt(file), model, schema: normSchema }).norms;
+        saveCache("norms.json", normsCache);
+      } catch (error) {
+        failed += 1;
+        console.error(`  could not read ${file.source}: ${String(error?.message ?? error)}`);
+        continue;
+      }
+    }
+    for (const norm of normsCache.files[hash]) norms.push({ ...norm, file: file.path, level: file.level, project: file.project ?? null, source: file.source });
+  }
+  // Rules from files that changed or went away are dropped from the cache.
+  normsCache.files = Object.fromEntries(Object.entries(normsCache.files).filter(([hash]) => used.has(hash)));
+  saveCache("norms.json", normsCache);
+  // A model proposes the pairs that may pull apart; the logic decides each one.
+  // Keyed by the whole prompt, so new rules or new instructions ask again.
+  const pairsKey = createHash("sha256").update(pairPrompt(norms)).digest("hex");
+  if (!normsCache.pairs?.[pairsKey] && norms.length > 0) {
+    try {
+      if (!options.json) console.error(`  looking for pairs among ${norms.length} rules…`);
+      normsCache.pairs = { [pairsKey]: askClaude({ prompt: pairPrompt(norms), model, schema: pairSchema }).pairs };
+      saveCache("norms.json", normsCache);
+    } catch (error) {
+      failed += 1;
+      console.error(`  could not look for pairs: ${String(error?.message ?? error)}`);
+    }
+  }
+  const proposed = normsCache.pairs?.[pairsKey] ?? [];
+  // Which files' rules can meet: instruction files always load; two skills meet when
+  // the log shows them in one turn, or both are shown to the model.
+  const seenTogether = new Set(selected.flatMap((flash) => (flash.loaded ?? []).map((other) => `${flash.slug}\0${other}`)));
+  const slugOf = (path) => (path.endsWith("SKILL.md") ? basename(dirname(path)) : null);
+  const together = (fileA, fileB) => {
+    const [a, b] = [slugOf(fileA), slugOf(fileB)];
+    if (a && overrides[a] === "off") return "never";
+    if (b && overrides[b] === "off") return "never";
+    if (a && b) return seenTogether.has(`${a}\0${b}`) ? "seen" : "possible";
+    const skill = a ?? b;
+    return skill && selected.some((flash) => flash.slug === skill) ? "seen" : "possible";
+  };
+  conflicts = checkPairs(norms, proposed, { together });
+  normsNote = { model, files: files.length, norms: norms.length, proposed: proposed.length, failed };
+}
+
+const findings = diagnose({ flashes: selected, idle, verdictOf, inspections, conflicts, errata });
 const judgedCount = missed.filter(verdictOf).length;
 // The table and the page count runs as judged; without verdicts this is the raw count.
 const judgedRows = summarize(selected.map((flash) => applyVerdict(flash, verdictOf(flash))));
@@ -197,7 +342,8 @@ if (options.html) {
       findings,
       specs: Object.keys(specs),
       weeks: runsPerWeek(selected),
-      judge: judgeNote
+      judge: judgeNote,
+      customs: { inspections, sampled: sample.length, note: customsNote, norms: normsNote, conflicts: conflicts.length, errata: errata.reduce((sum, item) => sum + item.items.length, 0) }
     })
   );
   if (!options.json) console.error(`Wrote ${options.html}`);
@@ -205,8 +351,9 @@ if (options.html) {
 
 if (options.json) {
   // The reply and skill text are for the judge; the JSON stays small.
-  const lean = (flash) => ({ ...flash, reply: undefined, body: undefined, verdict: verdictOf(flash) });
-  console.log(JSON.stringify({ rows, missed: missed.map(lean), idle, findings, specs: Object.keys(specs), testRuns: tests.length }, null, 2));
+  const lean = (flash) => ({ ...flash, reply: undefined, body: undefined, tools: undefined, verdict: verdictOf(flash) });
+  const customs = inspections.map(({ flash, why, declaration, check }) => ({ run: judgeKey(flash), why, declaration, check }));
+  console.log(JSON.stringify({ rows, missed: missed.map(lean), idle, findings, specs: Object.keys(specs), testRuns: tests.length, customs, conflicts }, null, 2));
   process.exit(0);
 }
 

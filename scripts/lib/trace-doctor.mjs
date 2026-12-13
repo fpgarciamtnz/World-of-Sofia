@@ -10,7 +10,13 @@ export const codes = {
   SKT0004: { title: "Ran without its partner", level: "act", target: "skill" },
   SKT0005: { title: "Corrected right after", level: "watch", target: "skill" },
   SKT0006: { title: "Loads on prompts it is not for", level: "act", target: "description" },
-  SKT0007: { title: "Tracer spec too narrow", level: "watch", target: "tracer" }
+  SKT0007: { title: "Tracer spec too narrow", level: "watch", target: "tracer" },
+  SKT0008: { title: "Says what the log does not show", level: "act", target: "skill" },
+  SKT0009: { title: "Misquotes its own skill", level: "watch", target: "skill" },
+  SKT0010: { title: "Admits skipping a step", level: "act", target: "skill" },
+  SKT0011: { title: "Two rules cannot both be followed", level: "act", target: "instructions" },
+  SKT0012: { title: "Rules pull apart; precedence decides", level: "watch", target: "instructions" },
+  SKT0013: { title: "Points to something that is not there", level: "act", target: "skill" }
 };
 
 const defaults = {
@@ -41,6 +47,30 @@ const defaults = {
   SKT0007: {
     why: "The reply did what the skill asks, in other words or another language, and the tracer's phrases missed it.",
     fix: "Widen the phrases under tracers.lands in skill.meta.json."
+  },
+  SKT0008: {
+    why: "Asked at customs about its run, the agent said something the log contradicts: what it loaded, read, called, or whether it worked alone.",
+    fix: "Make the step leave a trace in the log, such as a line in the reply, so the account can be checked instead of trusted."
+  },
+  SKT0009: {
+    why: "The agent quoted the skill, or its own reply, with words that are not there: it remembers the text differently from what it says.",
+    fix: "Find the step it misread and say it once, in plain words, where the work happens."
+  },
+  SKT0010: {
+    why: "At customs the agent said the skill asked for this and it did not do it.",
+    fix: "Put the step where it cannot be skipped, such as the output template or the reply's first line."
+  },
+  SKT0011: {
+    why: "One rule requires what another forbids, both can apply at once, and neither level nor a narrower condition says which wins.",
+    fix: "Change one rule so it says what it gives way to, or add the condition that keeps them apart."
+  },
+  SKT0012: {
+    why: "One rule requires what another forbids; the agent can settle it by level or by the narrower condition, but the losing rule is dead text there.",
+    fix: "Add the exception to the losing rule, so it says when it does not apply."
+  },
+  SKT0013: {
+    why: "The skill names a file or a skill that does not exist, or a name one slip away from a real one.",
+    fix: "Correct the name or the path."
   }
 };
 
@@ -87,7 +117,19 @@ export function applyVerdict(flash, verdict) {
   }
 }
 
-export function diagnose({ flashes, idle, verdictOf = () => null }) {
+// What customs found in one inspected run, as findings' evidence.
+function customsEvidence({ flash, check }) {
+  const base = { at: flash.at, session: flash.session, prompt: evidence(flash).prompt, judged: true, fix: null };
+  return {
+    SKT0008: check.contradictions.map((item) => ({ ...base, reason: `Said "${item.claim}"; ${item.log}.` })),
+    SKT0009: check.errata.map((item) => ({ ...base, reason: `Quoted ${item.where}: "${item.quote}", which is not there.` })),
+    SKT0010: check.failures.map((item) => ({ ...base, reason: `Skipped${item.verified ? " (the log agrees)" : ""}: ${item.task}. ${item.why}` }))
+  };
+}
+
+const quoteOf = (norm) => `${norm.source}: "${norm.quote}"`;
+
+export function diagnose({ flashes, idle, verdictOf = () => null, inspections = [], conflicts = [], errata = [] }) {
   const grouped = new Map();
   const add = (code, slug, item) => {
     const key = `${code}\0${slug}`;
@@ -101,6 +143,23 @@ export function diagnose({ flashes, idle, verdictOf = () => null }) {
     for (const code of codesFor(flash, verdict)) add(code, flash.slug, evidence(flash, verdict));
   }
   for (const skill of idle) add(skill.shown === "on" ? "SKT0001" : "SKT0002", skill.slug, null);
+  for (const inspection of inspections) {
+    if (!inspection.check || inspection.check.lost) continue;
+    for (const [code, items] of Object.entries(customsEvidence(inspection))) for (const item of items) add(code, inspection.flash.slug, item);
+  }
+  for (const conflict of conflicts) {
+    const pair = conflict.a.source === conflict.b.source ? `${conflict.a.source}, with itself` : [conflict.a.source, conflict.b.source].sort().join(" ↔ ");
+    const settled = conflict.winner ? ` ${conflict.winner.source} wins by ${conflict.by}.` : "";
+    add(conflict.kind === "contradiction" ? "SKT0011" : "SKT0012", pair, {
+      at: null,
+      session: null,
+      prompt: `${quoteOf(conflict.a)} ↔ ${quoteOf(conflict.b)}`,
+      reason: `Both apply when: ${conflict.witness.length > 0 ? conflict.witness.join(", ") : "always"}.${conflict.seen ? " The log shows them loaded together." : ""}${settled}`,
+      judged: true,
+      fix: null
+    });
+  }
+  for (const { slug, items } of errata) for (const item of items) add("SKT0013", slug, { at: null, session: null, prompt: item.text, reason: item.note, judged: true, fix: null });
 
   const findings = [...grouped.values()];
   for (const finding of findings) {

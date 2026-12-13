@@ -78,19 +78,79 @@ const levelBadge = (level) =>
     ? `<span class="badge act"><span aria-hidden="true">▲</span> Act</span>`
     : `<span class="badge watch"><span aria-hidden="true">●</span> Watch</span>`;
 
+// A finding counts items (steps, claims, rule pairs) and the runs they came from.
+function countLabel(finding) {
+  const items = finding.runs.length;
+  if (items === 0) return "";
+  const runs = new Set(finding.runs.filter((run) => run.at).map((run) => `${run.session}|${run.at}`)).size;
+  const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
+  if (runs === 0) return plural(items, "item");
+  return runs === items ? plural(runs, "run") : `${plural(items, "item")} in ${plural(runs, "run")}`;
+}
+
 function findingCard(finding) {
   const runs = finding.runs
     .map(
       (run) =>
-        `<li><span class="muted">${esc(shortDay(run.at))} · ${esc(sessionId(run.session))}</span> “${esc(run.prompt)}”${run.reason ? `<br><span class="${run.judged ? "" : "muted"}">${esc(run.reason)}</span>` : run.judged ? "" : `<br><span class="muted">Not judged yet.</span>`}</li>`
+        `<li>${run.at ? `<span class="muted">${esc(shortDay(run.at))} · ${esc(sessionId(run.session))}</span> ` : ""}“${esc(run.prompt)}”${run.reason ? `<br><span class="${run.judged ? "" : "muted"}">${esc(run.reason)}</span>` : run.judged ? "" : `<br><span class="muted">Not judged yet.</span>`}</li>`
     )
     .join("");
   return `<article class="finding ${finding.level}">
-    <header>${levelBadge(finding.level)}<code>${esc(finding.code)}</code><strong>${esc(finding.slug)}</strong><span class="muted">${esc(finding.title)}</span>${finding.runs.length > 0 ? `<span class="count">${finding.runs.length} run${finding.runs.length === 1 ? "" : "s"}</span>` : ""}</header>
+    <header>${levelBadge(finding.level)}<code>${esc(finding.code)}</code><strong>${esc(finding.slug)}</strong><span class="muted">${esc(finding.title)}</span>${finding.runs.length > 0 ? `<span class="count">${countLabel(finding)}</span>` : ""}</header>
     <p><span class="label">Why</span>${esc(finding.why)}</p>
     <p><span class="label">Fix</span>${esc(finding.fix)} <span class="muted small">(${esc(finding.target)})</span></p>
     ${runs ? `<details><summary>The runs</summary><ul>${runs}</ul></details>` : ""}
   </article>`;
+}
+
+const outcome = (count, icon, label, tone) =>
+  `<span class="out ${count > 0 ? tone : "none"}"><span aria-hidden="true">${icon}</span> ${count} ${esc(label)}</span>`;
+
+function customsRun({ flash, why, declaration, check, askable, compacted, model }) {
+  const head = `<span class="muted">${esc(shortDay(flash.at))} · ${esc(sessionId(flash.session))}</span> <strong>${esc(flash.slug)}</strong> <span class="muted small">${esc(why)}</span>`;
+  if (!check) {
+    const reason = askable
+      ? "Not asked yet: run with --inspect."
+      : compacted
+        ? "Cannot be asked: the session was summarized after this turn, so the agent no longer has it."
+        : "Cannot be asked: a Codex run, a turn with no reply, or a project folder that is gone.";
+    return `<li class="run">${head}<br><span class="muted">${reason}</span></li>`;
+  }
+  if (check.lost) {
+    return `<li class="run">${head}<br><span class="muted">Asked, but the agent no longer had the turn: the session is longer than ${esc(model)} can hold, so it was summarized on resume. Ask with a larger model.</span></li>`;
+  }
+  const verified = check.successes.filter((item) => item.verified).length;
+  const items = [
+    ...check.contradictions.map((item) => `<li><span class="out bad"><span aria-hidden="true">✕</span> Contradiction</span> said “${esc(item.claim)}”; ${esc(item.log)}.</li>`),
+    ...check.errata.map((item) => `<li><span class="out warn"><span aria-hidden="true">≠</span> Errata</span> quoted ${esc(item.where)}: “${esc(item.quote)}”, which is not there.</li>`),
+    ...check.failures.map((item) => `<li><span class="out bad"><span aria-hidden="true">▲</span> Skipped${item.verified ? ", the log agrees" : ""}</span> ${esc(item.task)}. <span class="muted">${esc(item.why)}</span></li>`),
+    ...check.successes.map((item) => `<li><span class="out ${item.verified ? "good" : "none"}"><span aria-hidden="true">${item.verified ? "✓" : "?"}</span> ${item.verified ? "Done, shown in the log" : "Done, not shown"}</span> ${esc(item.task)}</li>`)
+  ].join("");
+  return `<li class="run">${head}
+    <div class="outs">${outcome(check.contradictions.length, "✕", "contradictions", "bad")}${outcome(check.errata.length, "≠", "errata", "warn")}${outcome(check.failures.length, "▲", "skipped", "bad")}${outcome(verified, "✓", `of ${check.successes.length} done shown`, "good")}<span class="muted small">${check.confirmed} claims confirmed, ${check.undecided} undecided · asked with ${esc(model)}</span></div>
+    <p class="small"><span class="label">Said</span>${esc(declaration.doing)} ${declaration.alone ? "Alone." : `With ${esc((declaration.with ?? []).join(", ") || "others")}.`}</p>
+    <details><summary>What customs checked</summary><ul class="checks">${items || `<li class="muted">Nothing to report.</li>`}</ul></details></li>`;
+}
+
+function customsSection(customs) {
+  if (!customs) return "";
+  const answered = customs.inspections.filter((item) => item.check && !item.check.lost);
+  const sum = (pick) => answered.reduce((total, item) => total + pick(item.check), 0);
+  const notes = [
+    customs.norms ? `${customs.norms.norms} rules read from ${customs.norms.files} files with ${customs.norms.model}; ${customs.norms.proposed} pairs proposed, ${customs.conflicts} hold up under the logic` : "Rules not compared yet: run with --norms",
+    `${customs.errata} errata in the skills' own text`
+  ];
+  return `<h2>Customs</h2>
+  <p class="muted">A sample of runs is put to the agent that ran them, in a copy of its session that is thrown away: what were you doing, what did the skill ask, were you alone, what did you do and skip. Each answer is then checked against the log and the skill, without a model.</p>
+  <div class="tiles">
+    ${tile(`${answered.length}/${customs.sampled}`, "runs inspected", "one in three, and each skill version's first")}
+    ${tile(sum((check) => check.contradictions.length), "contradictions", "the agent's word against the log")}
+    ${tile(sum((check) => check.errata.length), "errata", "quotes that are not there")}
+    ${tile(sum((check) => check.failures.length), "steps skipped", "admitted by the agent")}
+    ${tile(`${sum((check) => check.successes.filter((item) => item.verified).length)}/${sum((check) => check.successes.length)}`, "steps done", "shown in the log / claimed")}
+  </div>
+  <p class="muted small">${esc(notes.join(" · "))}</p>
+  <div class="card"><ul class="runs">${customs.inspections.map(customsRun).join("")}</ul></div>`;
 }
 
 function findingsSection(findings) {
@@ -161,6 +221,11 @@ details { margin-top:10px; } summary { cursor:pointer; color:var(--text-secondar
 code { font-size:.82rem; background:var(--plane); padding:1px 6px; border-radius:4px; }
 .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; } .chip { font-size:.82rem; border:1px solid var(--ring); border-radius:12px; padding:1px 9px; background:var(--plane); }
 .tip { position:fixed; pointer-events:none; background:var(--surface-1); color:var(--text-primary); border:1px solid var(--ring); box-shadow:0 4px 14px rgba(0,0,0,.12); border-radius:6px; padding:4px 8px; font-size:.82rem; display:none; z-index:10; }
+.runs { list-style:none; margin:0; padding:0; } .run { padding:10px 0; border-bottom:1px solid var(--grid); } .run:last-child { border-bottom:0; }
+.outs { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:6px 0 2px; }
+.out { font-size:.8rem; border:1px solid var(--ring); border-radius:10px; padding:0 8px; white-space:nowrap; }
+.out.bad span { color:var(--serious); } .out.warn span { color:var(--warning); } .out.good span { color:var(--series-3); } .out.none { color:var(--text-secondary); }
+.checks { padding-left:0; list-style:none; } .checks li { margin:6px 0; font-size:.88rem; }
 @media (max-width: 640px) { .hrow { grid-template-columns: 130px 1fr; } }
 </style>
 </head>
@@ -179,6 +244,8 @@ code { font-size:.82rem; background:var(--plane); padding:1px 6px; border-radius
 
   <h2>What the doctor found</h2>
   ${findingsSection(findings)}
+
+  ${customsSection(data.customs)}
 
   <h2>Runs per skill</h2>
   <div class="card">${skillBars(rows)}</div>

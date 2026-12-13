@@ -80,6 +80,41 @@ describe("parseClaudeSession", () => {
     expect(turns.map((turn) => turn.prompt)).toEqual(["first", "second"]);
   });
 
+  it("keeps each tool call and what a skill file read returned, for customs", () => {
+    const [turn] = parseClaudeSession(
+      lines(
+        user([text("plan it"), skillBody("sofia")]),
+        assistant([{ type: "tool_use", id: "r1", name: "Read", input: { file_path: "C:\\x\\skills\\sofia\\references\\phases.md" } }], "tool_use"),
+        user([{ type: "tool_result", tool_use_id: "r1", content: [text("## Phase 1\nName an oracle.")] }]),
+        assistant([{ type: "tool_use", id: "b1", name: "Bash", input: { command: "ls" } }], "tool_use"),
+        assistant([text("Phase 1.")], "end_turn")
+      )
+    );
+    expect(turn.tools.map((tool) => tool.name)).toEqual(["Read", "Bash"]);
+    expect(turn.skillReads).toEqual(["## Phase 1\nName an oracle."]);
+  });
+
+  it("counts a skill only when a block opens with its folder line, not when a message quotes it", () => {
+    const [turn] = parseClaudeSession(lines(user([text('the summary says "Base directory for this skill: ..." here')])));
+    expect(turn.invocations).toEqual([]);
+  });
+
+  it("marks the turns a later compaction summarized away, and does not take the summary for a prompt", () => {
+    const turns = parseClaudeSession(
+      lines(
+        user([text("first"), skillBody("sofia")]),
+        assistant([text("done")], "end_turn"),
+        { type: "system", subtype: "compact_boundary" },
+        user([text("This session is being continued from a previous conversation.")], { isCompactSummary: true }),
+        user([text("second")])
+      )
+    );
+    expect(turns.map((turn) => [turn.prompt, Boolean(turn.compactedAfter)])).toEqual([
+      ["first", true],
+      ["second", false]
+    ]);
+  });
+
   it("falls back to the command name for an older log that has no skill body", () => {
     const turns = parseClaudeSession(lines(user("<command-name>/sofia</command-name>")), new Set(["sofia"]));
     expect(turns[0].invocations).toEqual([{ slug: "sofia", how: "slash" }]);

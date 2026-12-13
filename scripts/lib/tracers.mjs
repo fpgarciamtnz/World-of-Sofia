@@ -5,7 +5,8 @@
 const correctionPattern =
   /^(?:no\b|nope\b|wrong\b|stop\b|wait\b|that'?s not\b|not what\b|i said\b|you (?:didn'?t|forgot|missed)\b|eso no\b|no es\b|mal\b|otra vez\b|te dije\b|olvidaste\b|no hiciste\b)/i;
 
-const skillBasePattern = /Base directory for this skill:\s*(\S+)/g;
+// Only a text block that opens with it is a loaded skill; a message quoting the phrase is not.
+const skillBasePattern = /^Base directory for this skill:\s*(\S+)/;
 const commandNamePattern = /<command-name>\/?([^<\s]+)<\/command-name>/;
 const skillFilePattern = /skills\/([a-z0-9][a-z0-9_-]*)\/SKILL\.md/gi;
 
@@ -38,7 +39,9 @@ function parseLines(lines) {
 
 function newTurn(prompt, at) {
   // bodies: each skill's text as the log recorded it when loaded, by slug.
-  return { prompt, at, invocations: [], text: [], steers: [], bodies: {} };
+  // tools: every tool call, with what it touched, so a claim can be checked.
+  // skillReads: what the turn read from inside a skills folder, such as references/*.md.
+  return { prompt, at, invocations: [], text: [], steers: [], bodies: {}, tools: [], skillReads: [] };
 }
 
 function addInvocation(turn, slug, how) {
@@ -55,10 +58,16 @@ function typedText(content) {
     .trim();
 }
 
+function toolTarget(input = {}) {
+  const value = input.file_path ?? input.path ?? input.notebook_path ?? input.command ?? input.skill ?? input.subagent_type ?? input.pattern ?? input.url ?? input.query ?? "";
+  return typeof value === "string" ? value.slice(0, 400) : "";
+}
+
 function loadedSkills(content) {
   const loaded = [];
   for (const text of textBlocks(content, ["text"])) {
-    for (const match of text.matchAll(skillBasePattern)) loaded.push({ slug: lastPathPart(match[1]), body: text });
+    const match = text.match(skillBasePattern);
+    if (match) loaded.push({ slug: lastPathPart(match[1]), body: text });
   }
   return loaded;
 }
@@ -66,7 +75,7 @@ function loadedSkills(content) {
 // A real prompt is something the user typed: not a tool result, not text the
 // harness injected, such as a loaded skill body or a system reminder.
 function claudePrompt(record) {
-  if (record.type !== "user" || record.isMeta || record.isSidechain) return null;
+  if (record.type !== "user" || record.isMeta || record.isSidechain || record.isCompactSummary) return null;
   const content = record.message?.content;
   if (Array.isArray(content) && content.some((block) => block?.type === "tool_result")) return null;
   const text = typedText(content);
@@ -84,9 +93,13 @@ export function parseClaudeSession(lines, known = null) {
   let lastWasCommand = false;
   // A prompt sent while the agent is still working steers the same turn.
   let running = false;
+  // Read calls into a skills folder, by call id, to keep what they returned.
+  const skillFileReads = new Set();
 
   for (const record of parseLines(lines)) {
     if (record.isSidechain) continue;
+    // After a compaction the agent keeps only a summary of the turns before it.
+    if (record.subtype === "compact_boundary" || record.isCompactSummary) for (const earlier of turns) earlier.compactedAfter = true;
     let prompt = claudePrompt(record);
     if (prompt?.startsWith("[Request interrupted")) {
       running = false;
@@ -120,6 +133,11 @@ export function parseClaudeSession(lines, known = null) {
     if (!turn) continue;
 
     if (record.type === "user") {
+      for (const block of Array.isArray(content) ? content : []) {
+        if (block?.type !== "tool_result" || !skillFileReads.has(block.tool_use_id)) continue;
+        const read = textBlocks(block.content, ["text"]).join("\n");
+        if (read) turn.skillReads.push(read.slice(0, 60_000));
+      }
       for (const { slug, body } of loadedSkills(content)) {
         addInvocation(turn, slug, turn.command === slug ? "slash" : "model");
         turn.bodies[slug] ??= body;
@@ -134,6 +152,10 @@ export function parseClaudeSession(lines, known = null) {
     if (!Array.isArray(content)) continue;
     for (const block of content) {
       if (block?.type === "text") turn.text.push(block.text);
+      if (block?.type === "tool_use") {
+        turn.tools.push({ name: block.name, target: toolTarget(block.input) });
+        if (block.name === "Read" && /[\\/]skills[\\/]/.test(block.input?.file_path ?? "")) skillFileReads.add(block.id);
+      }
       // What the turn wrote to files is output too, such as a plan saved for a drop.
       if (block?.type === "tool_use" && ["Write", "Edit", "MultiEdit"].includes(block.name)) {
         const input = block.input ?? {};
@@ -181,6 +203,7 @@ export function parseCodexSession(lines) {
     }
     if (payload?.type === "function_call" || payload?.type === "custom_tool_call") {
       const call = String(payload.arguments ?? payload.input ?? "");
+      turn.tools.push({ name: payload.name ?? payload.type, target: call.slice(0, 400) });
       if (/apply_patch|\*\*\* (?:Add|Update) File/.test(call)) turn.text.push(call);
       for (const match of call.matchAll(skillFilePattern)) addInvocation(turn, match[1], "read");
     }
@@ -240,6 +263,12 @@ export function flashTurn(turn, specs, known) {
       with: withSkills,
       unasked,
       noReply,
+      // Every skill and tool the turn used, for checking what an agent says it did.
+      loaded: [...fired],
+      tools: turn.tools ?? [],
+      turnBodies: turn.bodies ?? {},
+      skillReads: turn.skillReads ?? [],
+      compactedAfter: Boolean(turn.compactedAfter),
       // Kept for a reader who judges the run; never printed whole.
       reply: text,
       body: body ?? null,
