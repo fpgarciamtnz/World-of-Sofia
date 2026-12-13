@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { flashTurn, looksLikeCorrection, misses, parseClaudeSession, parseCodexSession, summarize } from "./tracers.mjs";
+import { flashTurn, fromScratchFolder, looksLikeCorrection, misses, parseClaudeSession, parseCodexSession, summarize } from "./tracers.mjs";
 
 const lines = (...records) => records.map((record) => JSON.stringify(record));
 const user = (content, extra = {}) => ({ type: "user", timestamp: "2026-12-13T10:00:00Z", message: { role: "user", content }, ...extra });
@@ -124,10 +124,35 @@ describe("flashes", () => {
     ]);
   });
 
+  it("holds a run only to what its own version of the skill asked", () => {
+    const old = { ...turn, nextPrompt: null, bodies: { boil: "Base directory for this skill: /x/boil\n\nFind the oracle. Ask audit." } };
+    const [flash] = flashTurn(old, specs, new Set(["boil"]));
+    expect(flash.unasked).toEqual(["/budget|presupuesto/"]);
+    expect(misses(flash)).toEqual(["ran without audit"]);
+  });
+
+  it("checks no words in a turn that left no reply", () => {
+    const [flash] = flashTurn({ ...turn, text: [], nextPrompt: null }, specs, new Set(["boil"]));
+    expect(flash.noReply).toBe(true);
+    expect(misses(flash)).toEqual(["ran without audit"]);
+  });
+
+  it("keeps the loaded skill text with its turn", () => {
+    const [parsed] = parseClaudeSession(lines(user("plan it"), user([skillBody("boil")], { isMeta: true })));
+    expect(parsed.bodies.boil).toContain("# boil");
+  });
+
   it("summarizes per skill", () => {
     const flashes = flashTurn(turn, specs, new Set(["boil"]));
     const [row] = summarize(flashes);
     expect(row).toMatchObject({ slug: "boil", fired: 1, landed: 0, landsChecked: 1, withHit: 0, withChecked: 1, kickedBack: 1 });
+  });
+
+  it("tells an agent's scratch-folder test from the user's own project", () => {
+    expect(fromScratchFolder("C:\\Users\\a\\AppData\\Local\\Temp\\claude\\x\\scratchpad\\trigger-project")).toBe(true);
+    expect(fromScratchFolder("/tmp/claude-1000/x/scratchpad")).toBe(true);
+    expect(fromScratchFolder("C:\\Users\\a\\Contacts\\World-of-Sofia")).toBe(false);
+    expect(fromScratchFolder("/home/a/projects/temperature")).toBe(false);
   });
 
   it("reads a correction only at the start of a prompt", () => {

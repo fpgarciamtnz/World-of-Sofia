@@ -8,11 +8,11 @@
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-import { flashTurn, looksLikeCorrection, misses, parseClaudeSession, parseCodexSession, summarize } from "./lib/tracers.mjs";
+import { flashTurn, fromScratchFolder, looksLikeCorrection, misses, parseClaudeSession, parseCodexSession, summarize } from "./lib/tracers.mjs";
 
 const home = homedir();
 const { values: options } = parseArgs({
@@ -36,12 +36,16 @@ function walk(dir, depth, visit) {
   }
 }
 
-function readJson(path) {
+function parseJson(text) {
   try {
-    return JSON.parse(readFileSync(path, "utf8"));
+    return JSON.parse(text);
   } catch {
     return null;
   }
+}
+
+function readJson(path) {
+  return existsSync(path) ? parseJson(readFileSync(path, "utf8")) : null;
 }
 
 const sessions = [];
@@ -65,7 +69,10 @@ const known = new Set();
 const specs = {};
 const projectDirs = new Set();
 for (const session of sessions) {
-  const cwd = readFileSync(session.path, "utf8").match(/"cwd":"([^"]+)"/)?.[1];
+  // The path is still JSON-escaped here: Windows backslashes arrive doubled.
+  const raw = readFileSync(session.path, "utf8").match(/"cwd":("(?:[^"\\]|\\.)*")/)?.[1];
+  const cwd = raw ? parseJson(raw) : null;
+  session.cwd = cwd;
   if (cwd) projectDirs.add(cwd);
 }
 const skillRoots = [
@@ -80,8 +87,8 @@ const skillRoots = [
 for (const [root, depth] of skillRoots) {
   walk(root, depth, (path, name) => {
     if (name !== "SKILL.md") return;
-    const dir = path.slice(0, -"/SKILL.md".length);
-    const slug = dir.split("/").pop();
+    const dir = dirname(path);
+    const slug = basename(dir);
     known.add(slug);
     const tracers = readJson(join(dir, "skill.meta.json"))?.tracers;
     if (tracers && !specs[slug]) specs[slug] = tracers;
@@ -89,11 +96,23 @@ for (const [root, depth] of skillRoots) {
 }
 Object.assign(specs, readJson(join(home, ".agents", "tracers.json")) ?? {});
 
+// What this user has installed for every project, and how Claude Code's settings
+// show each one to the model, so a skill that never runs can be told apart from
+// one the settings hide.
+const installed = new Map();
+for (const [agent, root] of [["claude", join(home, ".claude", "skills")], ["codex", join(home, ".codex", "skills")], ["agents", join(home, ".agents", "skills")]]) {
+  walk(root, 2, (path, name) => {
+    if (name === "SKILL.md" && !installed.has(basename(dirname(path)))) installed.set(basename(dirname(path)), agent);
+  });
+}
+const overrides = readJson(join(home, ".claude", "settings.json"))?.skillOverrides ?? {};
+
 const flashes = [];
-for (const { path, parse } of sessions) {
+const tests = [];
+for (const { path, parse, cwd } of sessions) {
   const turns = parse(readFileSync(path, "utf8").split("\n"), known);
   for (const turn of turns) {
-    for (const flash of flashTurn(turn, specs, known)) flashes.push({ ...flash, session: path });
+    for (const flash of flashTurn(turn, specs, known)) (fromScratchFolder(cwd) ? tests : flashes).push({ ...flash, session: path });
   }
 }
 
@@ -103,12 +122,17 @@ const selected = flashes
   .sort((a, b) => (a.at ?? "").localeCompare(b.at ?? ""));
 
 const rows = summarize(selected);
+const ran = new Set(rows.map((row) => row.slug));
+const idle = [...installed]
+  .filter(([slug]) => !ran.has(slug))
+  .map(([slug, agent]) => ({ slug, agent, shown: overrides[slug] ?? "on" }))
+  .sort((a, b) => (a.shown === "on" ? 0 : 1) - (b.shown === "on" ? 0 : 1) || a.slug.localeCompare(b.slug));
 const missed = selected
   .map((flash) => ({ ...flash, misses: misses(flash) }))
   .filter((flash) => flash.misses.length > 0);
 
 if (options.json) {
-  console.log(JSON.stringify({ rows, missed, specs: Object.keys(specs) }, null, 2));
+  console.log(JSON.stringify({ rows, missed, idle, specs: Object.keys(specs), testRuns: tests.length }, null, 2));
   process.exit(0);
 }
 
@@ -134,16 +158,25 @@ const headers = Object.keys(table[0] ?? { skill: "" });
 const widths = headers.map((header) => Math.max(header.length, ...table.map((row) => row[header].length)));
 const line = (cells) => cells.map((cell, index) => cell.padEnd(widths[index])).join("  ");
 
-console.log(`${selected.length} skill runs in ${new Set(selected.map((flash) => flash.session)).size} sessions; tracer specs for ${Object.keys(specs).length} skills.\n`);
+console.log(`${selected.length} skill runs in ${new Set(selected.map((flash) => flash.session)).size} sessions; tracer specs for ${Object.keys(specs).length} skills.`);
+console.log(`${tests.length} runs from agents' scratch folders (tests such as trigger probes) are left out.\n`);
 console.log(line(headers));
 for (const row of table) console.log(line(headers.map((header) => row[header])));
 console.log("\nlanded: every tracer phrase appeared in the reply · paired: the skills it relies on ran too · · = no spec · (?) = not on disk: built in, renamed, or removed");
+
+if (idle.length > 0 && !options.skill) {
+  const visible = idle.filter((skill) => skill.shown === "on");
+  const hidden = idle.filter((skill) => skill.shown !== "on");
+  console.log(`\nInstalled but never ran${options.since ? ` since ${options.since}` : ""}: ${idle.length} of ${installed.size}.`);
+  if (visible.length > 0) console.log(`  shown to the model: ${visible.map((skill) => skill.slug).join(", ")}`);
+  if (hidden.length > 0) console.log(`  hidden by skillOverrides: ${hidden.map((skill) => `${skill.slug} (${skill.shown})`).join(", ")}`);
+}
 
 const limit = Number(options.misses);
 if (missed.length > 0 && limit > 0) {
   console.log(`\nLatest ${Math.min(limit, missed.length)} of ${missed.length} flashes to follow up:`);
   for (const flash of missed.slice(-limit)) {
-    console.log(`\n  ${(flash.at ?? "").slice(0, 16)}  ${flash.slug} (${flash.how})  ${flash.session.split("/").pop()}`);
+    console.log(`\n  ${(flash.at ?? "").slice(0, 16)}  ${flash.slug} (${flash.how})  ${basename(flash.session)}`);
     console.log(`    asked: ${oneLine(flash.prompt, 100)}`);
     for (const reason of flash.misses) console.log(`    - ${reason}`);
     if (flash.kickedBack) {

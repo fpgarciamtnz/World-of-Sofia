@@ -37,7 +37,8 @@ function parseLines(lines) {
 }
 
 function newTurn(prompt, at) {
-  return { prompt, at, invocations: [], text: [], steers: [] };
+  // bodies: each skill's text as the log recorded it when loaded, by slug.
+  return { prompt, at, invocations: [], text: [], steers: [], bodies: {} };
 }
 
 function addInvocation(turn, slug, how) {
@@ -55,11 +56,11 @@ function typedText(content) {
 }
 
 function loadedSkills(content) {
-  const slugs = [];
+  const loaded = [];
   for (const text of textBlocks(content, ["text"])) {
-    for (const match of text.matchAll(skillBasePattern)) slugs.push(lastPathPart(match[1]));
+    for (const match of text.matchAll(skillBasePattern)) loaded.push({ slug: lastPathPart(match[1]), body: text });
   }
-  return slugs;
+  return loaded;
 }
 
 // A real prompt is something the user typed: not a tool result, not text the
@@ -119,8 +120,9 @@ export function parseClaudeSession(lines, known = null) {
     if (!turn) continue;
 
     if (record.type === "user") {
-      for (const slug of loadedSkills(content)) {
+      for (const { slug, body } of loadedSkills(content)) {
         addInvocation(turn, slug, turn.command === slug ? "slash" : "model");
+        turn.bodies[slug] ??= body;
       }
       continue;
     }
@@ -193,6 +195,12 @@ function linkNextPrompts(turns) {
   return turns;
 }
 
+// A session started inside an agent's temporary scratch folder is a test the agent
+// ran, such as a trigger probe, not the user's own work.
+export function fromScratchFolder(cwd) {
+  return /[\\/](?:te?mp)[\\/](?:.*[\\/])?(?:claude|scratchpad)/i.test(cwd ?? "");
+}
+
 export function looksLikeCorrection(prompt) {
   if (!prompt) return false;
   const firstLine = prompt.replace(/<[^>]+>[^<]*<\/[^>]+>/g, "").trim();
@@ -201,14 +209,27 @@ export function looksLikeCorrection(prompt) {
 
 // One flash per skill per turn. `spec` is the skill's own tracer spec, if any:
 // { lands: ["regex", ...], with: ["other-skill", ...] }.
+// A run is held only to what its own version of the skill asked: when the log kept
+// the skill text as loaded and that text never asks for a check, the check is set
+// aside as unasked instead of counted as a miss.
 export function flashTurn(turn, specs, known) {
   const text = turn.text.join("\n");
   const fired = new Set(turn.invocations.map((invocation) => invocation.slug));
 
   return turn.invocations.map(({ slug, how }) => {
     const spec = specs[slug] ?? {};
-    const lands = (spec.lands ?? []).map((pattern) => ({ pattern, hit: new RegExp(pattern, "i").test(text) }));
-    const withSkills = (spec.with ?? []).map((other) => ({ skill: other, hit: fired.has(other) }));
+    const body = turn.bodies?.[slug];
+    const asked = (pattern) => !body || new RegExp(pattern, "i").test(body);
+    const unasked = [
+      ...(spec.lands ?? []).filter((pattern) => !asked(pattern)).map((pattern) => `/${pattern}/`),
+      ...(spec.with ?? []).filter((other) => body && !body.includes(other))
+    ];
+    // A turn that left no reply in the log has nothing for the words to land in.
+    const noReply = !text.trim();
+    const lands = noReply ? [] : (spec.lands ?? []).filter(asked).map((pattern) => ({ pattern, hit: new RegExp(pattern, "i").test(text) }));
+    const withSkills = (spec.with ?? [])
+      .filter((other) => !body || body.includes(other))
+      .map((other) => ({ skill: other, hit: fired.has(other) }));
     return {
       slug,
       how,
@@ -217,6 +238,8 @@ export function flashTurn(turn, specs, known) {
       onDisk: known ? known.has(slug) : null,
       lands,
       with: withSkills,
+      unasked,
+      noReply,
       kickedBack: [...turn.steers, turn.nextPrompt].some(looksLikeCorrection),
       nextPrompt: turn.nextPrompt,
       steers: turn.steers ?? []

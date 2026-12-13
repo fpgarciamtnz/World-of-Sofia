@@ -24,3 +24,14 @@ Claude Code and Codex already log every session on disk: the prompt, each skill 
 - A flash is a lead to follow, not a verdict: a phrase can appear without the work behind it, and a correction can be about something else. The report names the session file, so a miss is checked by reading that turn.
 - Six skills started with specs. The first run found an auditar-pec report that named «Conceptos revisados» as "Concepts checked", Magallanes runs without a budget and one without Descartes, and Ortega loaded on prompts that were not about anything implicit.
 - Judging whether a reply met a skill's "done when" needs a model; that layer can be added later on a sample of flashes, outside any skill's run.
+
+## Revision, 2026-12-13: the second computer
+
+The first run on the Windows computer showed four ways the tracer misjudged runs. The tracer now:
+
+- **Handles Windows paths.** It read skill folder names by splitting on `/`, so on Windows every skill looked as if it was not on disk and no spec applied.
+- **Holds a run only to what its own version of the skill asked.** Each log keeps the skill text exactly as it loaded. A check that text never asked for is set aside as `unasked`, not counted as a miss. This set aside 8 auditar-pec runs from before «Conceptos revisados» and its partners were added.
+- **Leaves out an agent's tests.** Sessions started inside an agent's temporary scratch folder are tests, such as trigger probes, not the user's work. There were 30 such runs, including every Hegel and Ciceron run on that computer.
+- **Skips a turn that left no reply.** There is nothing for the words to land in.
+
+It also lists the skills installed in `~/.claude`, `~/.codex` and `~/.agents` that never ran. Skills that `skillOverrides` hides from the model are kept apart, because their silence is a setting, not a trigger that misses.
