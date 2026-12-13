@@ -47,6 +47,8 @@ Every `skill.meta.json` must define:
 
 Optional `developerTrace` metadata is allowed when the skill has an opt-in response trace contract and passes `npm run validate:skill-traces`.
 
+Optional `tracers` metadata gives `npm run trace` something to check in the session logs: `lands`, phrases (case-insensitive patterns) that the reply or the files it wrote should contain once the skill ran, and `with`, skills it relies on that should run in the same turn, each already named in its `SKILL.md`. Take the phrases from the skill's own Output or Steps. See `docs/adr/0014-tracer-bullets.md`.
+
 ## What Validation Enforces
 
 `npm run validate:skills` rejects a skill when:

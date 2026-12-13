@@ -21,10 +21,12 @@ The log below records each review of the skill packages, newest last. Earlier hi
 | 2026-11-22 | Claude | `banco-animaciones-aristoteles` | Added: 703 animation prompts classed by Aristotle's categories, with a search script. Nine skills remain; see `docs/adr/0008-banco-animaciones-aristoteles.md`. |
 | 2026-11-26 | Claude | `sofia` | Added back as the coordinator, called with `/sofia`: it picks, orders, and hands off between specialists, which keep no routing of their own. Ten skills remain; see `docs/adr/0009-sofia-coordinates.md`. Not yet tried on a realistic multi-skill prompt. |
 | 2026-11-26 | Claude | `sofia` | Added phases: make it work, make it efficient, make it look right, in that order, each with its leads, the gaps to look for, and a condition that closes it, in `references/phases.md`. See `docs/adr/0010-sofia-phases.md`. Not yet tried on a realistic prompt. |
+| 2026-12-13 | Claude | Tooling, six skills | Added `npm run trace`: tracer bullets read from the Claude Code and Codex session logs, with `tracers` specs for Magallanes, Descartes, auditar-pec, Ortega, Hegel, and Sofia; see `docs/adr/0014-tracer-bullets.md`. First run: 152 skill runs in 35 sessions. |
 
 ## Next review checklist
 
 - [ ] Re-run the inventory after any skill update.
+- [ ] Run `npm run trace -- --since <last review>` and follow up its flashes.
 - [ ] Check new or changed relative links.
 - [ ] Revisit listed `TODO` items when prototype work begins.
 - [ ] Record the date, scope, and result in the review log.

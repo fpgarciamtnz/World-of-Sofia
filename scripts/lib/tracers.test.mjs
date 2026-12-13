@@ -1,0 +1,139 @@
+import { describe, expect, it } from "vitest";
+
+import { flashTurn, looksLikeCorrection, misses, parseClaudeSession, parseCodexSession, summarize } from "./tracers.mjs";
+
+const lines = (...records) => records.map((record) => JSON.stringify(record));
+const user = (content, extra = {}) => ({ type: "user", timestamp: "2026-12-13T10:00:00Z", message: { role: "user", content }, ...extra });
+const assistant = (content, stop = null) => ({ type: "assistant", message: { role: "assistant", content, stop_reason: stop } });
+const text = (value) => ({ type: "text", text: value });
+const skillBody = (slug) => text(`Base directory for this skill: /home/someone/.claude/skills/${slug}\n\n# ${slug}`);
+
+describe("parseClaudeSession", () => {
+  it("reads a slash skill whose typed words and skill body share one record", () => {
+    const turns = parseClaudeSession(
+      lines(
+        user("<command-message>boil</command-message>\n<command-name>/boil</command-name>"),
+        user([text("make tracers"), skillBody("boil")]),
+        assistant([{ type: "tool_use", name: "Skill", input: { skill: "audit" } }], "tool_use"),
+        user([skillBody("audit")], { isMeta: true }),
+        assistant([text("The oracle and the budget.")], "end_turn")
+      )
+    );
+    expect(turns).toHaveLength(1);
+    expect(turns[0].prompt).toContain("make tracers");
+    expect(turns[0].prompt).not.toContain("Base directory");
+    expect(turns[0].invocations).toEqual([
+      { slug: "boil", how: "slash" },
+      { slug: "audit", how: "model" }
+    ]);
+  });
+
+  it("keeps typed words that arrive as a hidden record after the command", () => {
+    const turns = parseClaudeSession(
+      lines(
+        user("<command-name>/boil</command-name>"),
+        user([text("back to the guide")], { isMeta: true }),
+        user([skillBody("boil")], { isMeta: true })
+      )
+    );
+    expect(turns[0].prompt).toContain("back to the guide");
+    expect(turns[0].invocations).toEqual([{ slug: "boil", how: "slash" }]);
+  });
+
+  it("counts what the turn wrote to files as output", () => {
+    const [turn] = parseClaudeSession(
+      lines(
+        user("plan it"),
+        user([skillBody("boil")], { isMeta: true }),
+        assistant([{ type: "tool_use", name: "Write", input: { content: "Oracle: the tests." } }], "tool_use"),
+        assistant([text("Published.")], "end_turn")
+      )
+    );
+    expect(turn.text.join("\n")).toContain("Oracle: the tests.");
+  });
+
+  it("keeps a prompt sent mid-run in the same turn as a steer", () => {
+    const turns = parseClaudeSession(
+      lines(
+        user("audit the letter"),
+        user([skillBody("pec")], { isMeta: true }),
+        assistant([{ type: "tool_use", name: "Bash", input: {} }], "tool_use"),
+        user("no, the other letter"),
+        assistant([text("Conceptos revisados")], "end_turn"),
+        user("thanks")
+      )
+    );
+    expect(turns.map((turn) => turn.prompt)).toEqual(["audit the letter", "thanks"]);
+    expect(turns[0].steers).toEqual(["no, the other letter"]);
+    expect(turns[0].text.join("")).toContain("Conceptos revisados");
+  });
+
+  it("starts a fresh turn after an interruption", () => {
+    const turns = parseClaudeSession(
+      lines(
+        user("first"),
+        assistant([{ type: "tool_use", name: "Bash", input: {} }], "tool_use"),
+        user("[Request interrupted by user]"),
+        user("second")
+      )
+    );
+    expect(turns.map((turn) => turn.prompt)).toEqual(["first", "second"]);
+  });
+
+  it("falls back to the command name for an older log that has no skill body", () => {
+    const turns = parseClaudeSession(lines(user("<command-name>/sofia</command-name>")), new Set(["sofia"]));
+    expect(turns[0].invocations).toEqual([{ slug: "sofia", how: "slash" }]);
+  });
+});
+
+describe("parseCodexSession", () => {
+  const item = (payload) => ({ type: "response_item", timestamp: "2026-12-13T10:00:00Z", payload });
+
+  it("counts reading a SKILL.md as a run and skips injected context", () => {
+    const turns = parseCodexSession(
+      lines(
+        item({ type: "message", role: "user", content: [{ type: "input_text", text: "<environment_context>x</environment_context>" }] }),
+        item({ type: "message", role: "user", content: [{ type: "input_text", text: "test the page" }] }),
+        item({ type: "function_call", arguments: '{"cmd":"cat ~/.codex/skills/vitest/SKILL.md"}' }),
+        item({ type: "message", role: "assistant", content: [{ type: "output_text", text: "Done." }] })
+      )
+    );
+    expect(turns).toHaveLength(1);
+    expect(turns[0].invocations).toEqual([{ slug: "vitest", how: "read" }]);
+    expect(turns[0].text).toEqual(["Done."]);
+  });
+});
+
+describe("flashes", () => {
+  const turn = {
+    prompt: "go",
+    at: "2026-12-13T10:00:00Z",
+    invocations: [{ slug: "boil", how: "slash" }],
+    text: ["The oracle passed."],
+    steers: [],
+    nextPrompt: "no, that's not what I asked"
+  };
+  const specs = { boil: { lands: ["oracle", "budget|presupuesto"], with: ["audit"] } };
+
+  it("reports every tracer that missed", () => {
+    const [flash] = flashTurn(turn, specs, new Set(["boil"]));
+    expect(misses(flash)).toEqual([
+      "did not land: /budget|presupuesto/",
+      "ran without audit",
+      "a steer or the next prompt reads as a correction"
+    ]);
+  });
+
+  it("summarizes per skill", () => {
+    const flashes = flashTurn(turn, specs, new Set(["boil"]));
+    const [row] = summarize(flashes);
+    expect(row).toMatchObject({ slug: "boil", fired: 1, landed: 0, landsChecked: 1, withHit: 0, withChecked: 1, kickedBack: 1 });
+  });
+
+  it("reads a correction only at the start of a prompt", () => {
+    expect(looksLikeCorrection("No es eso")).toBe(true);
+    expect(looksLikeCorrection("That's not it")).toBe(true);
+    expect(looksLikeCorrection("Notice the header")).toBe(false);
+    expect(looksLikeCorrection("we have no tests")).toBe(false);
+  });
+});

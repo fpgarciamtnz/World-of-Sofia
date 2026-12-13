@@ -96,6 +96,7 @@ Each skill answers a different question. `code-review` from Claude Code looks fo
 
 ```bash
 npm run check            # lint, validate skills and traces, run tests
+npm run trace            # where the skills landed in the local session logs
 npm run link:skills      # link every skill into Claude Code (alias: install:skills)
 npm run new:skill -- "Stoic Triage" "Epictetus"   # create a skill and link it
 ```

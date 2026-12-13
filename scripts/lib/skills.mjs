@@ -17,6 +17,14 @@ export const developerTraceSchema = z.object({
   contract: z.string().min(1)
 });
 
+// Tracer bullets read by scripts/trace-skills.mjs from the session logs: phrases
+// a reply should contain once the skill ran, and skills it relies on that should
+// run in the same turn. The model never loads this file, so a run costs nothing.
+export const tracersSchema = z.object({
+  lands: z.array(z.string().min(1)).optional(),
+  with: z.array(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)).optional()
+});
+
 export const skillManifestSchema = z.object({
   id: z.string().min(1),
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
@@ -29,7 +37,8 @@ export const skillManifestSchema = z.object({
   installCommand: z.string().min(1),
   references: z.array(z.string().min(1)),
   version: z.string().regex(/^\d+\.\d+\.\d+$/),
-  developerTrace: developerTraceSchema.optional()
+  developerTrace: developerTraceSchema.optional(),
+  tracers: tracersSchema.optional()
 });
 
 // The skill listing always costs context, so descriptions stay short; Claude Code

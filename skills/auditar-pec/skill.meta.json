@@ -15,5 +15,14 @@
   "references": [
     "references/libro-de-evidencias.md"
   ],
-  "version": "0.3.0"
+  "version": "0.3.0",
+  "tracers": {
+    "lands": [
+      "Conceptos revisados"
+    ],
+    "with": [
+      "grill-me-aquinas",
+      "audit-plan-descartes"
+    ]
+  }
 }

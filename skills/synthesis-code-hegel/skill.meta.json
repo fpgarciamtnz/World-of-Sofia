@@ -34,5 +34,10 @@
       "Hegel tracer"
     ],
     "contract": "references/developer-trace-contract.md"
+  },
+  "tracers": {
+    "lands": [
+      "leave as-is|rename|extract|merge|split|inline|deprecate|delete|reuse|extend|create new"
+    ]
   }
 }

@@ -58,4 +58,27 @@ for (const skill of tracedSkills) {
   }
 }
 
+// Tracer bullets: each phrase must compile, and a paired skill must exist and
+// already be named in SKILL.md, since a specialist names another only for a
+// pairing it relies on (docs/adr/0004-few-coordinated-skills.md).
+const slugs = new Set(skillsData.skills.map((skill) => skill.slug));
+const tracedBySpec = skillsData.skills.filter((skill) => skill.tracers);
+
+for (const skill of tracedBySpec) {
+  for (const pattern of skill.tracers.lands ?? []) {
+    try {
+      new RegExp(pattern, "i");
+    } catch (error) {
+      fail(`Skill "${skill.slug}" tracers.lands has an invalid pattern /${pattern}/: ${error.message}`);
+    }
+  }
+  for (const other of skill.tracers.with ?? []) {
+    if (!slugs.has(other)) fail(`Skill "${skill.slug}" tracers.with names an unknown skill: ${other}`);
+    if (!skill.skillMarkdown.includes(other)) {
+      fail(`Skill "${skill.slug}" tracers.with names "${other}", which its SKILL.md never names.`);
+    }
+  }
+}
+
+console.warn(`Validated tracer specs for ${tracedBySpec.length} skill(s).`);
 console.warn(`Validated developer trace contracts for ${tracedSkills.length} skill(s).`);

@@ -15,5 +15,11 @@
   "references": [
     "references/examples.md"
   ],
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "tracers": {
+    "lands": [
+      "explicit|expl[ií]cit",
+      "implicit|impl[ií]cit"
+    ]
+  }
 }

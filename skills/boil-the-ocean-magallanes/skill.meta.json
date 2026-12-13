@@ -15,5 +15,15 @@
   "sourceRepo": "https://github.com/fpgarciamtnz/World-of-Sofia/tree/main/skills/boil-the-ocean-magallanes",
   "installCommand": "npx skills add fpgarciamtnz/World-of-Sofia --skill boil-the-ocean-magallanes",
   "references": [],
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "tracers": {
+    "lands": [
+      "oracle|or[aá]culo",
+      "limit|l[ií]mite",
+      "budget|presupuesto"
+    ],
+    "with": [
+      "audit-plan-descartes"
+    ]
+  }
 }
