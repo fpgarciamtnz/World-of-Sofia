@@ -92,7 +92,7 @@ const changed = [
   },
   {
     original: "Bring only the real walls to the user.",
-    now: "Bring the user only a limit that closes every route, a budget that runs out, or a check that fails in a way you cannot explain.",
+    now: "While boiling, bring the user only a limit that closes every route, a budget that runs out, a check that fails in a way you cannot explain, or a long detour for the Panama Canal question.",
     why: "Limits now include the budget, and an unexplained failing check still goes to the user."
   }
 ];
