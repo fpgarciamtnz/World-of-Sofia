@@ -214,10 +214,24 @@ describe("customs in the doctor and the page", () => {
     const conflicts = normConflicts([
       { mode: "must", act: "a", when: [], level: "skill", file: "x", source: "x", quote: "do a" },
       { mode: "must_not", act: "a", when: [], level: "skill", file: "y", source: "y", quote: "never a" }
-    ]);
+    ], { together: () => "seen" });
     const findings = diagnose({ flashes: [], idle: [], inspections: [inspected], conflicts, errata: [{ slug: "sofia", items: [{ text: "references/gone.md", note: "missing" }] }] });
     expect(findings.map((finding) => finding.code)).toEqual(["SKT0010", "SKT0011", "SKT0013"]);
     expect(findings[1].slug).toBe("x ↔ y");
+  });
+
+  it("watches a contradiction between two skills the logs never saw together, and acts once they meet", () => {
+    const rule = (extra) => ({ mode: "must", act: "rewrite", when: [], level: "skill", file: "ciceron", source: "ciceron", quote: "rewrite it", ...extra });
+    const pair = [rule({}), rule({ mode: "must_not", file: "auditar-pec", source: "auditar-pec", quote: "do not rewrite" })];
+    const finding = (together) => diagnose({ flashes: [], idle: [], conflicts: normConflicts(pair, { together }) })[0];
+    expect(finding(() => "possible")).toMatchObject({ code: "SKT0011", level: "watch" });
+    expect(finding(() => "possible").runs[0].reason).toContain("Never seen together in the logs");
+    expect(finding(() => "seen")).toMatchObject({ code: "SKT0011", level: "act" });
+    expect(finding(() => "seen").runs[0].reason).not.toContain("Never seen");
+    const itself = normConflicts([rule({}), rule({ mode: "must_not", quote: "do not rewrite" })], { together: () => "possible" });
+    expect(diagnose({ flashes: [], idle: [], conflicts: itself })[0]).toMatchObject({ code: "SKT0011", slug: "ciceron, with itself", level: "act" });
+    const files = [rule({ level: "project", file: "CLAUDE.md", source: "CLAUDE.md" }), rule({ mode: "must_not", level: "project", file: "AGENTS.md", source: "AGENTS.md" })];
+    expect(diagnose({ flashes: [], idle: [], conflicts: normConflicts(files) })[0]).toMatchObject({ code: "SKT0011", level: "act" });
   });
 
   it("shows each inspected run with its outcomes", () => {

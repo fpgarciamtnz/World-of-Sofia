@@ -315,8 +315,9 @@ if (options.norms) {
   }
   const proposed = normsCache.pairs?.[pairsKey] ?? [];
   // Which files' rules can meet: instruction files always load; two skills meet when
-  // the log shows them in one turn, or both are shown to the model.
-  const seenTogether = new Set(selected.flatMap((flash) => (flash.loaded ?? []).map((other) => `${flash.slug}\0${other}`)));
+  // the log shows them in one turn, or both are shown to the model. Every run counts,
+  // not only the selected ones: a clash between skills never seen together is watched.
+  const seenTogether = new Set(flashes.flatMap((flash) => (flash.loaded ?? []).map((other) => `${flash.slug}\0${other}`)));
   const slugOf = (path) => (path.endsWith("SKILL.md") ? basename(dirname(path)) : null);
   const together = (fileA, fileB) => {
     const [a, b] = [slugOf(fileA), slugOf(fileB)];

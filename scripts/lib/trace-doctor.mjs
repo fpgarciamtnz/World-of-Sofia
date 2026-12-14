@@ -136,6 +136,7 @@ export function diagnose({ flashes, idle, verdictOf = () => null, inspections = 
     const finding = grouped.get(key) ?? { code, slug, ...codes[code], ...defaults[code], runs: [] };
     if (item) finding.runs.push(item);
     grouped.set(key, finding);
+    return finding;
   };
 
   for (const flash of flashes) {
@@ -150,14 +151,19 @@ export function diagnose({ flashes, idle, verdictOf = () => null, inspections = 
   for (const conflict of conflicts) {
     const pair = conflict.a.source === conflict.b.source ? `${conflict.a.source}, with itself` : [conflict.a.source, conflict.b.source].sort().join(" ↔ ");
     const settled = conflict.winner ? ` ${conflict.winner.source} wins by ${conflict.by}.` : "";
-    add(conflict.kind === "contradiction" ? "SKT0011" : "SKT0012", pair, {
+    // Two skills that can load together but never have in the logs clash only on
+    // paper: watched until the logs show them in one turn, then acted on again.
+    const unmet = conflict.kind === "contradiction" && !conflict.seen && conflict.a.level === "skill" && conflict.b.level === "skill";
+    const met = conflict.seen ? " The log shows them loaded together." : unmet ? " Never seen together in the logs, so it is watched until they are." : "";
+    const finding = add(conflict.kind === "contradiction" ? "SKT0011" : "SKT0012", pair, {
       at: null,
       session: null,
       prompt: `${quoteOf(conflict.a)} ↔ ${quoteOf(conflict.b)}`,
-      reason: `Both apply when: ${conflict.witness.length > 0 ? conflict.witness.join(", ") : "always"}.${conflict.seen ? " The log shows them loaded together." : ""}${settled}`,
+      reason: `Both apply when: ${conflict.witness.length > 0 ? conflict.witness.join(", ") : "always"}.${met}${settled}`,
       judged: true,
       fix: null
     });
+    if (unmet) finding.level = "watch";
   }
   for (const { slug, items } of errata) for (const item of items) add("SKT0013", slug, { at: null, session: null, prompt: item.text, reason: item.note, judged: true, fix: null });
 
