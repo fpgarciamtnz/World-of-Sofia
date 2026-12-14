@@ -55,6 +55,38 @@ export function sampleForInspection(flashes, { every = 3, key }) {
   return chosen;
 }
 
+// ---------------------------------------------------------------- who asks
+
+// The models that can ask, smallest first. Haiku's window holds 200k tokens; past
+// about 150k a resumed session is summarized before the question, so a larger
+// model asks instead. An answer that comes back with no task in it goes up a step.
+export const ladder = ["haiku", "sonnet", "opus"];
+const haikuRoom = 150_000;
+
+// The context a session had at its last answer, from the usage the log records.
+export function lastContextTokens(lines) {
+  for (let index = lines.length - 1; index >= 0; index -= 1) {
+    if (!lines[index].includes('"usage"')) continue;
+    let record;
+    try {
+      record = JSON.parse(lines[index]);
+    } catch {
+      continue;
+    }
+    const usage = record.message?.usage;
+    if (record.type === "assistant" && usage) return (usage.input_tokens ?? 0) + (usage.cache_read_input_tokens ?? 0) + (usage.cache_creation_input_tokens ?? 0);
+  }
+  return null;
+}
+
+// The model to ask a run with next, or null when there is nothing more to try.
+export function nextModel(answer, tokens, chosen = "auto") {
+  if (chosen !== "auto") return answer ? null : chosen;
+  if (!answer) return tokens !== null && tokens > haikuRoom ? "sonnet" : "haiku";
+  if (!isLost(answer.declaration)) return null;
+  return ladder[ladder.indexOf(answer.model) + 1] ?? null;
+}
+
 // ---------------------------------------------------------------- the declaration
 
 const claimKinds = ["loaded_skill", "read_file", "used_tool", "spawned_agent", "said"];
@@ -163,12 +195,17 @@ function admittedFact(task, flash, known) {
   return null;
 }
 
+// An answer with no task in it: the agent no longer had the turn.
+export function isLost(declaration) {
+  return (declaration?.supposed_to ?? []).length === 0 && (declaration?.done ?? []).length === 0;
+}
+
 // One inspected run, checked. Each list holds what a person can verify in the log.
 export function checkDeclaration(flash, declaration, { known = new Set() } = {}) {
   const result = { contradictions: [], errata: [], failures: [], successes: [], confirmed: 0, undecided: 0, lost: false };
   // An answer with no task in it is no declaration: the agent no longer had the turn,
   // because the session was summarized, or was too long for the model asking.
-  if ((declaration.supposed_to ?? []).length === 0 && (declaration.done ?? []).length === 0) return { ...result, lost: true };
+  if (isLost(declaration)) return { ...result, lost: true };
   const others = (flash.loaded ?? []).filter((slug) => bare(slug) !== bare(flash.slug));
   // A task may come from any skill loaded in the turn, not only the one inspected.
   const skillTexts = [flash.body, ...Object.values(flash.turnBodies ?? {}), ...(flash.skillReads ?? [])].filter(Boolean);

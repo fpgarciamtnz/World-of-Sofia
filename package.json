@@ -10,6 +10,7 @@
     "check": "npm run lint && npm run validate:skills && npm run validate:skill-traces && npm run test",
     "test": "vitest run scripts/lib/skills.test.mjs scripts/lib/link.test.mjs scripts/lib/tracers.test.mjs scripts/lib/trace-doctor.test.mjs scripts/lib/customs.test.mjs skills/auditar-pec/tests/auditoria-core.test.mjs skills/banco-animaciones-aristoteles/tests/banco.test.mjs skills/boil-the-ocean-magallanes/tests/original-coverage.test.mjs",
     "trace": "node ./scripts/trace-skills.mjs",
+    "trace:daily": "node ./scripts/trace-skills.mjs --judge --inspect --inspect-max 10 --norms --misses 0 --html ~/.cache/sofia-tracers/report.html",
     "new:skill": "node ./scripts/new-skill.mjs",
     "link:skills": "node ./scripts/link-skills.mjs",
     "install:skills": "node ./scripts/link-skills.mjs"

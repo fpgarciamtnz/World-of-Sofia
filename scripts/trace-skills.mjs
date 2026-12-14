@@ -3,7 +3,7 @@
 //
 //   npm run trace -- [--since 2026-12-01] [--skill slug] [--misses 10] [--json]
 //                    [--judge [--judge-model sonnet]] [--html report.html]
-//                    [--inspect [--inspect-model haiku] [--inspect-max 10]]
+//                    [--inspect [--inspect-model auto] [--inspect-max 10]]
 //                    [--norms [--norms-model sonnet]]
 //
 // --judge asks a model, headless and without tools, to read each flagged run and
@@ -28,7 +28,7 @@ import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-import { checkDeclaration, checkPairs, declarationSchema, inspectionPrompt, normPrompt, normSchema, pairPrompt, pairSchema, sampleForInspection, textErrata } from "./lib/customs.mjs";
+import { checkDeclaration, checkPairs, declarationSchema, inspectionPrompt, lastContextTokens, nextModel, normPrompt, normSchema, pairPrompt, pairSchema, sampleForInspection, textErrata } from "./lib/customs.mjs";
 import { applyVerdict, diagnose } from "./lib/trace-doctor.mjs";
 import { judgeAll, judgeKey, verdictSchema } from "./lib/trace-judge.mjs";
 import { renderReport, runsPerWeek } from "./lib/trace-report.mjs";
@@ -44,7 +44,7 @@ const { values: options } = parseArgs({
     judge: { type: "boolean", default: false },
     "judge-model": { type: "string", default: "sonnet" },
     inspect: { type: "boolean", default: false },
-    "inspect-model": { type: "string", default: "haiku" },
+    "inspect-model": { type: "string", default: "auto" },
     "inspect-max": { type: "string", default: "10" },
     norms: { type: "boolean", default: false },
     "norms-model": { type: "string", default: "sonnet" },
@@ -213,22 +213,33 @@ function spread(list) {
 const askable = ({ flash }) => !flash.session.includes(`${join(".codex", "sessions")}`) && !flash.noReply && !flash.compactedAfter && flash.cwd && existsSync(flash.cwd);
 let customsNote = null;
 if (options.inspect) {
-  const model = options["inspect-model"];
-  const pending = spread(sample.filter(askable).filter(({ flash }) => !inspectionCache[judgeKey(flash)])).slice(0, Number(options["inspect-max"]));
-  if (pending.length > 0 && !options.json) console.error(`Customs: asking ${pending.length} runs with ${model}, in throwaway copies of their sessions…`);
+  const chosen = options["inspect-model"];
+  const tokensOf = (flash) => lastContextTokens(readFileSync(flash.session, "utf8").split("\n"));
+  // A run is asked when it has no answer yet, or when its answer came back empty and a larger model is left.
+  const candidates = sample.filter(askable).filter(({ flash }) => !inspectionCache[judgeKey(flash)] || nextModel(inspectionCache[judgeKey(flash)], null, chosen));
+  const pending = spread(candidates).slice(0, Number(options["inspect-max"]));
+  if (pending.length > 0 && !options.json) console.error(`Customs: asking ${pending.length} runs, in throwaway copies of their sessions…`);
   let failed = 0;
+  const used = new Set();
   for (const { flash } of pending) {
-    try {
-      const declaration = askClaude({ prompt: inspectionPrompt(flash), model, schema: declarationSchema, cwd: flash.cwd, resume: basename(flash.session, ".jsonl") });
-      inspectionCache[judgeKey(flash)] = { declaration, model, askedAt: new Date().toISOString() };
-      saveCache("inspections.json", inspectionCache);
-      if (!options.json) console.error(`  ${flash.slug} ${(flash.at ?? "").slice(0, 16)}: answered`);
-    } catch (error) {
-      failed += 1;
-      console.error(`  could not ask ${judgeKey(flash)}: ${String(error?.message ?? error)}`);
+    const key = judgeKey(flash);
+    const tokens = tokensOf(flash);
+    // Up the ladder until the agent still has the turn, or no larger model is left.
+    for (let model = nextModel(inspectionCache[key], tokens, chosen); model; model = nextModel(inspectionCache[key], tokens, chosen)) {
+      try {
+        const declaration = askClaude({ prompt: inspectionPrompt(flash), model, schema: declarationSchema, cwd: flash.cwd, resume: basename(flash.session, ".jsonl") });
+        inspectionCache[key] = { declaration, model, tokens, askedAt: new Date().toISOString() };
+        saveCache("inspections.json", inspectionCache);
+        used.add(model);
+        if (!options.json) console.error(`  ${flash.slug} ${(flash.at ?? "").slice(0, 16)}: answered by ${model}${tokens ? ` (${Math.round(tokens / 1000)}k tokens)` : ""}`);
+      } catch (error) {
+        failed += 1;
+        console.error(`  could not ask ${key} with ${model}: ${String(error?.message ?? error)}`);
+        break;
+      }
     }
   }
-  customsNote = { model, failed };
+  customsNote = { model: [...used].join(", ") || chosen, failed };
 }
 const inspections = sample.map(({ flash, why }) => {
   const canAsk = askable({ flash });
@@ -326,9 +337,12 @@ const judgedRows = summarize(selected.map((flash) => applyVerdict(flash, verdict
 const judgeNote = judgedCount > 0 ? { model: judgeSummary?.model ?? "a model", judged: judgedCount, unjudged: missed.length - judgedCount, failures: judgeSummary?.failures ?? 0 } : null;
 
 if (options.html) {
+  // "~/" works on every shell, including cmd.exe, which npm uses on Windows.
+  const htmlPath = options.html.replace(/^~(?=[\\/])/, home);
+  mkdirSync(dirname(htmlPath), { recursive: true });
   const times = selected.map((flash) => flash.at).filter(Boolean).sort();
   writeFileSync(
-    options.html,
+    htmlPath,
     renderReport({
       machine: hostname(),
       generatedAt: new Date().toISOString(),
@@ -346,7 +360,7 @@ if (options.html) {
       customs: { inspections, sampled: sample.length, note: customsNote, norms: normsNote, conflicts: conflicts.length, errata: errata.reduce((sum, item) => sum + item.items.length, 0) }
     })
   );
-  if (!options.json) console.error(`Wrote ${options.html}`);
+  if (!options.json) console.error(`Wrote ${htmlPath}`);
 }
 
 if (options.json) {

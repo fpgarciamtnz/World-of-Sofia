@@ -117,7 +117,8 @@ function customsRun({ flash, why, declaration, check, askable, compacted, model 
     return `<li class="run">${head}<br><span class="muted">${reason}</span></li>`;
   }
   if (check.lost) {
-    return `<li class="run">${head}<br><span class="muted">Asked, but the agent no longer had the turn: the session is longer than ${esc(model)} can hold, so it was summarized on resume. Ask with a larger model.</span></li>`;
+    const next = { haiku: "Sonnet", sonnet: "Opus" }[model];
+    return `<li class="run">${head}<br><span class="muted">Asked with ${esc(model)}, but the agent no longer had the turn: the session was summarized when it resumed. ${next ? `${next} asks on the next run.` : "No larger model is left to ask."}</span></li>`;
   }
   const verified = check.successes.filter((item) => item.verified).length;
   const items = [

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { checkDeclaration, checkPairs, decide, normConflicts, quoted, sampleForInspection, satisfiable, textErrata } from "./customs.mjs";
+import { checkDeclaration, checkPairs, decide, lastContextTokens, nextModel, normConflicts, quoted, sampleForInspection, satisfiable, textErrata } from "./customs.mjs";
 import { diagnose } from "./trace-doctor.mjs";
 import { renderReport } from "./trace-report.mjs";
 
@@ -49,6 +49,28 @@ describe("customs sampling", () => {
     const changed = runs.map((run, index) => (index >= 10 ? { ...run, body: `${run.body} New rule.` } : run));
     const chosen = sampleForInspection(changed, { key });
     expect(chosen.find((item) => item.why === "first run after the skill changed")?.flash.at).toBe(runs[10].at);
+  });
+});
+
+describe("who asks", () => {
+  it("reads the context a session had at its last answer", () => {
+    const usage = (input) => JSON.stringify({ type: "assistant", message: { usage: { input_tokens: input, cache_read_input_tokens: 100, cache_creation_input_tokens: 10 } } });
+    expect(lastContextTokens([usage(1), usage(5), "{torn", ""])).toBe(115);
+    expect(lastContextTokens(["{}"])).toBeNull();
+  });
+
+  it("starts with Haiku, or Sonnet for a session too long for Haiku, and climbs only on an empty answer", () => {
+    const lost = { supposed_to: [], done: [] };
+    const kept = { supposed_to: [{ task: "t", quote: "q" }], done: [] };
+    expect(nextModel(null, 40_000)).toBe("haiku");
+    expect(nextModel(null, null)).toBe("haiku");
+    expect(nextModel(null, 300_000)).toBe("sonnet");
+    expect(nextModel({ model: "haiku", declaration: lost }, 40_000)).toBe("sonnet");
+    expect(nextModel({ model: "sonnet", declaration: lost }, 40_000)).toBe("opus");
+    expect(nextModel({ model: "opus", declaration: lost }, 40_000)).toBeNull();
+    expect(nextModel({ model: "haiku", declaration: kept }, 40_000)).toBeNull();
+    expect(nextModel(null, 300_000, "haiku")).toBe("haiku");
+    expect(nextModel({ model: "haiku", declaration: lost }, 1, "haiku")).toBeNull();
   });
 });
 
