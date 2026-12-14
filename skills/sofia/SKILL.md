@@ -36,7 +36,6 @@ Load a specialist with the Skill tool, by the name the session lists, which may 
 | Code about to be written, or a real diff | `synthesis-code-hegel` | Reuse, extend, extract, copy carefully, or create new; or leave, rename, merge, split, inline, deprecate, or delete |
 | Something that may not earn its cost, or a radical rebuild | `earned-presence-kondo` | Keep or remove; or what to destroy, preserve, and rebuild |
 | A message or a screen that must land with its audience | `communication-review-ciceron` | Uptake, friction, and a better version; or an attention ranking and the smallest correction |
-| An animation in code, or a prompt for one | `banco-animaciones-aristoteles` | Candidate prompts, the chosen one adapted, or a checked HTML file |
 | A drop a person is reviewing, with answers too long or too wide for a thread | `live-chat-drop-orwell` | Short answers in each thread; long answers and options in the chat instead, with a one-line pointer in the thread |
 
 Some pairings already live inside the specialists: Magallanes is audited by Descartes, Aquinas gives Descartes the essence to preserve, and Aquinas asks Ortega for the origin of each Drop comment it counts. Let them run as they are written and do not load the same specialist twice for one pass.

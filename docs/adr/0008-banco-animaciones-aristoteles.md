@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted, 2026-11-22. Adds a ninth skill to the eight left by ADR 0006.
+Accepted, 2026-11-22. Adds a ninth skill to the eight left by ADR 0006. Reversed on 2026-12-14: the user judged the skill not worth keeping, and it was removed.
 
 ## Context
 

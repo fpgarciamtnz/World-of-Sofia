@@ -12,7 +12,7 @@ Leads:
 - `boil-the-ocean-magallanes`: the destination, the limits, the oracle, and the route, when the work is large or the way is blocked. For a small task the oracle alone is enough.
 - `audit-plan-descartes`: whether "it works" rests on the oracle or on assumptions, and whether each limit has a source. On a Magallanes voyage it already audits the voyage; on a small task, load it only when the claim rests on something unchecked.
 
-Support: `synthesis-code-hegel` before writing into code where precedent matters; `banco-animaciones-aristoteles` when the thing is an animation.
+Support: `synthesis-code-hegel` before writing into code where precedent matters.
 
 Gaps to look for:
 
