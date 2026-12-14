@@ -43,17 +43,19 @@ flowchart LR
 
 ## Why these names
 
-| Name | The idea behind it |
+A room full of philosophers, one tidier, one novelist, and one sailor. Here's how each got the job.
+
+| Who | Why they're here |
 | --- | --- |
-| **Sofia** | *Sophia* is Greek for wisdom. Aristotle's practical wisdom, *phronesis*, is knowing which virtue a situation calls for and in what measure. Sofia picks the few skills a task needs and leaves out the rest. |
-| **Descartes** | *Cogito, ergo sum.* Descartes doubted everything until he reached the one thing he could not doubt. Only what can be argued to exist, with evidence behind it, counts as known; everything else stays an assumption until it is checked. |
-| **Aquinas** | Aquinas separated essence, what makes a thing what it is, from accident, what merely happens to it. Find the essence of a request before anyone plans around its accidents. |
-| **Ortega y Gasset** | *Yo soy yo y mi circunstancia*: I am I and my circumstance. An AI is itself and its context. Ortega also taught that we hold ideas but live inside beliefs we never state: *las ideas se tienen; en las creencias se está*. Bring those unstated beliefs to light. |
-| **Hegel** | Synthesis, Hegel's *Aufhebung*: a conflict is not settled by picking a side but by lifting both into something that keeps what was true in each. Set new code against what already exists, keep what works, transform what no longer fits, and drop the rest. |
-| **Kondo** | Keep only what sparks joy. Here that means only what justifies its presence: every file, rule, and line must earn the cost of existing. |
-| **Cicero** | For Cicero, eloquence was an art with a technique, learned and practised, not a gift. Judge a message or a screen as a rhetor would: by what it does to its audience. |
-| **Orwell** | Big Brother is watching your comments. While you read and give feedback, the agent works in the shadows, woken by every comment, and the answers too big for a thread come back to your chat. |
-| **Magallanes** | Not a philosopher, a navigator. Everyone knew the Earth was round; nobody had sailed around it. Barred from the eastern route, Magellan went west, and his expedition was the first to circle the globe. Don't let an AI's caution shrink your plans: keep the destination, and change only the route. |
+| 🦉&nbsp;**Sofia** | Every family needs the one who knows whom to call. *Sophia* is Greek for wisdom, and Aristotle's practical kind, *phronesis*, is knowing what a moment needs and how much of it. Sofia reads the task, calls in exactly the right thinkers, and sends the rest home for tea. |
+| 🔥&nbsp;**Descartes** | One winter, shut in a stove-heated room, René decided to doubt *everything*. His senses? Liars. His body? Maybe a dream. One thing survived: *Cogito, ergo sum*. Our Descartes is just as stubborn: if you can't argue it exists and show the evidence, it's an assumption wearing a fact's hat. |
+| 🐂&nbsp;**Aquinas** | Thomas was so quiet his classmates called him the Dumb Ox, until his teacher warned them that this ox's bellow would be heard around the world. He loved telling *essence*, what makes a thing what it is, from *accident*, what merely happens to it. Ask our Aquinas for a blue button and he'll kindly ask which you care about: the blue, or the button. |
+| 🐟&nbsp;**Ortega y Gasset** | *Yo soy yo y mi circunstancia*: I am I and my circumstance. Swap "circumstance" for "context window" and Ortega described every AI ever built, decades early. He also noticed we *have* ideas but *live inside* beliefs, like a fish that never mentions the water. Our Ortega points at the water. |
+| 🤝&nbsp;**Hegel** | Hegel looked at every fight and saw a future friendship. Two sides clash, and out comes something better that keeps the best of both: *Aufhebung*, to cancel and keep at once. Your old code and your new feature aren't enemies; Hegel gets them to shake hands. |
+| ✨&nbsp;**Kondo** | Hold each file. Does it spark joy? No? Thank it for its service and let it go. Not a philosopher, but nobody asks a sharper question: every file, rule, and line here must justify its presence, or into the box it goes. |
+| 🏛️&nbsp;**Cicero** | Rome's greatest talker swore eloquence is no gift from the gods: it's a craft, with rules you can learn and drills you can practise. So our Cicero hears your message the way a Roman crowd would, and tells you exactly where they'd start yawning. |
+| 👁️&nbsp;**Orwell** | Big Brother is watching... your comments. While you sip your coffee and scribble feedback, the agent works in the shadows, woken by every note you leave. Unlike the original, this one is on your side: when an answer is too big for a tiny thread, it slips it into your chat instead. |
+| ⛵&nbsp;**Magallanes** | The only sailor in the room. Everyone *knew* the Earth was round; nobody had sailed around it. With the eastern route closed to him, Magellan simply turned west and kept going, and his crew came home the first to circle the globe. When an AI says "that's too big", Magallanes says: then let's go west. |
 
 <details>
 <summary><b>Work from a clone</b></summary>
