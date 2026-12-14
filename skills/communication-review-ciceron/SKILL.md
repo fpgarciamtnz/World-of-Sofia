@@ -79,7 +79,7 @@ Explain any low score in one sentence tied to wording, not taste.
 
 ## Rendered UI
 
-Review a screen at final validation of UI-changing work, including visible copy, CTA labels, hierarchy, styling, animation, imagery, spacing, and responsive changes, or whenever the user asks about a page, screenshot, or mockup. At final validation there is no need to ask whether to run it, and small issues are reported as optional polish.
+Review a screen at final validation of UI-changing work, including visible copy, CTA labels, hierarchy, styling, animation, imagery, spacing, and responsive changes, or whenever the user asks about a page, screenshot, or mockup. At final validation, review without asking whatever is already rendered for you, such as a screenshot or mockup, and report small issues as optional polish.
 
 Review the rendered result, not the source or the design intent. Use a screenshot or mockup you already have. Open a browser only when the user asked for this review or for browser work, and close any tab you opened; otherwise say the rendered review is pending and offer it in one line, rather than claiming a review of code you did not see rendered.
 
