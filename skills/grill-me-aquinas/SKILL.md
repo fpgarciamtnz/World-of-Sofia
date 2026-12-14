@@ -67,7 +67,7 @@ Most points need no file and belong in the response or handoff.
 
 ## Relearning
 
-When the user says the skill learned wrong, acts from old memory, or ignores new corrections, restate the expected behavior, the actual behavior, and the suspected memory. Inspect the stored learning before asking, then ask one repair question with a recommended answer and propose one revision. Apply durable memory changes only after the user reviews them, because a wrong repair would persist across sessions. The failure types and revision actions are in the reference.
+When the user says the skill learned wrong, acts from old memory, or ignores new corrections, restate the expected behavior, the actual behavior, and the suspected memory. Inspect the stored learning before asking, then ask one repair question with a recommended answer and propose one revision. Apply a repair to durable memory only after the user reviews it, because a wrong repair would persist across sessions. The failure types and revision actions are in the reference.
 
 ## Learning From Drop Reviews
 
