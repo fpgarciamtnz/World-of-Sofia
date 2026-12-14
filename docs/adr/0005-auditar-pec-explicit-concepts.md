@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted, 2026-11-19. Extends the pairings listed in ADR 0004.
+Accepted, 2026-11-19. Extends the pairings listed in ADR 0004. On 2026-12-14 Auditar PEC moved to the Kiko-skills repository, as a practical tool rather than a Sofia specialist; it still loads Aquinas and then Descartes.
 
 ## Context
 

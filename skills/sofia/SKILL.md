@@ -38,11 +38,8 @@ Load a specialist with the Skill tool, by the name the session lists, which may 
 | A message or a screen that must land with its audience | `communication-review-ciceron` | Uptake, friction, and a better version; or an attention ranking and the smallest correction |
 | An animation in code, or a prompt for one | `banco-animaciones-aristoteles` | Candidate prompts, the chosen one adapted, or a checked HTML file |
 | A drop a person is reviewing, with answers too long or too wide for a thread | `live-chat-drop-orwell` | Short answers in each thread; long answers and options in the chat instead, with a one-line pointer in the thread |
-| A PEC or academic submission against its brief and rubric | `auditar-pec` | Requirement and rubric status, reference checks, the concepts it checked |
 
-`auditar-pec` starts only when the user types `/auditar-pec`, so the Skill tool cannot load it: when a task calls for it, tell the user to type it.
-
-Some pairings already live inside the specialists: Magallanes is audited by Descartes, Aquinas gives Descartes the essence to preserve, Aquinas asks Ortega for the origin of each Drop comment it counts, and Auditar PEC loads Aquinas and then Descartes. Let them run as they are written and do not load the same specialist twice for one pass.
+Some pairings already live inside the specialists: Magallanes is audited by Descartes, Aquinas gives Descartes the essence to preserve, and Aquinas asks Ortega for the origin of each Drop comment it counts. Let them run as they are written and do not load the same specialist twice for one pass.
 
 ## Order within a phase
 

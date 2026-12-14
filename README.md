@@ -34,7 +34,6 @@ flowchart LR
 | **[Cicero](skills/communication-review-ciceron)**<br><sub>`communication-review-ciceron`</sub> | Reviews how a message or a rendered screen lands: uptake, tone, attention, and the smallest fix. | A message or copy may be misread, or a UI needs its final review. |
 | **[Aristotle](skills/banco-animaciones-aristoteles)**<br><sub>`banco-animaciones-aristoteles`</sub> | Searches a bank of 703 animation prompts, adapts one, and builds the animation as one HTML file. | You want an animation, motion graphic, or 3D scene made in code. |
 | **[Orwell](skills/live-chat-drop-orwell)**<br><sub>`live-chat-drop-orwell`</sub> | Only for Drop, a tool for reviewing documents with live comments. Long answers and options go to the chat; the comment's thread gets a one-line pointer. | Someone is reviewing a drop, or Drop reports a new comment. |
-| **[Auditar PEC](skills/auditar-pec)**<br><sub>`auditar-pec`</sub> | Audits an academic submission against its brief and rubric, including its references and citations. | You type `/auditar-pec` before delivery. It never starts on its own. |
 | **[Magallanes](skills/boil-the-ocean-magallanes)**<br><sub>`boil-the-ocean-magallanes`</sub> | Takes a huge request at full size: keeps the destination and the limits, and goes around every obstacle. | A rewrite, port, or rebuild looks like too much work, or the way looks blocked. |
 
 Call a skill by name, or describe the work and your agent loads the one that matches.
