@@ -27,7 +27,26 @@ Every skill README must explain the philosopher-derived habit before the practic
 
 `npm run link:skills` (alias `install:skills`) makes `~/.claude/skills/<slug>`, or `$CLAUDE_CONFIG_DIR/skills/<slug>` when set, a link to each `skills/<slug>` that has a `SKILL.md`: a directory junction on Windows, a symlink elsewhere. It removes links whose skill is gone, replaces an installed copy that matches the repository, and moves any other folder in the way to `~/.claude/.backups/world-of-sofia/<slug>-<timestamp>`. It never touches other skills.
 
-With `--pull` it first fetches from GitHub, within 10 seconds, and fast-forwards; a pull that cannot fast-forward is reported and skipped. It prints only what needs attention and logs each run to `.git/sofia-sync.log`. A SessionStart hook runs it with `--pull`; the README shows the hook, and [ADR 0007](docs/adr/0007-linked-not-copied.md) records why.
+With `--pull` it first fetches from GitHub, within 10 seconds, and fast-forwards; a pull that cannot fast-forward is reported and skipped. It prints only what needs attention and logs each run to `.git/sofia-sync.log`. A SessionStart hook in `~/.claude/settings.json` runs it with `--pull`, using the path of your clone; [ADR 0007](docs/adr/0007-linked-not-copied.md) records why:
+
+```json
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"C:/Users/you/World-of-Sofia/scripts/link-skills.mjs\" --pull",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}
+```
 
 ## Manifest Contract
 

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="World of Sofia: the ecosystem where philosophy meets AI">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14122b"/>
+      <stop offset="1" stop-color="#2a1f4a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.35" r="0.55">
+      <stop offset="0" stop-color="#e8c27a" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e8c27a" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .title { font: 600 84px Georgia, 'Times New Roman', serif; fill: #f6ecd6; letter-spacing: 1px; }
+      .sub   { font: 400 24px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #b9b2d6; }
+      .name  { font: italic 400 22px Georgia, 'Times New Roman', serif; fill: #e8c27a; }
+      .dot   { fill: #6f64a8; }
+    </style>
+  </defs>
+  <rect width="1280" height="400" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="400" rx="24" fill="url(#glow)"/>
+  <!-- owl of Minerva on an olive branch -->
+  <g transform="translate(0,-14)" fill="none" stroke="#e8c27a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M606,72 Q622,84 640,86 Q658,84 674,72 Q672,92 670,100 C688,120 686,165 664,184 Q640,195 616,184 C594,165 592,120 610,100 Q608,92 606,72 Z" fill="#1d1838"/>
+    <circle cx="626" cy="108" r="12"/>
+    <circle cx="654" cy="108" r="12"/>
+    <circle cx="626" cy="108" r="4.5" fill="#e8c27a" stroke="none"/>
+    <circle cx="654" cy="108" r="4.5" fill="#e8c27a" stroke="none"/>
+    <path d="M640,117 L635,124 L640,132 L645,124 Z" fill="#e8c27a" stroke="none"/>
+    <path d="M613,128 C609,150 615,170 629,182"/>
+    <path d="M667,128 C671,150 665,170 651,182"/>
+    <path d="M628,145 q4,5 8,0 M644,145 q4,5 8,0 M636,157 q4,5 8,0 M628,169 q4,5 8,0 M644,169 q4,5 8,0" stroke-width="1.6" opacity="0.8"/>
+    <path d="M630,189 l-3,8 M634,190 l0,8 M646,190 l0,8 M650,189 l3,8" stroke-width="1.8"/>
+    <path d="M582,198 Q640,193 698,198" stroke="#8f86c4" stroke-width="2"/>
+    <ellipse cx="596" cy="190" rx="9" ry="3.6" transform="rotate(-25 596 190)" fill="#8f86c4" stroke="none"/>
+    <ellipse cx="684" cy="190" rx="9" ry="3.6" transform="rotate(25 684 190)" fill="#8f86c4" stroke="none"/>
+    <ellipse cx="608" cy="204" rx="8" ry="3.2" transform="rotate(20 608 204)" fill="#8f86c4" stroke="none"/>
+    <ellipse cx="672" cy="204" rx="8" ry="3.2" transform="rotate(-20 672 204)" fill="#8f86c4" stroke="none"/>
+  </g>
+  <text x="640" y="262" text-anchor="middle" class="title">World of Sofia</text>
+  <text x="640" y="304" text-anchor="middle" class="sub">The ecosystem where philosophy meets AI</text>
+  <text x="640" y="358" text-anchor="middle" class="name">Descartes · Aquinas · Ortega y Gasset · Hegel · Kondo · Cicero · Aristotle · Orwell · Magallanes</text>
+</svg>

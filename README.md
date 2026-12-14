@@ -1,128 +1,63 @@
-# World of Sofia
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="World of Sofia: the ecosystem where philosophy meets AI" width="100%">
+</p>
 
-World of Sofia is a small family of skills for Claude Code, coordinated by Sofia. Each skill does its own job from start to finish: take a huge request on at its full size and reach the destination you describe by whatever route stays inside the limits, audit a plan, clarify what a request means, judge code before and after a change, decide what earns its place, review how a message or a screen lands, audit an academic submission, or find and adapt a prompt for an animation made in code.
-
-Sofia coordinates the rest. Claude Code already loads a skill whose description matches the request, so for work one skill covers, that skill runs alone. When work needs several, call `/sofia`: it picks the specialists, orders them, carries each one's findings to the next, and hands back one result ([ADR 0009](docs/adr/0009-sofia-coordinates.md)). The specialists carry no routing of their own; skills that work together say so in their own instructions, and the main pair is Boil the Ocean Magallanes with Audit Plan Descartes. The skills are written for Claude Opus in T3 Code; see [the authoring guidelines](docs/skill-authoring-guidelines.md) and [ADR 0004](docs/adr/0004-few-coordinated-skills.md).
-
-## Install
+**A model never meets the world, only its context.** It reasons over tokens about things, never the things themselves, like a prisoner of Plato's cave reading shadows fluently, where coherence passes for truth and a confident sentence for knowledge. That is an epistemological problem before it is an engineering one: what does the model know, what does it merely assume, and what does its context stand on without saying? Metaphysics has the distinctions it lacks: essence and accident, fact and belief, the thing and its appearance, the category a thing belongs to. Each skill turns one of these distinctions into a method an agent can apply to its own reality.
 
 ```bash
 npx skills add fpgarciamtnz/World-of-Sofia
 ```
 
-The [skills CLI](https://github.com/vercel-labs/skills) asks which skills, agents, and scope to install. Each skill works alone, but install Boil the Ocean Magallanes together with Audit Plan Descartes, since they audit each other's claims. Run `npx skills update` to pick up new versions.
+<p align="center"><sub>The installer asks which agent to install into: Claude Code, Codex, Cursor, and others.</sub></p>
 
-### Work from a clone
+## An ecosystem, not a toolbox
 
-To use the skills straight from a clone, for example while editing them, link them instead of copying them:
+Each skill is independent: it does one job from start to finish and works alone, so a simple task loads only the one it needs. Complex work goes through **Sofia**, who orchestrates the rest along set paths. Every task moves through three phases in order, first make it work, then make it efficient, then make it look right, and each phase has its own lead skills. Sofia picks the ones the task needs and carries each one's findings to the next. Some skills also travel in fixed pairs: Descartes audits Magallanes, and Aquinas hands Descartes the essence a plan must keep.
+
+```mermaid
+flowchart LR
+  S(("Sofia")) --> P1["<b>1 · Make it work</b><br>Aquinas<br>Magallanes<br>Descartes"]
+  P1 --> P2["<b>2 · Make it efficient</b><br>Kondo<br>Hegel<br>Descartes"]
+  P2 --> P3["<b>3 · Make it look right</b><br>Cicero<br>Ortega y Gasset<br>Kondo"]
+```
+
+## The skills
+
+| Skill | What it does | When |
+| --- | --- | --- |
+| **[Sofia](skills/sofia)**<br><sub>`sofia`</sub> | Picks and orders the other skills, carries each one's findings to the next, and hands back one result. | Work needs more than one skill, or you are not sure which fits. |
+| **[Descartes](skills/audit-plan-descartes)**<br><sub>`audit-plan-descartes`</sub> | Separates facts, constraints, and assumptions; gives every limit a source and checks every cut. | A plan needs an evidence check, sources disagree, or finished work needs verifying. |
+| **[Aquinas](skills/grill-me-aquinas)**<br><sub>`grill-me-aquinas`</sub> | Separates what was said, what was meant, and what happened, and finds the essence a plan must keep. | The goal, terms, or scope are unclear, or you want a grill-me session. |
+| **[Ortega y Gasset](skills/implicit-explicit-ortega)**<br><sub>`implicit-explicit-ortega`</sub> | Separates what a text says from what it stands on without saying and what it conveys without meaning to. | Work will be read without your context, or a misunderstanding came from something nobody said. |
+| **[Hegel](skills/synthesis-code-hegel)**<br><sub>`synthesis-code-hegel`</sub> | Before a change, decides whether to reuse, extend, extract, or create; after, judges the real diff. | Before adding a helper or abstraction, or when reviewing a PR or branch. |
+| **[Kondo](skills/earned-presence-kondo)**<br><sub>`earned-presence-kondo`</sub> | Decides whether something earns its cost, and what a rebuild may destroy and must keep. | Deleting, decluttering, deprecating, or a radical redesign. |
+| **[Cicero](skills/communication-review-ciceron)**<br><sub>`communication-review-ciceron`</sub> | Reviews how a message or a rendered screen lands: uptake, tone, attention, and the smallest fix. | A message or copy may be misread, or a UI needs its final review. |
+| **[Aristotle](skills/banco-animaciones-aristoteles)**<br><sub>`banco-animaciones-aristoteles`</sub> | Searches a bank of 703 animation prompts, adapts one, and builds the animation as one HTML file. | You want an animation, motion graphic, or 3D scene made in code. |
+| **[Orwell](skills/live-chat-drop-orwell)**<br><sub>`live-chat-drop-orwell`</sub> | Gives long answers and options in the chat, leaving a one-line pointer in the Drop thread. | Someone is reviewing a drop, or its watch reports a new comment. |
+| **[Auditar PEC](skills/auditar-pec)**<br><sub>`auditar-pec`</sub> | Audits an academic submission against its brief and rubric, including its references and citations. | You type `/auditar-pec` before delivery. It never starts on its own. |
+| **[Magallanes](skills/boil-the-ocean-magallanes)**<br><sub>`boil-the-ocean-magallanes`</sub> | Takes a huge request at full size: keeps the destination and the limits, and goes around every obstacle. | A rewrite, port, or rebuild looks like too much work, or the way looks blocked. |
+
+Call a skill by name, or describe the work and your agent loads the one that matches.
+
+<details>
+<summary><b>Why these names?</b></summary>
+<br>
+
+Each name is a memory handle for a habit: Descartes doubted before he trusted, Kondo asks what sparks joy, Magellan sailed west when the eastern route was closed. Each skill's own README tells its story.
+
+</details>
+
+<details>
+<summary><b>Work from a clone</b></summary>
+<br>
 
 ```bash
 npm install
 npm run check
-npm run link:skills
+npm run link:skills                              # link every skill into ~/.claude/skills (Claude Code)
+npm run new:skill -- "Stoic Triage" "Epictetus"  # create a skill and link it
 ```
 
-`link:skills` makes each `~/.claude/skills/<slug>`, or `$CLAUDE_CONFIG_DIR/skills/<slug>` when that is set, a link to `skills/<slug>`: a directory junction on Windows, a symlink elsewhere. An edit in the repository is live at once, a new skill gets a link, and the link of a removed skill is deleted. A folder already in the way is replaced when it matches the repository, and moved to `~/.claude/.backups/world-of-sofia/` otherwise. Skills from anywhere else are never touched.
+Linking, auto-update on session start, and the rules for new skills are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-To have a machine update itself, add a SessionStart hook to `~/.claude/settings.json` that runs the linker with `--pull`, using the path of your clone:
-
-```json
-{
-  "hooks": {
-    "SessionStart": [
-      {
-        "matcher": "startup|resume",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"C:/Users/you/World-of-Sofia/scripts/link-skills.mjs\" --pull",
-            "timeout": 20
-          }
-        ]
-      }
-    ]
-  }
-}
-```
-
-At the start of each session it fetches from GitHub, within 10 seconds, fast-forwards, and relinks. It never merges or rewrites local work: when the pull cannot fast-forward, it says why and skips it. It stays silent unless a skill was linked or removed, the pull was skipped, or work is waiting to be committed and pushed, and it logs each run to `.git/sofia-sync.log`. See [ADR 0007](docs/adr/0007-linked-not-copied.md).
-
-## Build a new skill
-
-1. Run `npm run new:skill -- "Stoic Triage" "Epictetus"`. It creates `skills/stoic-triage` and links it, so the skill is live at once.
-2. Edit it only in this repository, following [the authoring guidelines](docs/skill-authoring-guidelines.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
-3. Run `npm run check`, then commit and push.
-4. Every Claude Code session on a machine with the hook pulls and relinks at its start, so the skill shows up there by itself.
-
-## How the skills work together
-
-Call a skill by name, such as `/audit-plan-descartes`, or describe the work and let Claude load the skill that matches. Auditar PEC is the exception: it runs only when you type `/auditar-pec`.
-
-**Several at once.** Sofia coordinates work that needs more than one skill, in three phases that run in order. First, make it work: Aquinas, Magallanes, and Descartes until an oracle confirms that a real case runs end to end. Then make it efficient: Kondo, Hegel, and Descartes get the same result with less, while the oracle keeps passing. Last, make it look right: Ciceron, Ortega, and Kondo make it organized and clear. Sofia tells the phase from the evidence, looks for the gaps each phase leaves, and says where the work stands and what the next phase would close. Call `/sofia` alone to see the phases and the family.
-
-**Something huge, or a far destination.** Boil the Ocean Magallanes is Sofia's boil-the-ocean: it keeps the whole of that skill, takes the request at its full size, and treats it as the destination. The destination and the limits stay fixed, and only the route changes. Whatever blocks the way is a limit, which stays; an obstacle, which it goes around, as far around as it takes; or a habit, such as "too much work", which never counts as a limit. Before a long detour it asks the Panama Canal question: do we need to go this far, or can we build a channel through the obstacle? Audit Plan Descartes keeps the voyage honest: every limit has a source, a "can't" is checked before it changes the destination, and arrival counts only when the oracle confirms it.
-
-**A plan.** Descartes separates facts, constraints, and assumptions, records every limit a plan keeps with its source, and checks every cut it makes. When the goal or its terms are unclear, Grill Me Aquinas first separates what was said, what was meant, and what the repository shows, and gives Descartes the essence the plan must preserve.
-
-**A drop.** Right after a drop is created on Drop, Descartes reads it back and checks it against the rules of the skill that made it, since Drop's skills each set their own. Each fix goes into the drop's next version, so its link keeps working. When a person reviews a drop, Drop's own watch wakes the agent on each comment, and Live Chat Drop Orwell gives the answers a thread is too small for, long ones and options, in the chat instead, leaving a one-line pointer in the thread.
-
-**What goes unsaid.** Implicit Explicit Ortega separates what a request, plan, prompt, or document says from what it stands on without saying and what it conveys without meaning to, then decides what to state, what to cut, and what to leave implicit.
-
-**Code.** Synthesis Code Hegel works on both sides of a change: before, it decides from precedent whether to reuse, extend, extract, copy, or create; after, it judges the real diff. Earned Presence Kondo asks whether something deserves to exist at all, and decides what a rebuild may destroy and what must survive.
-
-**Audience.** Communication Review Ciceron reviews how a message or a rendered screen lands. Auditar PEC audits an academic submission against its brief and rubric. It always loads Grill Me Aquinas to settle what the brief asks, then Audit Plan Descartes to separate facts from assumptions, and its report lists every concept it checked.
-
-**Animation.** Banco Animaciones Aristoteles keeps 703 prompts that people shared after making animations in code with Opus, classed by format, theme, style, technique, output, and state. It finds the prompts that fit a request, adapts the chosen one, and, when asked, builds the animation as one HTML file and checks it, crediting the prompt's author.
-
-## Skills
-
-| Skill | Call when | Produces |
-| --- | --- | --- |
-| [Sofia](skills/sofia) | Work needs more than one skill, you are not sure which fits, or you want to see the family. | The deliverable you asked for, the phase it reached (works, efficient, looks right), the gaps left for the next, and the specialists used and why. |
-| [Boil the Ocean Magallanes](skills/boil-the-ocean-magallanes) | A request is huge, such as a rewrite, a port, or a rebuild, or you know where you want to end up and the way looks long or blocked. | The request at full size as the destination, the limits with their sources, an oracle, a route around every obstacle, checked units, and a hand-back. |
-| [Audit Plan Descartes](skills/audit-plan-descartes) | A plan needs an evidence check, sources disagree, prior work or a drop just created needs verifying, or a voyage's limits and arrival need auditing. | A foundation ledger, the limits with their sources, open assumptions, and a final plan or verdict. |
-| [Grill Me Aquinas](skills/grill-me-aquinas) | The goal, terms, or scope are unclear, you want a grill-me session, or you want it to learn your preferences from your Drop review comments. | A said, meant, and happened record, focused questions, essence candidates, and what a plan must preserve. |
-| [Implicit Explicit Ortega](skills/implicit-explicit-ortega) | Work will be read without your context, a misunderstanding came from something nobody said, or you want the implicit made explicit. | What the material says, what it stands on without saying, what it conveys without meaning to, and the sentences to add or cut. |
-| [Synthesis Code Hegel](skills/synthesis-code-hegel) | Code is about to be written and precedent matters, or code has changed and needs judgment before merge. | `reuse`, `extend`, `extract`, `copy carefully`, or `create new`; or leave, rename, extract, merge, split, inline, deprecate, or delete. |
-| [Earned Presence Kondo](skills/earned-presence-kondo) | Something may not earn its cost, or you want a radical rebuild. | A keep-or-remove judgment, or destroy, preserve, and rebuild, with evidence and re-checks. |
-| [Communication Review Ciceron](skills/communication-review-ciceron) | A message, proposal, or copy must land with its audience, or UI work reaches final validation or a screen needs review. | Likely uptake, friction, and a better version; or an attention ranking, severity, and the smallest correction. |
-| [Banco Animaciones Aristoteles](skills/banco-animaciones-aristoteles) | You want to make an animation, motion graphic, explainer, or 3D scene in code, or you are looking for a prompt or ideas for one. | Two or three candidate prompts, the chosen prompt adapted, or the animation as a checked HTML file, with its author credited. |
-| [Live Chat Drop Orwell](skills/live-chat-drop-orwell) | A person is reviewing a drop: you are commenting on it, send its comments, share its link, or Drop's watch reports a new comment. | Short answers in each comment's thread; long answers and options in the chat instead, with a one-line pointer in the thread linking back to the session. |
-| [Auditar PEC](skills/auditar-pec) | You type `/auditar-pec` to check a PEC, theoretical framework, or bibliography against its brief and rubric before delivery; Claude never starts it alone. It stops and asks if the rubric is missing. | The Aquinas and Descartes concepts it checked, requirement and rubric status, reference and citation checks, an evidence ledger, and whether sources support the claims. |
-
-Each skill answers a different question. `code-review` from Claude Code looks for bugs in a diff, while Hegel asks whether the change has the right shape, and Ciceron makes no eye-tracking claim, ranking likely attention from observable evidence.
-
-## Commands
-
-```bash
-npm run check            # lint, validate skills and traces, run tests
-npm run trace            # where the skills landed in the local session logs
-npm run link:skills      # link every skill into Claude Code (alias: install:skills)
-npm run new:skill -- "Stoic Triage" "Epictetus"   # create a skill and link it
-```
-
-## Repository layout
-
-- `skills/<slug>`: one self-contained skill per folder.
-- `scripts`: skill creation, validation, and linking.
-- `templates/skill`: source template for new skills.
-- `docs`: authoring guidelines, decisions, evaluations, and the research behind the skills.
-
-The hard rule is isolation: each skill carries its own manifest, instructions, README, and references, so it works when copied out of its folder.
-
-## Philosophy behind the names
-
-The names are memory handles for practical engineering habits:
-
-| Name | Practical habit |
-| --- | --- |
-| Sofia | The family's name and its coordinator: practical wisdom, Aristotle's phronesis, is seeing which habit a situation calls for and in what measure, so Sofia picks the few a task needs and leaves out the rest. |
-| Magallanes | Take the request on at its full size, keep the destination and the limits, and change the route: with the eastern route closed to him by treaty, Magellan sailed west to reach the Spice Islands. Before sailing the long way, ask whether a canal could cut through, as Panama later did. |
-| Descartes | Separate known facts, constraints, assumptions, and missing evidence before trusting a plan, including the limits it keeps and the cuts it makes. |
-| Aquinas | Separate what defines the goal from what merely happened, then build practical truth from evidence. |
-| Ortega | Tell the ideas we hold and state from the beliefs we stand on without noticing, and remember that every saying says less than it means and more than it intends. |
-| Hegel | Set new code against what already exists, then preserve what works, transform what no longer fits, and remove what is obsolete. It judges resemblance by use, as Wittgenstein taught: call sites and tests outweigh shared names. |
-| Kondo | Ask whether each surviving thing earns the cost of existing before adding more structure. |
-| Aristotle | Sort a heap of things by asking of each what it is, what it is about, how it looks, what it is made with, and what state it is in, so that it can be found by its class and not by luck. |
-| Orwell | The telescreen receives and transmits on the same screen: Drop's watch receives the reviewer's comments, and Orwell transmits the answers a thread is too small for to the chat instead. |
-| Cicero | Judge communication and interfaces by how they direct attention and affect the audience. The UI review borrows its two-pass method from Kahneman. |
+</details>

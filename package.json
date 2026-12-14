@@ -2,7 +2,7 @@
   "name": "world-of-sofia",
   "private": true,
   "version": "0.2.0",
-  "description": "Claude Code skill collection and toolkit for philosopher-derived software work habits.",
+  "description": "Philosopher-derived skills that help any AI model understand its context.",
   "scripts": {
     "lint": "eslint scripts skills",
     "validate:skills": "node ./scripts/validate-skills.mjs",
