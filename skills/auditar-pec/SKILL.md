@@ -33,7 +33,7 @@ Búscala antes que nada, en la carpeta de la entrega, en las rutas que cite `dat
 La auditoría aplica los conceptos de dos skills de la familia y las carga siempre con la herramienta Skill. No esperes a que se activen solas: la persona necesita saber que se han aplicado.
 
 - **`grill-me-aquinas`**, en cuanto tengas la rúbrica y el enunciado, para fijar qué se pide antes de auditar nada. Pregunta solo lo que los documentos no respondan y cambie la auditoría. Termina con su traspaso para `audit-plan-descartes`.
-- **`audit-plan-descartes`**, con ese traspaso, antes del libro de evidencias. Su libro de cimientos es el libro de evidencias de esta auditoría. Haz siempre su auditoría de supuestos, sin preguntar antes: en una entrega, los supuestos son justo lo que el informe debe resolver.
+- **`audit-plan-descartes`**, con ese traspaso, antes del libro de evidencias. Su libro de cimientos es el libro de evidencias de esta auditoría. En lugar de ofrecerla con AskUserQuestion, como pide Descartes, haz siempre su auditoría de supuestos: en una entrega, los supuestos son justo lo que el informe debe resolver.
 
 Al cargar cada una, dilo en una línea: qué skill has cargado y qué conceptos de esta tabla vas a aplicar. Si una no está instalada, dilo también, aplica sus conceptos con la tabla y anótalo en los límites del informe.
 
