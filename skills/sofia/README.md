@@ -9,7 +9,7 @@ Practical use: Call Sofia when work needs more than one Sofia skill, when you ar
 - Tells the phase from the evidence: phase 1 until an oracle confirms that a real case works end to end, phase 2 to get the same result with less, and phase 3 to make it organized and clear. The phases run in that order, because each one guards the next.
 - Gives each phase its leads (Aquinas, Magallanes, and Descartes to make it work; Kondo, Hegel, and Descartes to make it efficient; Ciceron, Ortega, and Kondo to make it look right), its gaps to look for, and a condition that closes it, in `references/phases.md`.
 - Picks the smallest set of specialists that changes the outcome, and loads a single one directly when that is enough.
-- Orders them where one's output is another's input: meaning before planning, precedent before code, the real diff after it, the audience last.
+- When a phase uses more than one, orders them where one's output is another's input: meaning before planning, precedent before code, the real diff after it, the audience last.
 - States what each specialist must hand the next, keeps every verdict attributed, and resolves disagreements from evidence or asks you.
 - Lists the family when called without a task.
 

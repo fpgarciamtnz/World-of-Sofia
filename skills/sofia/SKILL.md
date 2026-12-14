@@ -46,7 +46,7 @@ Some pairings already live inside the specialists: Magallanes is audited by Desc
 
 ## Order within a phase
 
-Order matters where one specialist's output is another's input:
+When a phase uses more than one specialist, order matters where one's output is another's input:
 
 - Meaning before planning: a plan audited against the wrong goal passes for the wrong reasons, so Aquinas runs before Descartes when the goal or its terms are unclear.
 - Precedent before code and judgment after it: Hegel runs before writing when precedent matters, and again on the real diff, never on an imagined one.
