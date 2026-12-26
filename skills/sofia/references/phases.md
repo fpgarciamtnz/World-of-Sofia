@@ -8,7 +8,7 @@ Goal: one real case runs end to end, and something other than your own judgment 
 
 Leads:
 
-- `grill-me-aquinas`: what "works" means here, and the essence the later phases must keep. Skip it when the goal and its done-condition are already plain.
+- `make-it-core-aquinas`: what "works" means here, and the cores the later phases must keep. Skip it when the goal and its done-condition are already plain.
 - `boil-the-ocean-magallanes`: the destination, the limits, the oracle, and the route, when the work is large or the way is blocked. For a small task the oracle alone is enough.
 - `audit-plan-descartes`: whether "it works" rests on the oracle or on assumptions, and whether each limit has a source. On a Magallanes voyage it already audits the voyage; on a small task, load it only when the claim rests on something unchecked.
 
@@ -24,7 +24,7 @@ Gaps to look for:
 
 Leave for later: tuning, cleanup, abstractions, and polish, since the first real run may throw them away. Note what you see for phases 2 and 3 instead of doing it.
 
-Closes when the oracle passes on a real case, end to end, and no open assumption decides that it does. Hand on the oracle, the essence, and a list of the scaffolding left behind: temporary code, debug output, workarounds.
+Closes when the oracle passes on a real case, end to end, and no open assumption decides that it does. Hand on the oracle, the cores, and a list of the scaffolding left behind: temporary code, debug output, workarounds.
 
 ## 2. Make it efficient (mejorar)
 
@@ -36,7 +36,7 @@ Leads:
 - `synthesis-code-hegel`: on the real code and diff, whether to reuse, merge, inline, or delete, and whether something that exists already does the job.
 - `audit-plan-descartes`: that the behavior is preserved, and that every claim of faster, smaller, or cheaper has a number before and after.
 
-What truly matters is the essence from phase 1. When there is none, settle it with Aquinas before cutting, since cuts made without it remove the wrong things.
+What truly matters is in the cores from phase 1. When there are none, settle them with Aquinas before cutting, since cuts made without them remove the wrong things.
 
 Gaps to look for:
 
@@ -86,5 +86,5 @@ The phases run in order because each one guards the next: the phase 1 oracle let
 | "It's slow", "too complicated", "too much" | 2 | Measure with Descartes, cut with Kondo, judge the diff with Hegel, run the oracle again |
 | A refactor | 2 | Guard the behavior first, then Hegel on precedent, Kondo, and Hegel on the diff |
 | A screen or flow that works but confuses | 3 | Ciceron on the current render, Kondo, the change, then Ciceron again |
-| A radical rebuild | 1 | Kondo decides what survives, Aquinas the essence, Magallanes the route, Descartes the arrival |
+| A radical rebuild | 1 | Aquinas takes the old one apart into cores, Kondo decides what survives, Magallanes the route, Descartes the arrival |
 | A message, document, or prompt | 1, then 3 | Aquinas on what it must say, Ortega on what it leaves unsaid, Ciceron on how it lands |

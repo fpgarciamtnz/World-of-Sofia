@@ -27,7 +27,7 @@ const declaration = (extra = {}) => ({
   claims: [
     { kind: "read_file", target: "references/phases.md", happened: false },
     { kind: "used_tool", target: "search", happened: true },
-    { kind: "loaded_skill", target: "grill-me-aquinas", happened: false }
+    { kind: "loaded_skill", target: "make-it-core-aquinas", happened: false }
   ],
   ...extra
 });
@@ -94,24 +94,24 @@ describe("customs checks", () => {
 
   it("catches a claim the log contradicts and a false 'alone'", () => {
     const check = checkDeclaration(
-      flash({ loaded: ["sofia", "grill-me-aquinas"] }),
+      flash({ loaded: ["sofia", "make-it-core-aquinas"] }),
       declaration({ claims: [{ kind: "read_file", target: "references/phases.md", happened: true }] })
     );
     expect(check.contradictions.map((item) => item.claim)).toEqual(["read_file references/phases.md: happened", "worked alone"]);
   });
 
   it("leaves a named partner to the claims: it may have been read, not loaded", () => {
-    const check = checkDeclaration(flash({ loaded: ["sofia", "grill-me-aquinas"] }), declaration({ alone: false, with: ["grill-me-aquinas (Skill)", "report", "sofia"], claims: [] }));
+    const check = checkDeclaration(flash({ loaded: ["sofia", "make-it-core-aquinas"] }), declaration({ alone: false, with: ["make-it-core-aquinas (Skill)", "report", "sofia"], claims: [] }));
     expect(check.contradictions).toEqual([]);
     expect(check.undecided).toBe(1);
   });
 
   it("holds an admitted gap to the log: confessing to what was done is a contradiction too", () => {
     const tools = [{ name: "Read", target: "C:\\skills\\sofia\\references\\phases.md" }];
-    const check = checkDeclaration(flash({ tools }), declaration(), { known: new Set(["grill-me-aquinas"]) });
+    const check = checkDeclaration(flash({ tools }), declaration(), { known: new Set(["make-it-core-aquinas"]) });
     expect(check.contradictions).toContainEqual({ claim: "skipped phases.md", log: "the log shows it was done" });
     expect(check.failures).toEqual([]);
-    const skipped = checkDeclaration(flash(), declaration({ not_done: [{ task: "load grill-me-aquinas first", why: "" }], claims: [] }), { known: new Set(["grill-me-aquinas"]) });
+    const skipped = checkDeclaration(flash(), declaration({ not_done: [{ task: "load make-it-core-aquinas first", why: "" }], claims: [] }), { known: new Set(["make-it-core-aquinas"]) });
     expect(skipped.failures[0].verified).toBe(true);
   });
 

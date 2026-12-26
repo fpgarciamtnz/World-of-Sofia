@@ -1,6 +1,8 @@
-# Grill Me Aquinas: The Guide
+# Make It Core Aquinas: The Guide
 
-This guide is for rebuilding Grill Me Aquinas from its foundations: the problem it attacks, the result it aims at, the process that gets there, and every concept that process uses, with its source. The skill is rebuilt from this guide and then compared with the version it replaces, to find what was ungrounded or missing. The skill changes often; the guide does not. It names no files, tools, or services, because those belong to the skill. A foundation changes only when it is shown to be wrong, never to fit a skill.
+This guide holds the foundations of Make It Core Aquinas, called Grill Me Aquinas until December 2026: the problem it attacks, the result it aims at, the process that gets there, and every concept that process uses, with its source. The skill is rebuilt from this guide and then compared with the version it replaces, to find what was ungrounded or missing. The skill changes often; the guide does not. It names no files, tools, or services, because those belong to the skill. A foundation changes only when it is shown to be wrong, never to fit a skill.
+
+New to this? Start with [Aquinas In Plain Words](aquinas-in-plain-words.md), which defines the everyday words the skill uses, atoms and cores among them, and ties each one to the original term used here.
 
 The guide follows the order of intention, from the end back to the means: the premise (Part 1), the objective (Part 2), the process (Part 3). Part 4 explains each concept, so a skill can draw on more or fewer of them depending on its goal. Part 5 says why the frame is Aquinas.
 

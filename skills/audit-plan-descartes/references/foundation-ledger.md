@@ -9,5 +9,5 @@ Useful prompts:
 - What evidence would upgrade this assumption?
 - Is this a limit with a source I checked, an obstacle on one route, or only distance?
 - Does the check that proves the work actually cover this claim, or only something near it?
-- If Grill Me Aquinas supplied essence context, does the plan preserve project essence or only match surface wording?
-- Is the plan treating an accident, habit, or open potency as if it were a project law?
+- If Make It Core Aquinas left a cores document, does the plan keep its essential atoms, or only match the wording?
+- Is the plan treating a detail, something repeated, or something only possible as if it were a rule?

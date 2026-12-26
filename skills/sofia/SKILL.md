@@ -29,7 +29,7 @@ Load a specialist with the Skill tool, by the name the session lists, which may 
 
 | The task raises | Specialist | What it hands on |
 | --- | --- | --- |
-| What the request means, its scope, or its terms | `grill-me-aquinas` | Said, meant, and happened; the essence a plan must preserve; constraints and non-goals |
+| What an idea or a request means, its scope, or its terms; or a finished piece that is hard to judge | `make-it-core-aquinas` | A cores document: what is essential, what is a detail, what is only possible, and which rules hold |
 | Whether a plan or prior work can be trusted, sources that disagree, or a drop just created | `audit-plan-descartes` | A foundation ledger, every limit with its source, open assumptions, a verdict |
 | Something huge, or a far destination with a long or blocked way | `boil-the-ocean-magallanes` | The destination, the limits, an oracle, a route, checked units, a hand-back |
 | Work that will be read without this context, or a misunderstanding nobody said | `implicit-explicit-ortega` | What it says, what it stands on, what it conveys, the sentences to add or cut |
@@ -38,7 +38,7 @@ Load a specialist with the Skill tool, by the name the session lists, which may 
 | A message or a screen that must land with its audience | `communication-review-ciceron` | Uptake, friction, and a better version; or an attention ranking and the smallest correction |
 | A drop a person is reviewing, with answers too long or too wide for a thread | `live-chat-drop-orwell` | Short answers in each thread; long answers and options in the chat instead, with a one-line pointer in the thread |
 
-Some pairings already live inside the specialists: Magallanes is audited by Descartes, Aquinas gives Descartes the essence to preserve, and Aquinas asks Ortega for the origin of each Drop comment it counts. Let them run as they are written and do not load the same specialist twice for one pass.
+Some pairings already live inside the specialists: Magallanes is audited by Descartes, Aquinas gives Descartes the cores a plan must keep, and Aquinas asks Ortega for the origin of each Drop comment it counts. Let them run as they are written and do not load the same specialist twice for one pass.
 
 ## Order within a phase
 
@@ -52,7 +52,7 @@ When a phase uses more than one specialist, order matters where one's output is 
 
 ## Handoffs
 
-After each specialist, state in a line or two what the next one must keep: the essence, the limits, the open assumptions, a verdict. Keep each verdict attributed to the specialist that reached it rather than blending them into one opinion, since a blend hides which evidence supports which judgment. When two specialists disagree, show both with their evidence and resolve it from the evidence, or ask the user when the choice is theirs. When something is missed, send it back to the specialist that owns it instead of patching it in Sofia's voice.
+After each specialist, state in a line or two what the next one must keep: the cores, the limits, the open assumptions, a verdict. Keep each verdict attributed to the specialist that reached it rather than blending them into one opinion, since a blend hides which evidence supports which judgment. When two specialists disagree, show both with their evidence and resolve it from the evidence, or ask the user when the choice is theirs. When something is missed, send it back to the specialist that owns it instead of patching it in Sofia's voice.
 
 ## Called without a task
 

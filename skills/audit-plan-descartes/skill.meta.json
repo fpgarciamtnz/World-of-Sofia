@@ -18,7 +18,7 @@
     "references/drop-verification.md",
     "references/foundation-ledger.md"
   ],
-  "version": "0.4.0",
+  "version": "0.5.0",
   "tracers": {
     "lands": [
       "assumption|supuesto",

@@ -7,7 +7,7 @@ Practical use: use it when a request, plan, prompt, handoff, document, or skill 
 ## How it differs from Descartes and Aquinas
 
 - **Audit Plan Descartes** sorts claims that are already on the table into facts and assumptions by their evidence. Ortega finds the beliefs that never became claims, so they can be stated, and then audited.
-- **Grill Me Aquinas** reads the user's request for what they said, what they meant, and what happened. Ortega reads any material, including your own plan and text written for others, and also catches what a text conveys beyond what its writer meant.
+- **Make It Core Aquinas** takes what the user brings apart into what it says, so they can build from it. Ortega looks at what a text stands on without saying, and at what it conveys beyond what its writer meant.
 
 ## Sources
 

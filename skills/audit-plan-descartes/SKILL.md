@@ -14,11 +14,11 @@ The focus is on establishing what evidence and proof show that the material we a
 1. Gather direct evidence before asking planning questions, since most questions can be answered by inspection.
 2. Build the foundation ledger:
    - `Foundation-Fact`: directly observed, with its source, such as a path, command output, or document.
-   - `Foundation-Constraint`: a requirement stated by the user, a project law, or the environment.
+   - `Foundation-Constraint`: a requirement stated by the user, a project rule, or the environment.
    - Unresolved assumption: anything inferred, along with the evidence that would upgrade it.
 3. Keep inference out of the facts. A claim that sounds settled but has no source stays an assumption until it is checked.
 4. Record every limit the plan keeps with its source, and check every cut that makes the plan smaller than the request, as described below.
-5. If essence context is available, run the essence-fit check below.
+5. If there is a cores document or other evidence of what is essential, check the plan against it as described below.
 6. When an unresolved assumption could change the plan, offer an assumption audit before finalizing, using AskUserQuestion with `Audit this plan` first and `Do not review the plan` second. When none could, finalize without asking. In plan mode, put the ledger in the plan.
 
 An assumption audit tries to break the plan: check each assumption against evidence, name what would change if it were false, and adjust the plan or list what must be verified first.
@@ -35,11 +35,11 @@ A cut is different. "Too big for now", "phase 2", "out of scope", "start simpler
 
 Right after a drop is created on Drop, or gets a new version, read it back and verify it, since reviewers open what Drop stored, not the draft it was made from. Drop's skills do not share one standard, so check the drop against the rules of the skill that made it. Reading it back is the audit here, so run it without asking first, and follow [references/drop-verification.md](references/drop-verification.md).
 
-## Essence Fit
+## Does It Keep What Is Essential?
 
-Run this check only when there is evidence to support it. Valid sources are explicit user correction, `.agents/CONTEXT.md`, `.agents/adr/`, `.agents/aquinas/essence-ledger.md`, repository facts, or a `grill-me-aquinas` handoff.
+Run this check only when there is evidence to support it. The best source is the cores document that `make-it-core-aquinas` leaves, in `.agents/aquinas/` or as a drop. Others are an explicit user correction, `.agents/CONTEXT.md`, `.agents/adr/`, or repository facts.
 
-Check whether the plan preserves project essence, respects project laws, avoids treating accidents as constraints, and does not rely on an unresolved potency as if it were fact. An essence claim without such a source is an unresolved assumption. If the plan is factually sound but violates project essence, surface that as an essence-fit risk, and adjust the plan or mark the conflict explicitly.
+Check that the plan keeps what is essential, follows the rules, does not treat a detail as a constraint, and does not use something only possible as if it were a fact. A core still marked as proposed or open is an unresolved assumption, and so is any claim about what is essential without such a source. If the plan is factually sound but loses something essential, say so as a risk of its own, and adjust the plan or mark the conflict explicitly.
 
 Read [references/foundation-ledger.md](references/foundation-ledger.md) for prompts when a claim is hard to classify.
 
@@ -48,7 +48,7 @@ Read [references/foundation-ledger.md](references/foundation-ledger.md) for prom
 - Foundation ledger
 - Data needed to upgrade unresolved assumptions
 - Limits with their sources, and each cut with its evidence, when the plan is smaller than the request
-- Essence fit, when essence context is available
+- Whether the plan keeps what is essential, when there is evidence of it
 - Assumption audit, when run
 - Final plan, or for prior work such as a drop, a verdict on what is verified, what is not, and what to check or fix next
 

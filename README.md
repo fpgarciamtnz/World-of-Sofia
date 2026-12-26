@@ -12,7 +12,7 @@ npx skills add fpgarciamtnz/World-of-Sofia
 
 ## An ecosystem, not a toolbox
 
-Each skill is independent: it does one job from start to finish and works alone, so a simple task loads only the one it needs. Complex work goes through **Sofia**, who orchestrates the rest along set paths: she picks the skills a task needs, puts them in order, and carries each one's findings to the next. Some skills also travel in fixed pairs: Descartes audits Magallanes, and Aquinas hands Descartes the essence a plan must keep.
+Each skill is independent: it does one job from start to finish and works alone, so a simple task loads only the one it needs. Complex work goes through **Sofia**, who orchestrates the rest along set paths: she picks the skills a task needs, puts them in order, and carries each one's findings to the next. Some skills also travel in fixed pairs: Descartes audits Magallanes, and Aquinas hands Descartes the cores a plan must keep.
 
 ## The skills
 
@@ -20,7 +20,7 @@ Each skill is independent: it does one job from start to finish and works alone,
 | --- | --- | --- |
 | **[Sofia](skills/sofia)**<br><sub>`sofia`</sub> | Picks and orders the other skills, carries each one's findings to the next, and hands back one result. | Work needs more than one skill, or you are not sure which fits. |
 | **[Descartes](skills/audit-plan-descartes)**<br><sub>`audit-plan-descartes`</sub> | Separates facts, constraints, and assumptions; gives every limit a source and checks every cut. | A plan needs an evidence check, sources disagree, or finished work needs verifying. |
-| **[Aquinas](skills/grill-me-aquinas)**<br><sub>`grill-me-aquinas`</sub> | Separates what was said, what was meant, and what happened, and finds the essence a plan must keep. | The goal, terms, or scope are unclear, or you want a grill-me session. |
+| **[Aquinas](skills/make-it-core-aquinas)**<br><sub>`make-it-core-aquinas`</sub> | Takes an idea or a finished piece apart into single claims, gathers them into cores, and leaves a document to build from. [The words it uses](docs/guides/aquinas-in-plain-words.md). | The goal or scope is unclear, a finished draft is hard to judge, or a rebuild is coming. |
 | **[Ortega y Gasset](skills/implicit-explicit-ortega)**<br><sub>`implicit-explicit-ortega`</sub> | Separates what a text says from what it stands on without saying and what it conveys without meaning to. | Work will be read without your context, or a misunderstanding came from something nobody said. |
 | **[Hegel](skills/synthesis-code-hegel)**<br><sub>`synthesis-code-hegel`</sub> | Before a change, decides whether to reuse, extend, extract, or create; after, judges the real diff. | Before adding a helper or abstraction, or when reviewing a PR or branch. |
 | **[Kondo](skills/earned-presence-kondo)**<br><sub>`earned-presence-kondo`</sub> | Decides whether something earns its cost, and what a rebuild may destroy and must keep. | Deleting, decluttering, deprecating, or a radical redesign. |

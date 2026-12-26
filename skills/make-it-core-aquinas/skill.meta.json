@@ -1,0 +1,28 @@
+{
+  "id": "world-of-sofia.make-it-core-aquinas",
+  "slug": "make-it-core-aquinas",
+  "title": "Make It Core Aquinas",
+  "philosopher": "Thomas Aquinas",
+  "summary": "Takes an idea or a finished piece apart into atoms, gathers them into cores the user says in their own words, and leaves one cores document to work from before writing or building. Also learns the user's preferences by counting signs in their Drop review comments. Adapted from https://github.com/onmax/skills/tree/main/skills/grill-with-docs.",
+  "tags": [
+    "aquinas",
+    "cores",
+    "intent",
+    "context"
+  ],
+  "status": "draft",
+  "sourceRepo": "https://github.com/fpgarciamtnz/World-of-Sofia/tree/main/skills/make-it-core-aquinas",
+  "installCommand": "npx skills add fpgarciamtnz/World-of-Sofia --skill make-it-core-aquinas",
+  "references": [
+    "references/cores-document.md",
+    "references/learning.md",
+    "references/drop-signs.md"
+  ],
+  "version": "1.0.0",
+  "tracers": {
+    "lands": [
+      "\\bcores?\\b|n[uú]cleos?",
+      "\\batoms?\\b|[aá]tomos?"
+    ]
+  }
+}

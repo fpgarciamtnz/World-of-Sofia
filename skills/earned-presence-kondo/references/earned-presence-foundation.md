@@ -71,7 +71,7 @@ Use the skill when the user explicitly says or strongly implies:
 In these cases, the skill participates in both destruction and rebuild:
 
 - `destroy`: identify what old structure, option, branch, abstraction, UI, workflow, or rule no longer earns its cost.
-- `preserve`: identify what essence, user value, behavior, data, trust, accessibility, safety, or recovery path must survive.
+- `preserve`: identify what essential purpose, user value, behavior, data, trust, accessibility, safety, or recovery path must survive.
 - `rebuild simpler`: propose the smaller replacement shape only after the preserve list is clear.
 
 Radical posture does not mean careless deletion. It means the existing form no longer receives default protection merely because it exists.

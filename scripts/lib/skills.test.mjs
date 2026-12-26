@@ -27,9 +27,9 @@ describe("skill validation helpers", () => {
       "boil-the-ocean-magallanes",
       "communication-review-ciceron",
       "earned-presence-kondo",
-      "grill-me-aquinas",
       "implicit-explicit-ortega",
       "live-chat-drop-orwell",
+      "make-it-core-aquinas",
       "sofia",
       "synthesis-code-hegel"
     ]);
