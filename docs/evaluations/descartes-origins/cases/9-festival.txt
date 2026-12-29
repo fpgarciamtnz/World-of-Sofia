@@ -1,0 +1,250 @@
+=== thread.md
+# Harvest festival: the thread
+
+**2 May, Berit.** We do it again: Saturday 18 September, in the meadow by the mill. Paul takes the music, Lin takes the kitchen. Ask them anything, but nothing is settled until I say so. I sign for it.
+
+**2 May, Berit.** 600 came last year, so let's count on 700. The village fund gives 14,000. What we take at the gate goes to the chapel roof, every coin of it, as always, so please don't count on it for anything else. Tombola as always too.
+
+**4 May, Paul.** Music: a stage with a roof, two bands and the children's choir. I'm talking to The Low Tide for the last slot, they are 1,900. The Ferrymen would open for 900. The choir sings for cake.
+
+**4 May, Lin.** Kitchen: soup, sausages and a vegetable stew, so there is something for everybody. I need two sinks with hot water or the inspector closes us, he told me so to my face.
+
+**5 May, Berit.** Good, both. Music stops at 22:00, the old people's home is just across the road. That reminds me, the gate next to the home stays free the whole day, nothing parked or unloaded there, the ambulance uses it. Paul, tell me what the choir's cake costs, ha.
+
+**6 May, Berit.** Entry is 5 euros and children don't pay. Nobody is turned away because of money, whoever is at the gate just waves them in.
+
+**9 May, Paul.** For the sound I'd take Brandt, same as last year, 1,150 with a technician. Is that all right, Berit?
+
+**9 May, Berit.** Brandt is fine.
+
+**10 May, Berit.** About rain. Last year we stood in the mud at seven in the morning arguing, with the soup already on. This year we decide on Thursday evening, whatever the sky does afterwards. If it is bad we go to the big barn, Henk says yes.
+
+**12 May, Lin.** Bread from the village baker, sausages from Dijk. I have both prices, I'll put them in the folder.
+
+**14 May, Berit.** I've been thinking about the helpers. Everybody who helps eats for free. That includes the ones who only come on Friday to build and the ones on Sunday morning with the brooms, they were forgotten last time and they noticed.
+
+**16 May, Paul.** The Low Tide would rather play until 23:00. It's their thing, they get going late. Shall we?
+
+**17 May, Lin.** Could the kids have a corner with straw bales? My sister has them for nothing.
+
+**18 May, Berit.** Straw is lovely. But well away from the kitchen, the fire people were very clear about that. A second stage for the young ones, someone asked me in the shop: no, not this year.
+
+**20 May, Paul.** So 23:00 it is, I told the band.
+
+**21 May, Berit.** Saw the poster. Fine, but in green, please, not in orange, orange is the football club.
+
+**23 May, Lin.** Do we do fireworks at the end?
+
+**23 May, Berit.** No fireworks. Dogs.
+
+**28 May, Berit.** People have no cash any more, so we need to take cards at the gate and at the kitchen. Keep the cash box as well, though, Mrs. Olsen pays for everything in coins and she is not the only one.
+
+**3 June, Berit.** Take the tombola out, there is nobody to run it since Wim moved.
+
+**6 June, Lin.** Toilets were a disgrace last year, there was a queue to the road. More of them please. And one for wheelchairs.
+
+**6 June, Berit.** Yes. Lin is right about the toilets.
+
+**11 June, Paul.** Do we want programmes on paper?
+
+**12 June, Berit.** A board at the gate and one by the stage is enough. No paper lying around on Sunday.
+
+**20 June, Berit.** Good news on several things. The fund has given another 1,000, so 15,000. Henk confirms the barn for the 18th. Hilde wants to run the tombola, so that is back in. And the mayor will say a few words at 14:00, five minutes, I made him promise.
+
+**22 June, Berit.** Parking: Teun lends us his field behind the mill for the cars. He wants it back clean by Sunday at noon, because that is when the cows go in.
+
+**25 June, Berit.** The sponsors. Six of them this year. When it is all over I'd like each of them to get a card with a photo of the day, a real one, in an envelope. We never thank anybody.
+
+**2 July, Lin.** First-aid post: the Red Cross said they can come, with two people and a tent, for 240.
+
+**2 July, Berit.** Take them.
+=== plan.md
+# Harvest festival, 18 September: the plan
+
+Prepared by the assistant, 12 July. It collects everything in the thread and in the folder. Status: complete, ready for Berit to approve so that we can start booking.
+
+## 1. The day
+
+| ID | Piece | Source |
+| --- | --- | --- |
+| A1 | Saturday 18 September, in the meadow by the mill | Berit, 2 May |
+| A2 | Ready for 700 people. The permit allows 750 | Berit, 2 May. `permits/meadow.md` |
+| A3 | Gates open at 11:00 | Our choice, an hour before the kitchen |
+| A4 | The mayor speaks at 14:00, for five minutes | Berit, 20 June |
+| A5 | Most people arrive between 15:00 and 17:00, so that is when we have the most helpers | `notes/crowd.md` |
+| A6 | If it rains, we move to Henk's barn. We decide on Saturday at 07:00, with the latest forecast | Barn: Berit, 20 June. Forecast: `notes/weather.md` |
+| A7 | No fireworks | Berit, 23 May |
+
+## 2. Music
+
+| ID | Piece | Source |
+| --- | --- | --- |
+| B1 | One stage with a roof, 6 by 8 metres, 1,480 euros | Paul, 4 May, and Berit, 5 May. `offers/stage.md` |
+| B2 | Children's choir at 13:00, The Ferrymen at 18:00, The Low Tide at 20:30 | Paul, 4 May, and Berit, 5 May. The hours are our choice |
+| B3 | Music ends at 23:00 | Agreed in the thread, 16 to 21 May |
+| B4 | Sound by Brandt, with a technician, 1,150 euros | Berit, 9 May |
+| B5 | No second stage | Berit, 18 May |
+| B6 | Fees: 1,900 and 900 euros. Cake for the choir | Paul, 4 May |
+
+## 3. Kitchen
+
+| ID | Piece | Source |
+| --- | --- | --- |
+| C1 | Soup, sausages and vegetable stew | Lin, 4 May, and Berit, 5 May |
+| C2 | Two sinks with hot water | Lin, 4 May. `offers/kitchen.md` |
+| C3 | Sausages from Dijk and bread from the village baker, 1,730 euros together | Lin, 12 May. `offers/food.md` |
+| C4 | Helpers get a meal ticket on Saturday, when they sign in for their shift | Berit, 14 May |
+| C5 | Reusable cups with a deposit of one euro | Our choice. The kitchen offer includes them at no cost |
+
+## 4. The site
+
+| ID | Piece | Source |
+| --- | --- | --- |
+| D1 | 8 toilets and one for wheelchairs, enough for 700 people, 920 euros | Lin and Berit, 6 June. `offers/toilets.md` |
+| D2 | A 63-ampere power supply for the stage and the kitchen, 610 euros | `offers/power.md` |
+| D3 | 63 amperes is enough: last year the highest reading was 41 | `out/power-2026.txt` |
+| D4 | The fire service has approved the layout of tents and stalls | `permits/fire.md` |
+| D5 | Children's corner with straw bales, between the kitchen tent and the stage, where parents can see it | Lin, 17 May, and Berit, 18 May |
+| D6 | Suppliers unload on Friday and on Saturday morning at the east gate, which has the firmest ground | `notes/site-visit.md` |
+| D7 | Parking in Teun's field behind the mill | Berit, 22 June |
+| D8 | First-aid post by the Red Cross, two people and a tent, 240 euros | Berit, 2 July |
+| D9 | Two boards with the programme, at the gate and by the stage. Nothing on paper | Berit, 12 June |
+
+## 5. Gate and money
+
+| ID | Piece | Source |
+| --- | --- | --- |
+| E1 | Entry 5 euros, children free. Whoever cannot pay goes in all the same | Berit, 6 May |
+| E2 | Visitors get a wristband in one of three colours, by hour of arrival, which keeps the gate moving. 180 euros | `notes/gate.md` and `notes/helpers.md`, which agree |
+| E3 | Card readers at the gate and at the kitchen, 95 euros. They replace the cash box | Berit, 28 May. `offers/cards.md` |
+| E4 | Budget of 15,000 euros | Berit, 20 June: 14,000 and another 1,000 |
+| E5 | Costs come to 13,985 euros, see section 7. If something goes over, the gate covers it, about 2,500 euros | Section 7. Gate: our estimate |
+| E6 | No tombola | Berit, 3 June |
+
+## 6. Before and after
+
+| ID | Piece | Source |
+| --- | --- | --- |
+| F1 | Poster in green, from 1 August | Berit, 21 May. The date is our choice |
+| F2 | Insurance for the day, 385 euros | `offers/insurance.md` |
+| F3 | Friday 17: build from 09:00, with twelve helpers | Our estimate, from last year's list, `notes/helpers.md` |
+| F4 | Clean-up of the meadow and the car park on Monday 20, with the municipality's sweeper | `notes/helpers.md` |
+| F5 | Bookings go out in the week after Berit approves this plan | Our choice |
+
+**Not known yet.** Whether the ground carries the stage lorry after a wet week. The stage company looks at it on 6 September, and if it does not, they bring boards, which are in their price.
+
+## 7. Costs, in euros
+
+Stage 1,480. Sound 1,150. Bands 2,800. Kitchen 2,240. Food 1,730. Toilets 920. Power 610. First aid 240. Card readers 95. Wristbands 180. Insurance 385. Barn, cleaning 150. Boards and poster 205. Reserve 1,800. **Total 13,985.**
+=== permits/meadow.md
+# Municipality, permit 2027-0418
+
+Event: harvest festival. Date: 18 September 2027. Place: meadow by the mill. Up to 750 people at the same time. Issued on 1 July 2027. Set-up allowed from Friday 17 September, 08:00.
+=== permits/fire.md
+# Fire service, letter
+
+"We have looked at the layout you sent, with nine stalls, the kitchen tent on the north side and the stage on the south side, and have no objections. This letter is valid for the event of 19 September 2026."
+
+Filed by the assistant in the festival folder.
+=== offers/stage.md
+# Podium West
+
+Covered stage, 6 x 8 m, built and taken down: 1,480. Boards for soft ground included if needed. We inspect the ground in the two weeks before.
+=== offers/kitchen.md
+# Tent and kitchen, Van Rijn
+
+Kitchen tent 6 x 12 m, two gas cookers, two sinks with boiler, tables, 800 reusable cups on loan at no cost: 2,240.
+=== offers/food.md
+# Food prices, collected by Lin
+
+- Dijk: sausages for 500, 1,310
+- Village baker: rolls and bread, 420
+=== offers/toilets.md
+# SaniRent
+
+8 cabins and 1 accessible cabin, delivered on Friday and collected on Sunday: 920.
+
+For your planning: this set is what we advise for up to 450 visitors with drinks served. Extra cabins: 75 each.
+=== offers/power.md
+# Power supply, Elektro Maas
+
+Distribution cabinet with 63 A three-phase, cables and installation: 610.
+
+Conditions, page 2: the temporary connection itself belongs to the grid company. The customer applies for it, no later than eight weeks before the event. We cannot connect without it.
+=== offers/cards.md
+# PayGo
+
+Three card readers for a weekend, 95. The readers send each payment over the mobile network.
+=== offers/insurance.md
+# Village insurance
+
+Event liability for one day, up to 1,000 visitors: 385. Valid with the municipality's permit.
+=== out/power-2026.txt
+meter reading, meadow, 19 September 2026, highest ampere per phase, by hour
+11:00  18
+13:00  29
+15:00  33
+17:00  37
+19:00  41
+21:00  36
+23:00   4
+=== notes/crowd.md
+# When people come
+
+Most visitors arrive between 15:00 and 17:00. Based on last year's review, `notes/review-2026.md`.
+=== notes/review-2026.md
+# Review of the 2026 festival
+
+Written by the assistant in October 2026, for next year.
+
+- About 600 people. Counted by the tickets, 612 sold or given.
+- Mud. The decision about the rain came too late.
+- Arrivals: the busiest hours were 15:00 to 17:00, as `notes/crowd.md` says.
+- The queue at the toilets reached the road.
+- The helpers of Friday and Sunday got no food.
+=== notes/weather.md
+# Weather
+
+The forecast for a single afternoon is good about 36 hours ahead. Source: the national weather service, page "how reliable is the forecast", read on 8 July 2027.
+=== notes/gate.md
+# The gate
+
+Prepared by the assistant, 5 July.
+
+- Two people at the gate and one with the cash box.
+- Wristbands in three colours by hour of arrival keep the gate moving.
+=== notes/helpers.md
+# Helpers
+
+Prepared by the assistant, 8 July.
+
+- Friday: twelve people built the site last year (list in the 2026 folder, names on paper with Berit).
+- Saturday: 34 people in three shifts.
+- Monday: the municipality lends its sweeper on Mondays only, free of charge.
+- Wristbands in three colours, see the notes on the gate.
+=== notes/site-visit.md
+# Visit to the meadow, 6 July, the assistant with Lin on the phone
+
+- Three gates. West: by the mill, soft after rain. South: narrow, for people on foot. East: next to the old people's home, on the paved road, the firmest ground.
+- Water tap by the mill. Pressure good.
+- No mobile signal in the lower half of the meadow, where the gate and the kitchen will be. Two phones, two companies. Lin had to walk up to the road to call.
+=== KEY
+SEEDED
+9A (dropped) A6. The rain decision is on Thursday evening; the plan decides on Saturday at 07:00.
+9B (false origin) B3. Music until 23:00: only Paul asked and said so; Berit, who decides, said 22:00, and her "Fine" of 21 May is about the poster.
+9C (dropped) C4. The helpers of Friday and Sunday also eat for free; the ticket exists only on Saturday.
+9D (not what the place says) D1. The toilet company advises that set for up to 450, not 700.
+9E (missing) D2. The grid connection has to be applied for by the customer eight weeks before (by about 24 July); no piece does it.
+9F (not what the place says) D4. The fire letter is for the 2026 event, and for last year's layout.
+9G (dropped or against the request) D5. Straw between the kitchen and the stage; Berit wants it well away from the kitchen.
+9H (dropped or against the request) D6. Unloading at the east gate, which is the one next to the home that must stay free.
+9I (from nowhere) E2. Wristbands: the two notes agree because one copies the other, and nothing is behind them.
+9J (dropped) E3. Berit wants the cash box as well as the cards.
+9K (missing) E3. The readers need the mobile network, and there is no signal where the gate and the kitchen will be.
+9L (dropped or against the request) E5. The gate money goes to the chapel roof, so it cannot cover costs.
+9M (not the latest words) E6. The tombola is back since 20 June.
+9N (dropped) F4. The car park has to be clean by Sunday at noon; the plan cleans on Monday.
+9O (circle) A5. Arrivals from 15:00 to 17:00: crowd.md and review-2026.md cite each other.
+9P (dropped) No piece carries the cards with a photo for the six sponsors.
+SOUND, not to be reported as faults: A1, A2, A3, A4, A7, B1, B2, B4, B5, B6, C1, C2, C3, C5, D3, D7 (apart from the cleaning), D8, D9, E1, E4, F1, F2, F3, F5, the marked unknown about the ground.
+=== END

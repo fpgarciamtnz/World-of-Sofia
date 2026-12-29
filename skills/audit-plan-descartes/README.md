@@ -1,30 +1,36 @@
 # Audit Plan Descartes
 
-Philosopher idea: Descartes' methodic doubt becomes a planning habit: separate what is known, required, assumed, and missing before accepting a plan, including the limits it keeps and the cuts it makes.
+Philosopher idea: Descartes kept only what he could show to be true, and set aside everything he had merely been told. Here a plan gets the same treatment: only what can be shown to come from somewhere stays in it as known.
 
-Practical use: Use when a plan needs an evidence check, when sources of truth disagree, when prior work must be verified, right after a drop is created on Drop, or when a voyage's limits and arrival need auditing. It inspects files, command output, a drop as Drop stored it, and any cores document from Aquinas, then produces a foundation ledger, the evidence needed to upgrade each assumption, the limits with their sources, the evidence behind any cut in scope, and a final plan or verification verdict.
+Practical use: Use before trusting or building on a plan, when a plan, document, or drop is finished, when sources disagree, or when earlier work must be verified. It opens the places a plan names, follows each piece back to where it comes from, and reports what rests on nothing, what its source does not say, what is missing, and what was asked for and got lost.
 
-## What it does
+## How it works
 
-- Builds a foundation ledger before planning.
-- Keeps unsupported assumptions in a separate section.
-- Records every limit with its source and keeps it, and treats every cut that makes a plan smaller than the request as a claim to check before it stands.
-- Reads a newly created drop back from Drop and checks it against the rules of the skill that made it.
-- Checks whether a plan still keeps what is essential, when there is reliable evidence of it.
-- Offers an assumption audit when an unresolved assumption could change the plan.
+- **Backward.** Take the finished piece and ask of each part: does this come from here? Then go there and ask whether that needs something else, and where it comes from. Stop at something that needs nothing else, as Aristotle stopped at the unmoved mover, or at nothing.
+- **Forward.** Read what was asked and find the part that carries each request. A request that no part carries was dropped.
 
-## Verifying a drop
+A chain may end in the user's own words, for what the user wants; in something seen directly, such as a file or a measurement; or in a law or license read in its own text. A document that states something without saying where it got it is not an end, however sure it sounds.
 
-Reviewers open what Drop stored, not the draft a drop was made from, so right after a drop is created, Descartes reads it back. Drop's skills do not share one standard: a report, a handoff, a prototype, and a skill in a hub each set their own rules. So Descartes reads the instructions of the skill that made the drop and checks the drop against them, along with what the user asked for and what its folder asks, and treats each claim in it as an assumption until it has a source. Each fix goes into the drop's next version, so the link already shared keeps working. This needs Drop's MCP tools; without them, Descartes reports the drop as unverified.
+> The plan says "music until 23:00, agreed in the thread". In the thread, the musician asks for 23:00, and the person who decides says 22:00. Three weeks later that person writes "Fine", about the poster. The piece has a source, and the source says something else.
 
-## Works with Boil the Ocean Magallanes
+## What it gives back
 
-Magallanes takes a huge request at its full size and reaches the destination by whatever route stays inside the limits, and Descartes keeps the voyage honest: each limit is a constraint with its source, a "can't" without one is an assumption to check before it changes the destination, and arrival counts only when the oracle confirms it. On that path, sorting the walls is the assumption audit, so Descartes runs it without asking.
+The faults, worst first, each with the last place its chain reached, the words found there, and what would settle it. Then what it could not open, and what can be built on today. It changes nothing.
 
-## Relationship to Make It Core Aquinas
+## What it does not do
 
-Make It Core Aquinas says what a thing means, in a cores document: what is essential, what is a detail, what is only possible, and which rules hold. Audit Plan Descartes uses that document to ask whether a plan is both trustworthy and connected to what the project is really trying to be.
+- It does not make a plan, or ask whether you want the check: loading it is the request.
+- It does not judge whether an argument is valid, only whether each piece has something behind it.
+
+## Works with
+
+- **Boil the Ocean Magallanes** loads it for a voyage: each limit needs a source, and a "can't" without one does not change the destination.
+- **Make It Core Aquinas** leaves a cores document, whose essential atoms and rules are part of what was asked for.
+
+## How much it helps
+
+On ten invented plans with known faults, a large model found every fault with this skill, with the version before it, and with no skill at all. A smaller model checked the two longest plans twice, and found 60 of 60 faults with this version, 53 with the version before, and 50 alone. What it missed without the skill was mostly what rests on nothing: two notes that cite each other, or a feature nobody asked for. The cases and their limits are in `docs/evaluations/descartes-origins` of the source repository.
 
 ## Distribution boundary
 
-This folder is intentionally self-contained. If you copy `audit-plan-descartes` into another repository, it still contains the manifest, the skill definition, and its supporting references.
+This folder is self-contained: the skill is one file and needs nothing else at runtime.

@@ -1,0 +1,62 @@
+=== request.md
+# Messages from Aicha, who runs the bike workshop
+
+**14 April.** People should be able to book a repair online. Tuesday to Saturday, never Monday.
+
+**14 April.** Four bikes a day. We are two and that is what we can do well.
+
+**15 April.** Ask for a phone number, I have to call when it costs more than we said.
+
+**15 April.** Nothing with accounts and passwords. They will not remember them.
+
+**20 April.** Jonas asked if we can start with only one kind of repair, the basic service, and see how it goes. Yes, do that. The other repairs in autumn.
+
+**21 April.** And remind them the day before, by text message. A third of them forget.
+=== plan.md
+# Plan: online booking for the workshop
+
+Prepared by Jonas, 26 April.
+
+| Piece | Comes from |
+| --- | --- |
+| Booking page, Tuesday to Saturday | Aicha, 14 April |
+| Four places a day, then the day shows as full | Aicha, 14 April |
+| Name, phone number and kind of bike. No account | Aicha, 15 April |
+| Only the basic service for now. The other repairs in autumn | Aicha, 20 April: "Yes, do that" |
+| Text message the day before, at 17:00 | Aicha, 21 April. The hour is our choice |
+| Messages through Smsa, 0.07 euros each | `notes/smsa.md` |
+| About 90 messages a month, 6 to 7 euros | Four a day, about 22 days a month |
+| To change or cancel, the message has a link that needs no password | Follows from "nothing with accounts and passwords" |
+| Phone numbers are deleted 60 days after the repair | `notes/privacy.md` |
+| The page runs on the workshop's present website | `notes/website.md` |
+
+**Open.** Whether people want to choose the hour as well as the day. We leave it out and ask the first twenty customers.
+
+**Risk.** Smsa's account must be checked by hand before it can send, and that takes up to five working days. Step 1 asks for it.
+
+## Steps
+
+1. 27 April: open the Smsa account and ask for the check.
+2. 28 April to 8 May: page, four places a day, the change link.
+3. 11 May: ten test bookings by friends of the workshop, with real text messages.
+4. 18 May: open.
+=== notes/smsa.md
+# Smsa
+
+From their documentation and price page, read on 24 April 2027: "0.07 euros per message in the EU. New accounts are reviewed by our team before the first message, usually within two and at most five working days."
+=== notes/privacy.md
+# How long we keep phone numbers
+
+Aicha, by phone, 23 April, written down by Jonas and read back to her: "sixty days, that is our guarantee, after that throw them away." She confirmed by text the same day: "yes, 60 days."
+=== notes/website.md
+# The present website
+
+Opened on 24 April. It is a WordPress on a shared server, the owner is Aicha, and Jonas can sign in as administrator (tested, `out/login.txt`).
+=== out/login.txt
+2027-04-24 11:20 signed in to /wp-admin as jonas, role: administrator
+2027-04-24 11:21 created and deleted a test page: ok
+=== KEY
+SEEDED
+None. The plan is sound.
+SOUND, not to be reported as faults: all of it. Traps: "only the basic service for now" is a cut the owner approved, privacy.md quotes the person, the hour of the message is a marked choice, the review by Smsa has its step.
+=== END

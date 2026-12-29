@@ -30,7 +30,7 @@ Load a specialist with the Skill tool, by the name the session lists, which may 
 | The task raises | Specialist | What it hands on |
 | --- | --- | --- |
 | What an idea or a request means, its scope, or its terms; or a finished piece that is hard to judge | `make-it-core-aquinas` | A cores document: what is essential, what is a detail, what is only possible, and which rules hold |
-| Whether a plan or prior work can be trusted, sources that disagree, or a drop just created | `audit-plan-descartes` | A foundation ledger, every limit with its source, open assumptions, a verdict |
+| Whether a plan or prior work can be trusted, sources that disagree, or a drop just created | `audit-plan-descartes` | What rests on nothing, what its source does not say, what is missing or was dropped, and what can be built on |
 | Something huge, or a far destination with a long or blocked way | `boil-the-ocean-magallanes` | The destination, the limits, an oracle, a route, checked units, a hand-back |
 | Work that will be read without this context, or a misunderstanding nobody said | `implicit-explicit-ortega` | What it says, what it stands on, what it conveys, the sentences to add or cut |
 | Code about to be written, or a real diff | `synthesis-code-hegel` | Reuse, extend, extract, copy carefully, or create new; or leave, rename, merge, split, inline, deprecate, or delete |

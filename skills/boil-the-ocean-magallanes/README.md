@@ -14,7 +14,7 @@ All of it. Every sentence of the original is in [SKILL.md](SKILL.md), with "the 
 - **Limits as premises.** There should always be limits, so they are written down before starting, including the ones nobody stated and the budget, and the user is told about them.
 - **Obstacles.** A third kind of block, between habits and walls: real, but only on one route, so the route goes around it.
 - **The Panama Canal.** Before a long detour, it asks whether the route will be sailed again. If so, building a channel through the obstacle can beat the detour even when it is slower now. The user maintains a canal, so a long detour or a canal is their call.
-- **Audit Plan Descartes.** Every limit gets its source in Descartes' ledger, a "can't" is an assumption until checked, the oracle's results are facts, and a canal is an assumption until a prototype holds.
+- **Audit Plan Descartes.** Every limit is written down with its source, a "can't" without one is checked before it changes anything, the oracle's results are what is known, and a canal is unchecked until a prototype holds.
 - **A clear stop.** When no route reaches the destination within the limits, it names the limit that closed the last route and who could move it.
 
 One rule changed. The original asks the user only when a check fails and it cannot explain why, and brings them only real walls. This skill also tells the user the limits it wrote down, and asks before a long detour or a canal.

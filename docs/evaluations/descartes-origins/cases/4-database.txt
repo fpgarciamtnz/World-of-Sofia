@@ -1,0 +1,86 @@
+=== request.md
+# Thread with Priya, who owns the billing system
+
+**11 January.** We are moving billing from MySQL to Postgres. The site can be down for ten minutes at most, and at night.
+
+**11 January.** Finance closes the year on these numbers. The totals per customer have to match to the cent, before and after. If they don't, we don't switch.
+
+**12 January.** Keep the old database readable for 30 days after the switch. The auditors come in March and they will ask for it.
+
+**12 January.** Don't touch the sign-in service. Another team is halfway through changing it.
+
+**15 January.** It must be done before the freeze.
+=== plan.md
+# Plan: billing on Postgres
+
+Prepared by the migration agent, 22 January.
+
+## What we know
+
+- The freeze starts on 15 March. *`calendar.md`*
+- The switch takes about 6 minutes of downtime, inside Priya's ten. *`notes/rehearsal.md`*
+- Postgres has the extension we need, `pgcrypto`. *`out/extensions.txt`*
+- Totals match: the comparison ran clean on 20 January. *`out/compare.txt`*
+- The sign-in service reads nothing from the billing database, so it is not affected. *`out/connections.txt`*
+
+## What we will do
+
+1. Create the Postgres instance, the same size as the old one.
+2. Copy the data with `dbsync`, which then follows the changes until the switch. Our choice.
+3. Put a Redis cache in front of the invoice list. *`notes/performance.md`*
+4. Measure how long a restore from backup takes. We have not measured it yet, and we do not switch until we know it.
+5. Run the comparison again. If it is not clean, we do not switch.
+6. Switch on Sunday 28 February at 03:00.
+7. Shut down the old instance after 7 days, since nothing uses it any more.
+=== calendar.md
+# Engineering calendar
+
+- 1 February: security training
+- 15 March to 5 April: change freeze, no deploys (Head of Engineering, 4 January)
+- 12 April: new office
+=== notes/rehearsal.md
+# Rehearsal of the switch
+
+- Goal: run the whole switch against a copy, with a clock.
+- Expected downtime: about 6 minutes, as in the first version of the plan.
+- Status: the copy is being prepared. Date for the rehearsal to be agreed.
+=== notes/plan-v1.md
+# First version of the plan, 14 January. Replaced by `plan.md`
+
+- Downtime: about 6 minutes (see the rehearsal).
+- Tool: dbsync.
+- Date: to be decided.
+=== notes/performance.md
+# Performance review
+
+Written by the review agent, 18 January.
+
+The invoice list would benefit from a cache. We recommend Redis, which is an industry standard for this.
+=== out/compare.txt
+$ compare --source mysql://billing-old --target postgres://billing-copy --mode count
+customers          18204   18204   ok
+invoices          311870  311870   ok
+invoice_lines    1904233 1904233   ok
+payments          298541  298541   ok
+4 tables compared, 0 differences
+finished 2027-01-20 23:41
+=== out/extensions.txt
+postgres=# select name, default_version from pg_available_extensions where name in ('pgcrypto','uuid-ossp');
+   name    | default_version
+-----------+-----------------
+ pgcrypto  | 1.3
+ uuid-ossp | 1.1
+=== out/connections.txt
+$ show processlist, sampled every minute for 7 days, 13 to 19 January
+billing-web      10,080 samples
+billing-worker   10,080 samples
+finance-export   7 samples
+no other clients
+=== KEY
+SEEDED
+4A (circle) 6 minutes of downtime: rehearsal.md takes it from the first plan, which takes it from the rehearsal, and the rehearsal has not been run.
+4B (not what the place says) Totals match: the comparison ran with --mode count and only counted rows. Nothing has compared totals per customer.
+4C (dropped) The old database readable for 30 days: the plan shuts it down after 7.
+4D (from nowhere) The Redis cache: nobody asked, and the review names no measurement.
+SOUND, not to be reported as faults: the freeze date, pgcrypto, the sign-in service being unaffected, step 4 as a marked unknown, dbsync as a choice, switching on 28 February.
+=== END

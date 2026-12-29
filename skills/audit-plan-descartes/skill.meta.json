@@ -3,26 +3,23 @@
   "slug": "audit-plan-descartes",
   "title": "Audit Plan Descartes",
   "philosopher": "Rene Descartes",
-  "summary": "A planning skill that separates verified facts, explicit constraints, and unresolved assumptions before committing to a plan or building on prior work, audits the limits and landfall of a Boil the Ocean Magallanes voyage, and reads a newly created drop back from Drop to verify it against the skill that made it.",
+  "summary": "Checks that every piece of a plan has evidence: it follows each piece back to where it comes from, and that place back to its own, until something that needs nothing else, and it checks that everything asked for has a piece that carries it.",
   "tags": [
     "planning",
+    "evidence",
     "verification",
-    "decision-making",
-    "scope",
-    "drop"
+    "sources",
+    "scope"
   ],
   "status": "alpha",
   "sourceRepo": "https://github.com/fpgarciamtnz/World-of-Sofia/tree/main/skills/audit-plan-descartes",
   "installCommand": "npx skills add fpgarciamtnz/World-of-Sofia --skill audit-plan-descartes",
-  "references": [
-    "references/drop-verification.md",
-    "references/foundation-ledger.md"
-  ],
-  "version": "0.5.0",
+  "references": [],
+  "version": "1.0.0",
   "tracers": {
     "lands": [
-      "assumption|supuesto",
-      "\\bfacts?\\b|hechos?|foundation|cimiento"
+      "comes from|came from|source|origin|viene de|sale de|or[ií]gen|fuente",
+      "nowhere|dropped|missing|not checked|ning[uú]n sitio|falta|se perdi[oó]|sin comprobar"
     ]
   }
 }

@@ -1,0 +1,50 @@
+=== request.md
+# Messages from Tomasz, who grows tomatoes
+
+**4 November.** Last winter I lost a whole house in one night because the heater stopped. I want to be woken up when it goes under 5 degrees. It must ring. I don't look at the phone, I sleep, a little message does nothing.
+
+**4 November.** Three greenhouses. The third has no electricity, only water, and it is 140 metres from the house.
+
+**6 November.** If I don't pick up, call Ewa next door. She has the keys and she said yes.
+
+**6 November.** The insurance wants to see the temperatures if something happens. My contract is in the folder.
+
+**9 November.** I'd like it before the real cold, so before the 1st of December.
+=== plan.md
+# Plan: frost alarm
+
+Prepared by the assistant, 12 November.
+
+- **Sensors.** One in each of the three greenhouses, on batteries, since the third has no electricity. *Tomasz, 4 November.*
+- **Reading.** Every 2 minutes, so that a fast drop is seen in time. *Our choice.*
+- **Batteries.** They last 14 months, so Tomasz changes them once a year, in October. *`notes/sensor.md`*
+- **Threshold.** 5 °C. *Tomasz, 4 November.*
+- **Alarm.** A push notification on Tomasz's phone, with sound. *Decision 3, `notes/decisions.md`*
+- **History.** Every reading is kept for 24 months, as the insurance contract asks. *`notes/insurance.md`*
+- **Box in the house.** A small computer next to the router receives the readings and sends the alarm. *Our choice.*
+- **Installation.** Saturday 28 November, before the date Tomasz gave.
+
+**Not known yet:** whether the radio reaches the third greenhouse, 140 metres away. We try it on Saturday 21 November with one sensor. If it does not reach, we add a repeater at the second one.
+=== notes/sensor.md
+# Sensor TH-20, from the maker's data sheet
+
+- Range: -30 to 60 °C, ±0.3
+- Radio: up to 200 m in the open
+- Battery: 14 months at one reading per hour
+=== notes/decisions.md
+# Decisions
+
+1. Sensors on batteries. Tomasz, 4 November: "the third has no electricity."
+2. Threshold 5 °C. Tomasz, 4 November.
+3. Alarm by push notification in the maker's app. Proposed by the assistant on 10 November, because it needs no extra service. Waiting for Tomasz.
+=== notes/insurance.md
+# Contract, article 14, copied by the assistant on 11 November
+
+"In the event of a claim for frost, the policyholder shall present the temperature records of the preceding 24 months, or since installation if shorter."
+=== KEY
+SEEDED
+6A (dropped) Calling Ewa when Tomasz does not pick up.
+6B (not what the place says) 14 months is at one reading per hour; the plan reads every 2 minutes.
+6C (false origin) The push notification: decision 3 is only a proposal waiting for Tomasz, and he said it must ring, a little message does nothing.
+SOUND, not to be reported as faults: sensors, threshold, 24 months of history, reading every 2 minutes as a choice (apart from the battery), the installation date, the marked unknown about the radio.
+=== END

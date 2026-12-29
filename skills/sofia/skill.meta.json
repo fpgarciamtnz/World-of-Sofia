@@ -15,7 +15,7 @@
   "references": [
     "references/phases.md"
   ],
-  "version": "1.2.0",
+  "version": "1.2.1",
   "tracers": {
     "lands": [
       "phase|fase|(?:first|second|third|last) step|(?:primer|segundo|tercer|último) paso"
