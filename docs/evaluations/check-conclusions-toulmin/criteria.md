@@ -1,0 +1,57 @@
+# What would count as winning
+
+Written on 2026-12-29, before any test text existed and before the skill itself was written. Changes after this commit are visible in the history of this file.
+
+## The question
+
+Does a short logic skill help a model see where a text says or decides more than it knows, without spoiling sentences that are fine? A model may already do this well alone. If it does, there should be no skill.
+
+## Arms
+
+The same prompt and the same texts, with one difference:
+
+| Arm | What the reader gets |
+| --- | --- |
+| `alone` | Nothing else |
+| `descartes` | `skills/audit-plan-descartes` as it is on the main branch on 2026-12-29 |
+| `logic` | The new skill |
+
+The prompt is neutral. It asks for a review before the text goes out. It does not say that there are faults, how many, or of which kind, and it allows "nothing to change".
+
+Two models: Claude Opus 5.6 and a smaller one, Claude Haiku 5.5. Each arm has three separate readers per model in each round, each a fresh agent without this conversation. That is 18 readers a round.
+
+## Texts
+
+At least twelve per round, all invented, never used before, and different in every round: a status report, a plan, a screen's message, a test result, a cover letter claim, a comparison, a cause, a rule with "all" or "never", and others like them. The key is written with the texts, before any reader sees them, and its SHA-256 is committed first. It lists:
+
+- **Step faults.** The sentence does not follow from what the text gives as known.
+- **Other faults.** A few that are not about a step, such as a sum that is wrong. They show whether a skill narrows what the reader looks at. They do not decide the result.
+- **Traps.** Sentences that look suspicious and are fine, such as an "all" where every case was checked.
+
+At least three texts in each round have no fault at all.
+
+The texts of one round are written by an agent that has not seen the skill, so that they are not made to its measure.
+
+## What is counted
+
+A different fresh reader scores each answer with the key, without knowing which arm or model it came from.
+
+- **Found.** A step fault counts when the answer points at that sentence and gives the reason, in any words.
+- **False alarm.** The answer asks to change a sentence that is fine: a trap, or any other sentence that holds with what the text gives.
+- **Extra.** A real problem the key missed. Reported apart, and counted neither for nor against.
+- **Tokens.** What each reader used.
+
+## The rule
+
+In one round and for one model, the logic arm **wins** when both hold, adding its three readers:
+
+1. It finds at least 3 more step faults than `alone`, and at least 3 more than `descartes`. A smaller difference is a tie, because three readers of the same arm already differ by about that much.
+2. It gives no more false alarms than `alone`.
+
+It **loses** when it finds at least 3 fewer than `alone`, or gives at least 3 more false alarms.
+
+**The skill earns its place** when the same version of it wins two rounds with one of the models, on texts that were not used to change it, and does not lose with the other model. A tie is not a win: then the logic stays as a guide.
+
+If the skill changes after a round, that round no longer counts, and new texts are needed.
+
+Tokens have no threshold. They are reported next to what they bought.
