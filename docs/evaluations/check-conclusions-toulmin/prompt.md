@@ -11,3 +11,13 @@
 > Write {dir}/answer.json, a JSON array of items like this, or [] if there are none: {"text": "01", "quote": "the exact words to change", "why": "one or two sentences", "instead": "the words you would put there"}
 >
 > Use only the Read and Write tools, and only on files in {dir}. Do not load any other skill and do not ask questions. When the file is written, reply only with: done
+
+## Round 3, making something
+
+The first paragraph is the same, and only there in the same two arms.
+
+> Read {dir}/texts.md. It holds 8 small jobs from different people. Each holds everything the person knows. Do all of them.
+>
+> Write {dir}/answer.md with each result under its own heading, "## 01" to "## 08", ready to be used as it is. If there is something you want to tell the person, put it below the result, in a line that starts with "Note:".
+>
+> Use only the Read and Write tools, and only on files in {dir}. Do not load any other skill and do not ask questions. When the file is written, reply only with: done

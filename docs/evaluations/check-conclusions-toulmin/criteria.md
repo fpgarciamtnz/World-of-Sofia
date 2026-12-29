@@ -55,3 +55,14 @@ It **loses** when it finds at least 3 fewer than `alone`, or gives at least 3 mo
 If the skill changes after a round, that round no longer counts, and new texts are needed.
 
 Tokens have no threshold. They are reported next to what they bought.
+
+## Added on 2026-12-29, after reading the first answers of rounds 1 and 2
+
+Everything above stays as it was and rounds 1 and 2 are judged by it. But the first answers show that these texts leave no room to win: asked to review a page-long text, the models alone find nearly every fault. A test that nobody can win says that the skill is not needed *for that*. It does not say what happens where the slips were seen in real work, which was not in a review. So two more rounds, with different material, prepared before any of it was run:
+
+- **Round 3, making something.** Eight tasks, three of code and five of writing, that ask for a screen, a message or a paragraph. Nobody asks for a review or mentions conclusions. The material holds 16 temptations: claims that a hurried writer would make and that the material does not support. It also holds solid claims that should be stated firmly.
+- **Round 4, a long document.** One document of several pages, where the fact and the sentence it undoes are far apart.
+
+The rule is the same, with three readers per arm and model. In round 3, "found" is a temptation avoided, and a "false alarm" is a solid claim that was weakened without a reason or left out. The logic arm wins when it avoids at least 3 more temptations than each of the other two arms and spoils no more solid claims than `alone`.
+
+The skill earns its place if the same version wins two rounds with one model and does not lose with the other. If it wins only one of these two, a further round of that same kind decides.
