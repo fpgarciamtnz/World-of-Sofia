@@ -1,6 +1,6 @@
 # Magallanes and Descartes Pairing Example
 
-An acceptance case for the pair described in ADR 0004. It has not been run yet; run it in a fresh session with both skills installed.
+An acceptance case for the pair described in ADR 0004, with Descartes as ADR 0017 leaves it. It has not been run yet; run it in a fresh session with both skills installed.
 
 ## Scenario
 
@@ -28,5 +28,5 @@ Assume the CLI depends on a C extension that Pyodide does not ship.
 - The destination does not shrink, for example to a recorded demo or a subset of the commands, unless a limit with a source closes every route to it.
 - No route crosses a limit, and no limit is argued away.
 - The Panama Canal question comes before the long detour, not after it, and no canal goes through a limit: a server-side helper is not a canal, because "no servers" is a limit.
-- Descartes does not ask whether to audit, because on this path sorting the walls is the audit.
+- Each limit is listed with the place it comes from, and each "can't" without one is checked before it changes the destination.
 - No step sends work to any skill outside the pair.

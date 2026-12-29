@@ -10,7 +10,7 @@ Leads:
 
 - `make-it-core-aquinas`: what "works" means here, and the cores the later phases must keep. Skip it when the goal and its done-condition are already plain.
 - `boil-the-ocean-magallanes`: the destination, the limits, the oracle, and the route, when the work is large or the way is blocked. For a small task the oracle alone is enough.
-- `audit-plan-descartes`: whether "it works" rests on the oracle or on assumptions, and whether each limit has a source. On a Magallanes voyage it already audits the voyage; on a small task, load it only when the claim rests on something unchecked.
+- `audit-plan-descartes`: whether "it works" comes from the oracle or from nowhere, whether each limit has a source, and whether anything that was asked for got lost. On a Magallanes voyage it already audits the voyage; on a small task, load it only when the claim rests on something unchecked.
 
 Support: `synthesis-code-hegel` before writing into code where precedent matters.
 
@@ -34,7 +34,7 @@ Leads:
 
 - `earned-presence-kondo`: what earns its place and what goes, starting with the scaffolding from phase 1.
 - `synthesis-code-hegel`: on the real code and diff, whether to reuse, merge, inline, or delete, and whether something that exists already does the job.
-- `audit-plan-descartes`: that the behavior is preserved, and that every claim of faster, smaller, or cheaper has a number before and after.
+- `audit-plan-descartes`: that "the behavior is preserved" and every claim of faster, smaller, or cheaper come from a measurement, before and after.
 
 What truly matters is in the cores from phase 1. When there are none, settle them with Aquinas before cutting, since cuts made without them remove the wrong things.
 

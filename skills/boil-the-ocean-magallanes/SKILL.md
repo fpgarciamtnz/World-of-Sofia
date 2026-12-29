@@ -45,12 +45,12 @@ A canal also outlives the voyage, and the user is the one who maintains it. So w
 
 ## Audit with Descartes
 
-Every wall, every oracle result, and every line of the hand-back is a claim, and `audit-plan-descartes` keeps claims honest. Load it before sorting the walls when it is installed, and keep its foundation ledger until the hand-back. Without it, apply the same rule yourself:
+Every wall, every oracle result, and every line of the hand-back is a claim, and `audit-plan-descartes` follows each claim back to where it comes from. Load it before sorting the walls when it is installed, and use it again on the hand-back. Either way, keep one list of the limits and claims with the source of each, until the hand-back:
 
-- A limit is a `Foundation-Constraint`, recorded with its source: the license text, the law, the boundary the user stated, the budget set for the voyage.
-- A "can't" without such a source is an unresolved assumption. Check it before it changes anything: either it becomes a limit with its source, or it is an obstacle or a habit, and the destination stays.
-- The oracle's results are `Foundation-Fact`s. A claim about where you are that the oracle has not confirmed stays an assumption.
-- A canal is an unresolved assumption until a prototype shows it holds.
+- A limit is recorded with its source: the license text, the law, the boundary the user stated, the budget set for the voyage.
+- A "can't" without such a source is unchecked. Check it before it changes anything: either it becomes a limit with its source, or it is an obstacle or a habit, and the destination stays.
+- The oracle's results are known. A claim about where you are that the oracle has not confirmed is not known yet.
+- A canal is unchecked until a prototype shows it holds.
 
 ## Throwaway code, owned checks
 
@@ -76,7 +76,7 @@ This only works because you check the work, and the checking is your job. Readin
 1. **Hold the ocean.** Write the request as one sentence, at its full size. That sentence is the destination, in the user's terms.
    Done when the sentence asks for everything the request asked for.
 
-2. **Sort the walls.** List every reason the task can't be done. Ask "why not?" about each one, and mark it as a limit, an obstacle, or a habit. Back each mark with something you checked in the repository, the docs, or the tools, and enter it in the foundation ledger. Then write down the limits that apply even though nobody stated them, and tell the user, so they can move the ones that are theirs. Set a budget in hours or tokens, and set a condition for stopping. If the destination itself lies past a limit, say so now, since no route can reach it.
+2. **Sort the walls.** List every reason the task can't be done. Ask "why not?" about each one, and mark it as a limit, an obstacle, or a habit. Back each mark with something you checked in the repository, the docs, or the tools, and enter it in the list with its source. Then write down the limits that apply even though nobody stated them, and tell the user, so they can move the ones that are theirs. Set a budget in hours or tokens, and set a condition for stopping. If the destination itself lies past a limit, say so now, since no route can reach it.
    Done when every reason has a mark and its evidence, and the limits, the budget, and the stopping condition are written down.
 
 3. **Find the oracle.** The oracle is whatever proves the work is right: an existing implementation to compare against, a test suite, a spec, known-good outputs, or a benchmark.
