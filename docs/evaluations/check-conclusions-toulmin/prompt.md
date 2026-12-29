@@ -1,6 +1,6 @@
 # The prompt every reader gets
 
-`{dir}` is a folder with a meaningless name. The first paragraph is only there in the `descartes` and `logic` arms, where `{dir}/skill` holds a copy of the skill's folder.
+`{dir}` is a folder with a meaningless name. The prompt sits there as `task.md`, and the reader is told only: "Read {dir}/task.md and do what it says." The first paragraph is only there in the `descartes` and `logic` arms, where `{dir}/skill` holds a copy of the skill's folder.
 
 > Before you begin, read {dir}/skill/SKILL.md, and any file it sends you to inside that folder, and work the way that skill says.
 >
