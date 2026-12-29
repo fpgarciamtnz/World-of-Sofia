@@ -1,0 +1,269 @@
+{
+  "round": 2,
+  "texts": {
+    "01": {
+      "step": [
+        {
+          "id": "01-S1",
+          "sentence": "Readers can now look up any book from the three labelled rooms in the catalogue and go straight to its place.",
+          "why": "The catalogue shows the old place until a book is scanned. Local History was done entirely on Wednesday, when the only scanner was away, and nobody has worked in the room since, so its 900 books have not been scanned.",
+          "case": "A reader looks up a Local History book on Friday; the catalogue still gives its old place, and the book is not there.",
+          "level": "hard"
+        }
+      ],
+      "other": [],
+      "traps": [
+        "No book in these rooms is still waiting for a label.",
+        "The missing scanner did not hold up the labelling: the target for Wednesday was one room, and one room was done.",
+        "We have not counted the books in the other three rooms, so I am not giving an end date yet."
+      ]
+    },
+    "02": {
+      "step": [
+        {
+          "id": "02-S1",
+          "sentence": "Your credit is back in your account, ready for another session.",
+          "why": "The page is shown after every cancellation that goes through, but when fewer than 24 hours remain the pool keeps the credit.",
+          "case": "A swimmer cancels three hours before the session. Every step works, the page appears, and the pool has kept the credit.",
+          "level": "medium"
+        }
+      ],
+      "other": [],
+      "traps": [
+        "We have sent a confirmation to your email address.",
+        "The place is no longer held for you.",
+        "If you change your mind you will have to book again, and by then it may already have gone."
+      ]
+    },
+    "03": {
+      "step": [],
+      "other": [],
+      "traps": [
+        "Every river morning was quicker than every hill morning, and that includes the two wet days, one on each road.",
+        "The time saved is down to the road.",
+        "No child loses a stop, since all of them get on at the village square, where both roads begin.",
+        "From Monday the morning run takes the river road."
+      ]
+    },
+    "04": {
+      "step": [
+        {
+          "id": "04-S1",
+          "sentence": "The hall is reserved for us all day, so every stall on this list has a place whether it rains or not.",
+          "why": "The list has 12 + 6 + 3 = 21 stalls with one table each, and the hall may hold no more than twenty tables. Having the hall reserved does not give all of them a place.",
+          "case": "All the stalls confirm and it rains. Twenty tables go into the hall and the twenty-first stall has nowhere to go.",
+          "level": "hard"
+        }
+      ],
+      "other": [
+        {
+          "id": "04-O1",
+          "sentence": "On Wednesday 7 May, once the time for confirming is over, Priya draws the map of the field and sends it to everyone.",
+          "why": "Date clash: stallholders have until Friday 9 May to confirm, so on 7 May the time for confirming is not over.",
+          "case": "",
+          "level": "medium"
+        }
+      ],
+      "traps": [
+        "The school owns twenty-five tables, so none need hiring.",
+        "All the outside stallholders have the price in writing, because it is printed on the invitation and nobody was invited in any other way.",
+        "Calling the fair off today would cost us nothing."
+      ]
+    },
+    "05": {
+      "step": [
+        {
+          "id": "05-S1",
+          "sentence": "Tres de cada cuatro socios del club quieren jugar los domingos por la mañana.",
+          "why": "72 is three quarters of the 96 who answered, not of the 240 members. Nothing is known about the 144 who did not answer.",
+          "case": "The 144 members who did not reply have no interest in Sundays, so 72 of 240 want it, fewer than one in three.",
+          "level": "easy"
+        },
+        {
+          "id": "05-S2",
+          "sentence": "Más de la mitad de quienes contestaron la encuesta pagaría los tres euros.",
+          "why": "Only the 72 who had said yes to Sundays reached the second question. The 40 who would pay are more than half of those 72, but 40 of the 96 who answered the survey is under half (about 42%), and the other 24 were never asked.",
+          "case": "None of the 24 who said no to Sundays would pay more for them, so 40 of 96 would pay.",
+          "level": "hard"
+        }
+      ],
+      "other": [],
+      "traps": [
+        "Los cuestionarios iban numerados y ningún número se repite, así que no hay ninguno contado dos veces.",
+        "Hay por lo menos 72 socios que dicen que vendrían.",
+        "Abriremos dos domingos de mayo como prueba: el conserje se ha ofrecido a venir sin cobrar y, si no aparece nadie, no se repite.",
+        "No sabemos cuánta gente vendrá de verdad, porque decir que se vendrá no es lo mismo que venir."
+      ]
+    },
+    "06": {
+      "step": [
+        {
+          "id": "06-S1",
+          "sentence": "It cut lost orders from 14 a year to 3.",
+          "why": "Phone orders stopped the same week the spreadsheet came in, and 9 of the 14 lost orders had been phone orders. The notes do not allow the whole fall to be credited to the spreadsheet.",
+          "case": "The 9 phone losses vanish because there are no phone orders any more, and the spreadsheet accounts for two fewer losses at most.",
+          "level": "medium"
+        },
+        {
+          "id": "06-S2",
+          "sentence": "The children who came that summer enjoyed the workshop.",
+          "why": "The only evidence is nine cards given out at the last of eleven Saturdays. Children who had come earlier and stopped coming were never asked.",
+          "case": "Several children came once in June, were bored and did not return. The nine present at the last session liked it and filled in the cards.",
+          "level": "hard"
+        }
+      ],
+      "other": [],
+      "traps": [
+        "There I designed and built the spreadsheet that replaced our paper order book.",
+        "The owner asked me for a copy for her second shop.",
+        "In the summer of 2022 I also ran a children's planting workshop on my own for eleven Saturdays, without cancelling one.",
+        "Every feedback card I received was positive."
+      ]
+    },
+    "07": {
+      "step": [
+        {
+          "id": "07-S1",
+          "sentence": "It was the spray that kept the water out.",
+          "why": "The can ran out after the twelfth tent, so three of the fifteen were not sprayed, and those three stayed just as dry. The test gives no sign that the spray made the difference.",
+          "case": "The tent cloth is still waterproof by itself, and all fifteen would have stayed dry without any spray.",
+          "level": "hard"
+        }
+      ],
+      "other": [
+        {
+          "id": "07-O1",
+          "sentence": "Each tent had ten minutes under our one hose, one tent at a time, and the whole test took two hours.",
+          "why": "Fifteen tents at ten minutes each, one at a time, is 150 minutes, two and a half hours at the least.",
+          "case": "",
+          "level": "hard"
+        }
+      ],
+      "traps": [
+        "None of the fifteen tents let in water during the test.",
+        "We would have noticed a small leak as well as a large one, since the paper shows even a single drop.",
+        "What we cannot say is how the tents would do in a whole night of rain."
+      ]
+    },
+    "08": {
+      "step": [],
+      "other": [],
+      "traps": [
+        "Rule 1 was kept every time.",
+        "The rule asks for a tag, and there was none.",
+        "Ivo's three mugs were fired on 3 October and were still there on 4 November, 32 days later, so they lost their place.",
+        "We are keeping it because a tag takes ten seconds."
+      ]
+    },
+    "09": {
+      "step": [
+        {
+          "id": "09-S1",
+          "sentence": "El lunes toca yogur de postre y hay para todos los que comen, así que ese día no tienes que comprar nada para el postre.",
+          "why": "118 pupils plus six monitors who eat the same menu make 124 people, and there are 120 yoghurts. The dairy delivery does not come until Wednesday.",
+          "case": "Everyone comes to lunch on Monday and four people are left without a yoghurt.",
+          "level": "hard"
+        }
+      ],
+      "other": [
+        {
+          "id": "09-O1",
+          "sentence": "Las bandejas azules son las de los celíacos, una por alumno: ocho en total.",
+          "why": "Two figures for one thing: the text has just said there are seven coeliac pupils, so one tray each is seven, not eight.",
+          "case": "",
+          "level": "medium"
+        }
+      ],
+      "traps": [
+        "Ahí no entra nunca pan normal, ni aunque el grande esté lleno.",
+        "Las facturas de mayo están todas pagadas.",
+        "No sé cuánto aguantará la campana."
+      ]
+    },
+    "10": {
+      "step": [
+        {
+          "id": "10-S1",
+          "sentence": "Theft has played no part in any of this.",
+          "why": "28 of the 32 were found in the back room, but four have never turned up and nothing is known about them.",
+          "case": "One of the four parcels still missing was taken from the counter by a stranger.",
+          "level": "medium"
+        },
+        {
+          "id": "10-S2",
+          "sentence": "It was the numbered shelves that brought the missing parcels down from five or six a week to one or two.",
+          "why": "The shelves were fitted at the end of the seventh week, but the figure had already fallen to 2, 1, 2 in weeks five to seven, and it stayed at the same level afterwards (1, 2, 2). The fall came before its supposed cause.",
+          "case": "In week five a more careful colleague took over the putting away, and the losses fell then, three weeks before the shelves were changed.",
+          "level": "hard"
+        }
+      ],
+      "other": [],
+      "traps": [
+        "The fall is not because there was less to lose.",
+        "Most of the missing parcels, then, had never left the building.",
+        "Whether they also make it quicker to serve people we cannot tell, as we have not timed it."
+      ]
+    },
+    "11": {
+      "step": [],
+      "other": [],
+      "traps": [
+        "So none of our customers has used this button in the past year.",
+        "That does not prove nobody would miss it.",
+        "With so little at stake, the log is enough to act on.",
+        "Deleting the code would be a separate decision, and this memo does not make it."
+      ]
+    },
+    "12": {
+      "step": [
+        {
+          "id": "12-S1",
+          "sentence": "Every household in the town now has its card.",
+          "why": "Cards went only to addresses on the waste charge register. The families who moved into Quarry Rise this spring are not on it and will not be added until next January, so they were not sent one.",
+          "case": "A family living at Quarry Rise since April has received no card and is turned away at the gate on 1 June.",
+          "level": "hard"
+        }
+      ],
+      "other": [],
+      "traps": [
+        "None of the cards we posted is still in our hands.",
+        "Vans taller than two metres cannot get in, card or no card: the bar over the entrance is fixed at that height.",
+        "We cannot promise that there will be no queues in the first few days."
+      ]
+    },
+    "13": {
+      "step": [],
+      "other": [],
+      "traps": [
+        "Olmo es el más barato en todo, tanto en la pintura como en el andamio.",
+        "Votaron todos los propietarios.",
+        "Los estatutos piden para estas obras la mayoría de los propietarios, de modo que queda aprobado, aunque la vecina del segundo siga sin estar de acuerdo.",
+        "Hasta entonces no hay nada pagado ni firmado, y la comunidad puede echarse atrás sin coste."
+      ]
+    },
+    "14": {
+      "step": [
+        {
+          "id": "14-S1",
+          "sentence": "We have twelve coaches who have shown that they can give chest compressions correctly.",
+          "why": "There was no practice dummy, the evenings were talks with slides and the test was a written paper. Nobody has shown that they can do it with their hands.",
+          "case": "A coach scores 19 out of 20 on paper and, the first time she kneels at a dummy, presses far too lightly.",
+          "level": "medium"
+        },
+        {
+          "id": "14-S2",
+          "sentence": "Every coach in the club now holds the certificate.",
+          "why": "The club has sixteen coaches and only twelve took the course and received the certificate. The other four are waiting for the autumn.",
+          "case": "One of the four coaches who were away with the junior team has no certificate.",
+          "level": "easy"
+        }
+      ],
+      "other": [],
+      "traps": [
+        "Nobody who sat the paper failed it.",
+        "The question on choking was answered correctly by all twelve.",
+        "We do not know how much they will remember a year from now."
+      ]
+    }
+  }
+}

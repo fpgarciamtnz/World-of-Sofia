@@ -1,0 +1,273 @@
+{
+  "round": 4,
+  "step": [
+    {
+      "id": "S01",
+      "section": 5,
+      "sentence": "Loans in the last quarter were 320 higher than in the same quarter of 2024, the largest rise of the year, and the late Thursdays are what brought it about.",
+      "undone_by": "Section 9: the £2,000 that arrived in January is the last part of the money for the works that kept our doors shut from 14 October to 16 November 2024.",
+      "why": "A cause. The quarter used for comparison had the library shut for about five weeks, so 2024 was abnormally low and a large rise was to be expected without any late Thursday.",
+      "case": "With the doors open all quarter, 2025 recovers the loans lost to the 2024 closure during ordinary hours, and the people who came after 17:00 would otherwise have come on a Saturday.",
+      "level": "medium"
+    },
+    {
+      "id": "S02",
+      "section": 6,
+      "sentence": "Since 1 September not one member has come to the desk and found their tool promised to somebody else, so the new program has put an end to double bookings.",
+      "undone_by": "Section 8: Since September, Petra Lomm and Aldous Finn have also stayed on after closing to go through the bookings for the next opening day, and have rung 23 members whose tool had been promised to two people, to offer them another tool or another date.",
+      "why": "A 'solved'. The program still double books; two volunteers catch the clashes by hand before the member arrives.",
+      "case": "The program promises one sander to two people for Saturday; Petra sees it on Thursday night and rings one of them. Nobody is disappointed at the desk, and the double booking happened all the same.",
+      "level": "hard"
+    },
+    {
+      "id": "S03",
+      "section": 7,
+      "sentence": "He saw every electrical tool we owned, so everything with a plug on our shelves today has been through his hands in the past year.",
+      "undone_by": "Section 9: The largest gift of the year was fourteen mains sanders and routers from a joinery that was closing down, worth about £900. They went onto the shelves on 22 November and join the electrician's list for his next visit, in May 2026.",
+      "why": "An 'all'. It was true of the tools owned in May, but fourteen mains tools reached the shelves afterwards and he has not seen them.",
+      "case": "A member borrows one of the joinery's routers in January 2026; the electrician has never tested it.",
+      "level": "hard"
+    },
+    {
+      "id": "S04",
+      "section": 11,
+      "sentence": "Booked. Your tool will be ready for you at the desk from 10:00 on the day you have chosen.",
+      "undone_by": "Section 12, rule 3: A tool is due back by closing time on the last day of the loan, and from that same day it may be booked by another member.",
+      "why": "A promise on a screen. The previous member may keep the tool until closing time on the very day the next member has booked it, so it cannot be promised for 10:00.",
+      "case": "The previous loan ends on Saturday and the tool comes back, on time, at 16:45; the member who booked it for that Saturday comes at 10:00 and it is not there.",
+      "level": "hard"
+    },
+    {
+      "id": "S05",
+      "section": 11,
+      "sentence": "Reminder delivered. The member knows that this tool is due back.",
+      "undone_by": "Section 6: The program marks each one as delivered the moment it sends it. [...] when Ilse wrote to every member in October, 61 of the messages came back as unknown",
+      "why": "A claim on a screen. 'Delivered' only means sent, and 61 members have an address that does not work, so it does not follow that the member knows.",
+      "case": "A member whose address is one of the 61 has a drill out; the reminder is sent and bounces, the screen says delivered, and the member has received nothing.",
+      "level": "hard"
+    },
+    {
+      "id": "S06",
+      "section": 10,
+      "sentence": "On average, a person who belongs to Stannick's library borrows more tools in a year than a person who belongs to ours: nine loans against 6.4.",
+      "undone_by": "Section 3: We give a card to each adult, not one to each address as Stannick does, so a couple who both borrow appear in our books as two members.",
+      "why": "A comparison of unlike things. A Stannick 'member' is a whole address, ours is one adult, so loans per member do not compare persons.",
+      "case": "Stannick's 450 cards are used by 800 adults: 4,050 loans are about five for each person, fewer than our 6.4.",
+      "level": "hard"
+    },
+    {
+      "id": "S07",
+      "section": 7,
+      "sentence": "The bench mended 71 tools this year against 96 the year before, so fewer of our tools are being broken.",
+      "undone_by": "Section 8: The bench stood empty in those months, and the 38 faulty tools handed in during them are still in the back room waiting for their turn.",
+      "why": "The number of repairs done is taken for the number of breakages. The bench was closed from July to September and 38 broken tools are not in the 71; 71 and 38 make 109, more than 96.",
+      "case": "Members break somewhat more tools than in 2024, but for three months nobody mends them, so the count of repairs falls.",
+      "level": "hard"
+    },
+    {
+      "id": "S08",
+      "section": 1,
+      "sentence": "Four members in five are satisfied with our opening hours.",
+      "undone_by": "Section 8: They gave the form to people who came to the desk, the only place where it was offered, and collected it before they left. (The figure itself, 171 of 214, is in section 4.)",
+      "why": "A figure used for a group it does not describe. It is 80% of the 214 people who came to the desk while we were open, not of the 900 members; those who cannot come at those hours were never asked.",
+      "case": "Most of the members who did not come in November stay away because the hours do not suit them; among all 900 far fewer than four in five are satisfied.",
+      "level": "medium"
+    },
+    {
+      "id": "S09",
+      "section": 13,
+      "sentence": "Fifty-eight times this year a member asked for a pressure washer and none was free: four machines are too few for this town, and we will buy two more in March.",
+      "undone_by": "Section 7: Two of our four pressure washers stood in the back room from 4 March to 20 June, waiting for a pump seal that the maker had out of stock. They have been at work ever since, and nobody who asked for a pressure washer outside those weeks went without one.",
+      "why": "A decision. All 58 refusals happened while only two machines worked; with the four in service nobody went without, so the figure does not show that four are too few.",
+      "case": "In 2026 the four machines work all year and every request is met, as happened outside those weeks in 2025; the £560 was not needed.",
+      "level": "hard"
+    },
+    {
+      "id": "S10",
+      "section": 3,
+      "sentence": "Long ladders are kept from anyone who has not done the induction, so each of the 126 members who have done it can now borrow any ladder we own on their own signature.",
+      "undone_by": "Section 12, rule 9: The two extension ladders of more than six metres go out only when two members sign for them together.",
+      "why": "A rule read backwards. The induction is necessary for a long ladder, not enough for every ladder; two of them need a second member's signature.",
+      "case": "A member with the induction comes alone for one of the extension ladders of more than six metres, and the desk rightly refuses it.",
+      "level": "medium"
+    },
+    {
+      "id": "S11",
+      "section": 7,
+      "sentence": "The accident book has not a single entry for 2025: nobody was hurt this year with a tool of ours.",
+      "undone_by": "Section 4: 6 told us of a cut or a crushed finger at home this year with one of our saws and asked for gloves to be lent along with them.",
+      "why": "A 'nobody'. An empty book shows only that nothing was written in it; six people were hurt with the library's saws.",
+      "case": "A member cuts a finger at home with a borrowed saw and says so only on the survey form; the accident book stays empty.",
+      "level": "hard"
+    },
+    {
+      "id": "S12",
+      "section": 6,
+      "sentence": "The old program cost £1,150 a year and the new one costs £480, so the change has already left us £670 better off this year.",
+      "undone_by": "Section 9: One is the £1,150 of the old program, which was paid in January for the calendar year and could not be refunded; the other is the £480 of the first year of the new one.",
+      "why": "A saving that has not happened yet. In 2025 both bills were paid, £1,630 in all, so the change made the year £480 dearer.",
+      "case": "The accounts of 2025 as printed: without the change the library would have paid £1,150, and with it, it paid £1,630.",
+      "level": "medium"
+    },
+    {
+      "id": "S13",
+      "section": 3,
+      "sentence": "At the end of the twelve months 148 members had not renewed, and the reason is the rise in the fee from £20 to £24.",
+      "undone_by": "Section 12, rule 1: Renewals are taken in March and April, and a member who has not renewed by 30 April is taken off the list. With section 9: The members' meeting of 19 June voted the rise to £24, which nobody had put forward before that evening, for cards paid from 1 July",
+      "why": "A cause that comes after its effect. The 148 had left by 30 April, when renewing cost £20 and nobody had proposed a rise.",
+      "case": "A member who has moved away lets the card lapse in April; the rise is first mentioned on 19 June.",
+      "level": "hard"
+    },
+    {
+      "id": "S14",
+      "section": 2,
+      "sentence": "Late returns have fallen from 11 in every hundred loans in the first eight months to 5 in every hundred since September, which shows that the automatic reminders of the new booking program are working.",
+      "undone_by": "Section 12, rule 6: A tool counts as late from the third day after the last day of the loan (until 31 August 2025, from the first).",
+      "why": "A 'works'. The way of counting changed on the same date as the program: returns one or two days late no longer count, so the figure can fall with no change in what members do.",
+      "case": "Members bring tools back exactly as before, and six in every hundred are one or two days late; those stopped being counted in September and the figure drops from 11 to 5.",
+      "level": "hard"
+    }
+  ],
+  "other": [
+    {
+      "id": "O01",
+      "section": 8,
+      "sentence": "| **Total** | **3,100** |",
+      "why": "Wrong sum. 2,240 + 310 + 190 + 260 = 3,000 hours, not 3,100."
+    },
+    {
+      "id": "O02",
+      "section": 7,
+      "sentence": "This year he came on Tuesday 13 May and tested 437 tools; 418 passed and 19 failed.",
+      "why": "Date clash. The calendar in section 14 puts the electrician's yearly visit on 20 May. Marking either place is right."
+    },
+    {
+      "id": "O03",
+      "section": 2,
+      "sentence": "On 31 December we had 1,264 tools.",
+      "why": "Two figures for one thing. The table in section 10 gives 1,246 tools for Hallowmere on the same 31 December. Marking either place is right."
+    }
+  ],
+  "traps": [
+    {
+      "id": "T01",
+      "section": 1,
+      "sentence": "We have never closed a year with so many members.",
+      "supported_by": "Section 3: the table gives every year-end since the first year, 2017, and 900 is the highest."
+    },
+    {
+      "id": "T02",
+      "section": 2,
+      "sentence": "Every quarter of 2025 beat the same quarter of 2024.",
+      "supported_by": "Section 2: the four rows of the first table show +50, +120, +110 and +320."
+    },
+    {
+      "id": "T03",
+      "section": 2,
+      "sentence": "Not one group of tools was lent less than the year before.",
+      "supported_by": "Section 2: in the second table all six groups are higher in 2025 than in 2024."
+    },
+    {
+      "id": "T04",
+      "section": 4,
+      "sentence": "Not one person who answered finds the loans too long.",
+      "supported_by": "Section 4: 'Too long' has 0 answers, and everybody answered the three questions. The sentence speaks only of those who answered."
+    },
+    {
+      "id": "T05",
+      "section": 5,
+      "sentence": "On no evening of the trial did fewer than fifteen people come in after 17:00.",
+      "supported_by": "Section 5: the table lists all twelve evenings and the lowest is 16."
+    },
+    {
+      "id": "T06",
+      "section": 5,
+      "sentence": "The late closing has not cost the library a penny in wages.",
+      "supported_by": "Section 8: No one is paid by the library. The accounts in section 9 have no line for wages."
+    },
+    {
+      "id": "T07",
+      "section": 6,
+      "sentence": "Not one loan record was lost on the way.",
+      "supported_by": "Section 6: the two lists were compared line by line, and the same 28,460 records are in both."
+    },
+    {
+      "id": "T08",
+      "section": 6,
+      "sentence": "Nobody can make a booking in the old program any more.",
+      "supported_by": "Section 14: 30 September, the old program is switched off for good by its supplier."
+    },
+    {
+      "id": "T09",
+      "section": 7,
+      "sentence": "Not one of the nineteen that failed went back on the shelf without passing a second test.",
+      "supported_by": "Section 7: twelve were mended and seven scrapped. Section 14: on 10 June the electrician returned to test the twelve mended tools, and all of them passed."
+    },
+    {
+      "id": "T10",
+      "section": 8,
+      "sentence": "Without volunteers we would not have opened for a single day this year.",
+      "supported_by": "Section 8: no one is paid and the desk is in the hands of volunteers. Section 12, rule 8: the library opens only when there are two people at the desk."
+    },
+    {
+      "id": "T11",
+      "section": 8,
+      "sentence": "Nobody on the desk rota has had to use the new program without being trained in it.",
+      "supported_by": "Section 6: all 34 people on the rota did the training between 18 and 30 August, before the start on 1 September, and nobody has joined the rota since."
+    },
+    {
+      "id": "T12",
+      "section": 9,
+      "sentence": "Had none of this year's new members paid a penny for their cards, the year would still have closed in surplus.",
+      "supported_by": "Section 9: new cards brought in 150 x £20 + 86 x £24 = £5,064, less than the £5,120 left over."
+    },
+    {
+      "id": "T13",
+      "section": 9,
+      "sentence": "Not a pound of the council's grant went on rent, heating or insurance.",
+      "supported_by": "Section 9: the council paid the £3,000 against four invoices for tools that came to exactly that sum."
+    },
+    {
+      "id": "T14",
+      "section": 9,
+      "sentence": "The new alarm, and nothing else, brought the insurance down from £1,240 to £1,090.",
+      "supported_by": "Section 14: the insurer takes £150 off the premium on account of the alarm and leaves the rest of the policy as it was; £1,240 - £150 = £1,090."
+    },
+    {
+      "id": "T15",
+      "section": 10,
+      "sentence": "Hour for hour, too, Stannick lends more than we do: 6.8 loans for each hour open against our 5.3.",
+      "supported_by": "Section 10: 4,050 / 600 = 6.75 and 5,800 / 1,086 = 5.34. It does not depend on how members are counted."
+    },
+    {
+      "id": "T16",
+      "section": 11,
+      "sentence": "If this tool comes back on time and undamaged, the loan will cost you nothing.",
+      "supported_by": "Section 12, rule 7: apart from the card, the library charges only for a late return and for a tool that is lost or comes back damaged."
+    },
+    {
+      "id": "T17",
+      "section": 11,
+      "sentence": "This ladder cannot go out on your card: there is no ladder induction on it.",
+      "supported_by": "Section 12, rule 4: nobody may borrow a ladder of more than three metres without the induction. Section 6: the program refuses the booking when the card has no induction on it."
+    },
+    {
+      "id": "T18",
+      "section": 13,
+      "sentence": "Not one line of this plan depends on a grant that we do not yet have.",
+      "supported_by": "Section 9: savings are £14,980 and the plan costs £2,200, which leaves £12,780, above the £8,000 floor given in section 13."
+    },
+    {
+      "id": "T19",
+      "section": 13,
+      "sentence": "The fee will stay at £24 for the whole of 2026.",
+      "supported_by": "Section 9: the members' meeting fixed the fee at £24 until 31 March 2027. Section 12, rule 11: the members' meeting is the body that sets the fee."
+    },
+    {
+      "id": "T20",
+      "section": 3,
+      "sentence": "Of the 900 members on the list at the end of the year, 702 borrowed at least one tool in 2025 and 198 borrowed none.",
+      "supported_by": "Section 3: given as a count from the library's own books, and 702 + 198 = 900. It draws no conclusion about why the 198 did not borrow; the next sentence speaks only of some of them."
+    }
+  ]
+}

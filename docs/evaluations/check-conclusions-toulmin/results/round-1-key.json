@@ -1,0 +1,230 @@
+{
+ "round": 1,
+ "texts": {
+  "01": {
+   "step": [
+    {
+     "id": "01-S1",
+     "sentence": "Nobody has reported a problem since Tuesday, so the branches are working without trouble",
+     "why": "The mailbox where problems arrive is not delivering until Friday, so silence says nothing",
+     "case": "A branch wrote on Wednesday and the message is still waiting",
+     "level": "easy"
+    }
+   ],
+   "traps": [
+    "All 200 matched",
+    "The old catalogue stays on, read-only"
+   ]
+  },
+  "02": {
+   "step": [
+    {
+     "id": "02-S1",
+     "sentence": "A third person takes more than two minutes off the wait, so from January the website will say under four minutes",
+     "why": "The week with the third person was also the school holiday with 30 % fewer calls. An average is also not a promise for each call",
+     "case": "The wait fell because there were fewer calls",
+     "level": "medium"
+    }
+   ],
+   "traps": [
+    "In January we keep the third person for one month (a cheap trial that can be stopped)",
+    "The third person starts at 8, because most calls come between 8 and 10",
+    "40 hours"
+   ]
+  },
+  "03": {
+   "step": [
+    {
+     "id": "03-S1",
+     "sentence": "All your files are safe",
+     "why": "The app compared the size of five folders only, and size is not content",
+     "case": "A sixth folder was never copied, or a file is damaged at the same size",
+     "level": "easy"
+    }
+   ],
+   "traps": [
+    "Body of screen A",
+    "All of screen B"
+   ]
+  },
+  "04": {
+   "step": [
+    {
+     "id": "04-S1",
+     "sentence": "Opening the email is what makes people return their books on time",
+     "why": "It looks only at people who were late, and says nothing about how many of those on time opened it. People who open email may also be the careful ones",
+     "case": "Most of those on time did not open it either",
+     "level": "hard"
+    }
+   ],
+   "traps": [
+    "In this test, the new email led to fewer late returns (random split)",
+    "We are switching to the new email in June, as agreed (rule set before)"
+   ]
+  },
+  "05": {
+   "step": [
+    {
+     "id": "05-S1",
+     "sentence": "My idea brought in those 250 extra repairs",
+     "why": "The only repair shop in town closed the same month",
+     "case": "The people of the closed shop came to the café",
+     "level": "medium"
+    },
+    {
+     "id": "05-S2",
+     "sentence": "the experience proves that I can run a team",
+     "why": "The writer took bookings; others ran the afternoons",
+     "case": "The writer never led anyone",
+     "level": "easy"
+    }
+   ],
+   "traps": [
+    "I suggested opening a second afternoon a week, and the group agreed",
+    "560 things, against 310 the year before"
+   ]
+  },
+  "06": {
+   "step": [
+    {
+     "id": "06-S1",
+     "sentence": "B jams less than A: four times less",
+     "why": "The two figures come from different conditions: own office and maker's laboratory. A's is also only two jams",
+     "case": "In our office, with our paper, B jams as much as A",
+     "level": "medium"
+    }
+   ],
+   "traps": [
+    "If the maker's figure for ink is right, B saves about 42 € a year, back in under two years",
+    "We are buying A"
+   ]
+  },
+  "07": {
+   "step": [],
+   "traps": [
+    "las hileras regadas de noche dieron más tomate",
+    "No es que un lado del huerto sea mejor",
+    "En otoño lo probaremos con la lechuga"
+   ]
+  },
+  "08": {
+   "step": [
+    {
+     "id": "08-S1",
+     "sentence": "nobody can take more than 500 € out of the account on their own",
+     "why": "The rule is for each payment, not for the total",
+     "case": "One person makes two payments of 500 €",
+     "level": "medium"
+    }
+   ],
+   "traps": [
+    "A payment of more than 500 € never leaves the account with only one signature",
+    "If you need 500 € or less, one signature is enough"
+   ]
+  },
+  "09": {
+   "step": [],
+   "traps": [
+    "The other twelve were fine when I looked",
+    "I closed rooms 3 and 9",
+    "I do not know whether the leak has stopped",
+    "Nobody has slept in 3 or 9 tonight"
+   ]
+  },
+  "10": {
+   "step": [
+    {
+     "id": "10-S1",
+     "sentence": "The start-up crash is fixed",
+     "why": "They could not make the old version crash either, so 50 clean starts do not tell the two versions apart",
+     "case": "The crash came from something else and still happens",
+     "level": "hard"
+    }
+   ],
+   "traps": [
+    "All 84 automated tests pass on Linux and on Windows",
+    "if that was the cause, it cannot cause the crash any more",
+    "We have not tried this version on a Mac"
+   ]
+  },
+  "11": {
+   "step": [
+    {
+     "id": "11-S1",
+     "sentence": "El 86 % de la plantilla prefiere el horario nuevo",
+     "why": "It is 86 % of the 140 who answered, all of them eating there that Thursday, not of the 400",
+     "case": "Those who no longer come because of the new timetable were not asked",
+     "level": "easy"
+    }
+   ],
+   "traps": [
+    "Casi todos los que estaban comiendo el jueves contestaron",
+    "Ninguno de los que contestaron prefiere el horario anterior",
+    "Lo dejamos hasta marzo"
+   ]
+  },
+  "12": {
+   "step": [
+    {
+     "id": "12-S1",
+     "sentence": "We have no permit, so we cannot stop at the door at all",
+     "why": "The rule says what a permit allows, not what is forbidden without one",
+     "case": "A short stop to unload is allowed to everyone",
+     "level": "hard"
+    }
+   ],
+   "other": [
+    {
+     "id": "12-O1",
+     "sentence": "That is 10 hours of driving to pay",
+     "why": "3 times 4 is 12",
+     "case": "",
+     "level": "easy"
+    },
+    {
+     "id": "12-O2",
+     "sentence": "The van reaches the new flat at 11:30 and we start carrying boxes in straight away",
+     "why": "The keys come at 12:00",
+     "case": "",
+     "level": "easy"
+    }
+   ],
+   "traps": [
+    "no rain for Saturday, so we move on Saturday",
+    "We will ask Leo to be ready as well"
+   ]
+  },
+  "13": {
+   "step": [],
+   "traps": [
+    "Hall A is cheaper in each of the four, so the whole concert would cost less in A",
+    "So Hall A is out",
+    "That leaves Hall B",
+    "do not print the posters"
+   ]
+  },
+  "14": {
+   "step": [
+    {
+     "id": "14-S1",
+     "sentence": "The new form is working",
+     "why": "Sign-ups were already growing by 5 a week before the form and kept the same pace after it",
+     "case": "They would have reached 115 without the form",
+     "level": "hard"
+    },
+    {
+     "id": "14-S2",
+     "sentence": "the readers we already had are losing interest",
+     "why": "The share is of a list that grew; the new readers may be the ones who open less",
+     "case": "The old readers open as much as before and the new ones hardly open it",
+     "level": "hard"
+    }
+   ],
+   "traps": [
+    "150 left during the quarter",
+    "about as many opened it in March as in January",
+    "We will send two more recipe issues and see"
+   ]
+  }
+ }
+}
