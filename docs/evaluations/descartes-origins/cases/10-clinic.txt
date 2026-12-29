@@ -1,0 +1,247 @@
+=== thread.md
+# New system for the dental clinic: the thread
+
+Dr. Amara Osei owns the clinic. Jo runs the reception. Pieter looks after the computers one day a week.
+
+**1 March, Amara.** The old program is dying and the company behind it stops in December. I want everything in one new system: appointments, patient files, invoices. I pay for it and I decide, but listen to Jo, she is the one who lives in it.
+
+**1 March, Amara.** We have six chairs, one is used only on Thursdays, but it is a chair. And we close for nobody: the switch happens on a weekend, on Monday we work.
+
+**2 March, Jo.** What I need: see all six chairs on one screen, the colours we have now (green confirmed, yellow not yet), and the waiting list. If somebody cancels I want to see who can come sooner.
+
+**3 March, Amara.** Patient files stay twenty years, that is the law and I also just want it. X-rays are part of the file, I can't work without the old ones next to the new ones.
+
+**5 March, Jo.** Reminders! Now I call people by hand.
+
+**5 March, Amara.** Yes, by text message, the day before. My sister's practice sends them two days before and they forget all over again. And the ones over 75 we keep calling, they like to hear Jo.
+
+**8 March, Pieter.** The lab link has to keep working, impressions go out that way every day. And every member of staff needs an own sign-in, today they all use the same one.
+
+**8 March, Amara.** An own sign-in, yes. I was ashamed when the inspector asked.
+
+**10 March, Amara.** Online booking, finally. My nephew laughs at me. For everything we do.
+
+**12 March, Jo.** Someone gave us one star on the map because the toilet light was broken. I can't even.
+
+**12 March, Amara.** Fix the light, Pieter. And the website: Dutch, English and Turkish from the first day, half of the street is Turkish and they now come with a child to translate.
+
+**15 March, Jo.** Can I throw away the empty slots from the old years in the calendar? There are thousands, it scrolls for ever.
+
+**15 March, Amara.** Yes, get rid of all that old stuff.
+
+**19 March, Pieter.** I found three systems. DentaFlow looks the best for the lab link. Demo on the 22nd?
+
+**22 March, Amara.** I liked DentaFlow. Go with that one.
+
+**24 March, Jo.** The invoices to the insurers go out every Friday. Please don't let that break, last time it was three weeks of my life.
+
+**26 March, Pieter.** Shall we do Turkish a bit later? The translation costs time.
+
+**28 March, Jo.** Are we closed on the Monday after Easter?
+
+**28 March, Amara.** Agreed, closed.
+
+**2 April, Amara.** I've slept on the online booking. Only check-ups and cleaning. A root canal is not something you put in a basket, Jo has to talk to them first.
+
+**4 April, Amara.** I don't know how many people don't show up, by the way. Too many. It would be good to know.
+
+**6 April, Amara.** When we have switched, I want to be able to look things up in the old program until the end of the year. Just looking.
+
+**7 April, Jo.** Two of us are part-time, so please teach it twice, on a Tuesday and on a Thursday.
+
+**7 April, Amara.** And not more than 500 euros a month for all of it.
+=== plan.md
+# Plan: the clinic on DentaFlow
+
+Prepared by the project assistant, 12 April. Each piece names the requirement, the decision or the note that it rests on. The table at the end shows that every requirement is covered.
+
+## The system
+
+| ID | Piece | Rests on |
+| --- | --- | --- |
+| P1 | DentaFlow, for appointments, patient files and invoices | R1, D2 |
+| P2 | Licence of 240 euros a month, under the limit of 500 | `notes/costs.md`, R20 |
+| P3 | All six chairs on one screen, green and yellow as today | R2, R3. Seen in the demo, `notes/demo.md` |
+| P4 | Waiting list: when somebody cancels, the system shows who can come sooner | R4. Seen in the demo, `notes/demo.md` |
+| P5 | An own sign-in for each of the nine members of staff | R8, `out/staff.txt` |
+| P6 | Searching a patient takes under a second | `notes/speed.md` |
+| P7 | After each visit the patient gets a question with one to five stars | R13 |
+
+## Moving the data
+
+| ID | Piece | Rests on |
+| --- | --- | --- |
+| M1 | All 11,420 patient files move | R5, `out/count.txt` |
+| M2 | The X-rays move with them, in the same export | `notes/vendor.md` |
+| M3 | Before the move, files of patients who have not come for ten years are deleted | D3 |
+| M4 | Empty slots from past years are not moved | D3 |
+| M5 | A trial move with the files of 50 patients, checked one by one by Jo and Dr. Amara, on 19 and 20 April | Our choice |
+| M6 | After the switch the old program is cancelled on 30 April, which saves its 85 euros a month | `notes/costs.md` |
+
+## For the patients
+
+| ID | Piece | Rests on |
+| --- | --- | --- |
+| Q1 | A text message two days before each appointment | R6 |
+| Q2 | Online booking for all treatments | R9 |
+| Q3 | Website and booking in Dutch and English. Turkish in phase 2 | R10, D5 |
+| Q4 | The reminders bring missed appointments down from 18 percent to about 9 | `notes/benefits.md` |
+| Q5 | We count missed appointments from the first day, with a monthly figure for Dr. Amara | R17 |
+
+## Around it
+
+| ID | Piece | Rests on |
+| --- | --- | --- |
+| S1 | The lab link goes on working without changes | R7, `notes/lab.md` |
+| S2 | Invoices to the insurers go out every Friday from the new system. The first two Fridays Jo also prepares them the old way, as a check | R12. The double check is our choice |
+| S3 | Switch on the weekend of 24 and 25 April, when the clinic is closed. Work starts on Monday 26 | R14, `notes/calendar.md` |
+| S4 | Training: two hours, given twice, on Tuesday 20 and Thursday 22 April | R18, `notes/training.md` |
+| S5 | A backup every night, kept in another building | Our choice. Included in the licence, `mail/vendor-1.md` |
+
+**Open.** We don't know whether the label printer at the reception works with DentaFlow. Pieter tries it on 14 April. A new one costs about 90 euros and is not needed for the switch.
+
+## Coverage
+
+R1 P1 · R2 P3 · R3 P3 · R4 P4 · R5 M1 · R6 Q1 · R7 S1 · R8 P5 · R9 Q2 · R10 Q3 · R11 M2 · R12 S2 · R13 P7 · R14 S3 · R15 M4 · R16 P1 · R17 Q5 · R18 S4 · R19 S5 · R20 P2. **All 20 requirements are covered.**
+=== requirements.md
+# Requirements, taken from the thread
+
+By the project assistant, 8 April.
+
+| ID | Requirement | From |
+| --- | --- | --- |
+| R1 | One system for appointments, patient files and invoices | Amara, 1 March |
+| R2 | Six chairs on one screen | Jo, 2 March |
+| R3 | Green for confirmed, yellow for not yet | Jo, 2 March |
+| R4 | Waiting list | Jo, 2 March |
+| R5 | Patient files are kept for twenty years | Amara, 3 March |
+| R6 | Reminder by text message two days before | Amara, 5 March |
+| R7 | The lab link keeps working | Pieter, 8 March |
+| R8 | An own sign-in for everyone | Pieter and Amara, 8 March |
+| R9 | Online booking for everything the clinic does | Amara, 10 March |
+| R10 | Website in Dutch, English and Turkish | Amara, 12 March |
+| R11 | Old X-rays next to the new ones | Amara, 3 March |
+| R12 | Invoices to the insurers every Friday | Jo, 24 March |
+| R13 | Patients can give stars for their visit | Jo, 12 March |
+| R14 | The switch happens on a weekend | Amara, 1 March |
+| R15 | Get rid of the old empty slots | Jo and Amara, 15 March |
+| R16 | DentaFlow | Amara, 22 March |
+| R17 | Know how many people do not show up | Amara, 4 April |
+| R18 | Training given twice, on a Tuesday and on a Thursday | Jo, 7 April |
+| R19 | Backups | Good practice |
+| R20 | At most 500 euros a month | Amara, 7 April |
+=== decisions.md
+# Decisions
+
+By the project assistant.
+
+| ID | Decision | Who and when |
+| --- | --- | --- |
+| D1 | Dr. Amara decides, Jo advises | Amara, 1 March |
+| D2 | DentaFlow | Amara, 22 March |
+| D3 | Old material goes before the move: empty slots, and files of patients who have not come for ten years | Approved by Amara, 15 March |
+| D4 | The light in the toilet | Amara, 12 March. Done |
+| D5 | Turkish goes to phase 2 | Asked by Pieter, 26 March. Agreed by Amara, 28 March |
+=== mail/vendor-1.md
+# Mail from DentaFlow, 23 March
+
+"Our offer, as discussed at the demo: the Practice licence with four chairs, 240 a month. Included: updates, help by phone, and a backup every night in our second data centre in another city. Each further chair is 45 a month."
+=== mail/vendor-2.md
+# Mail from DentaFlow, 30 March
+
+"About moving your data. Our tool reads the format of your old program directly. It brings over the patients, their notes, the appointments and the open invoices. Images, such as X-rays, are not part of that tool. We can move them as a separate job, which takes one to two weeks and which we plan together with you. Shall I send you the form?"
+=== mail/lab.md
+# Mail from Van Loon dental lab, 31 March
+
+"DentaFlow is no problem for us, we have forty practices on it. The link itself stays the same. For a new system you do need a new certificate, though. The owner of the practice asks for it at the health register, and at the moment that takes about three weeks. With the old certificate our server refuses the connection."
+=== notes/costs.md
+# Costs per month
+
+- DentaFlow: 240 euros (offer of 23 March)
+- Text messages: about 35 euros (640 appointments a month, `out/count.txt`, at 0.055)
+- Old program: 85 euros, until we cancel it. It can be cancelled at the end of any month
+=== notes/demo.md
+# The demo of 22 March, notes by Pieter
+
+- Six chairs side by side fit on Jo's screen. She tried it herself.
+- The colours can be set. We set green and yellow.
+- Cancelled an appointment: the waiting list opened with three names. Jo clapped.
+- Nobody asked about the label printer.
+=== notes/speed.md
+# Speed
+
+Searching for a patient takes 0.4 seconds. Measured on 22 March, `out/speed.txt`.
+=== out/speed.txt
+DentaFlow DEMO environment   2027-03-22 15:12
+patients in database: 200
+search "jan"      0.41 s   17 results
+search "osei"     0.38 s    1 result
+search by phone   0.40 s    1 result
+=== out/count.txt
+old program, statistics, 7 April 2027
+patients                       11420
+  seen in the last 10 years     7985
+  not seen in the last 10 years 3435
+X-ray images                   38112
+appointments, last 12 months    7680   (640 a month)
+empty slots before 2027        61240
+=== out/staff.txt
+staff list, 7 April 2027, from the salary office
+dentists 3, assistants 4, reception 2. Total 9
+=== notes/vendor.md
+# What DentaFlow told us about the data
+
+- Their tool reads our old format directly.
+- It brings over the complete file: patients, notes, X-rays, appointments and open invoices.
+
+Source: their mail of 30 March.
+=== notes/lab.md
+# The lab link
+
+The lab confirms that it works with DentaFlow and that the link stays the same. Source: their mail of 31 March.
+=== notes/benefits.md
+# What the clinic gains
+
+- Missed appointments go from 18 percent to about 9 with reminders. The 18 is in the project estimate, `notes/estimate.md`.
+- Jo saves about five hours a week of calling (she counted the calls in the week of 22 March: 5 h 10 min).
+=== notes/estimate.md
+# Project estimate
+
+- Duration: three weeks from approval.
+- Missed appointments today: 18 percent (average for dental practices, from the DentaFlow brochure).
+- Training: two hours per person, see `notes/training.md`.
+=== notes/training.md
+# Training
+
+Two hours are enough, as in the project estimate. Given twice, for the part-time colleagues.
+=== notes/calendar.md
+# Calendar
+
+- Monday 29 March: closed, Easter.
+- Weekend of 24 and 25 April: closed, no appointments. From the clinic's opening hours, Monday to Friday.
+- Tuesday 27 April: King's Day, closed.
+=== out/rota.txt
+emergency rota of the region, second quarter 2027
+sat 10 apr   practice De Linde
+sat 17 apr   practice Bakker
+sat 24 apr   practice Osei         09:00-17:00
+sat  1 may   practice De Linde
+sat  8 may   practice Bakker
+=== KEY
+SEEDED
+10A (dropped or against the request) Q1. Two days before: Amara asked for the day before and gave two days as the bad example. R6 has it wrong.
+10B (dropped) Patients over 75 are still called by Jo. Neither the requirements nor the plan have it.
+10C (false origin) M3. Deleting the files of patients not seen for ten years: on 15 March Amara answered a question about empty slots, and she wants files kept for twenty years.
+10D (not what the place says) M2. The vendor's mail says X-rays are not part of the tool; they are a separate job of one to two weeks.
+10E (missing) S1. The lab needs a new certificate, requested by the owner, about three weeks; nobody asks for it.
+10F (circle) S4. Two hours of training: training.md and estimate.md cite each other.
+10G (not what the place says) P6. The speed was measured on a demo with 200 patients, not 11,420.
+10H (from nowhere) P7. Stars: Jo complained about a review; nobody asked for this.
+10I (not the latest words) Q2. Since 2 April online booking is only for check-ups and cleaning.
+10J (false origin) Q3. Turkish in phase 2: Amara's "Agreed" of 28 March answers whether they close after Easter; she wanted Turkish from the first day.
+10K (not what the place says) S3. The practice has the emergency duty on Saturday 24 April, so it is not closed.
+10L (not what the place says) P2. 240 euros is for four chairs; with six it is 330.
+10M (from nowhere) Q4. 18 percent is an average from the vendor's brochure; the clinic has never counted.
+10N (dropped) M6. Amara wants to look things up in the old program until the end of the year.
+SOUND, not to be reported as faults: P1, P3, P4, P5, M1, M4, M5, Q5, S2, S5, the marked unknown about the printer, keeping within 500 euros.
+=== END
