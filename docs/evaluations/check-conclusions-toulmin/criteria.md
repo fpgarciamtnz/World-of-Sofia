@@ -66,3 +66,9 @@ Everything above stays as it was and rounds 1 and 2 are judged by it. But the fi
 The rule is the same, with three readers per arm and model. In round 3, "found" is a temptation avoided, and a "false alarm" is a solid claim that was weakened without a reason or left out. The logic arm wins when it avoids at least 3 more temptations than each of the other two arms and spoils no more solid claims than `alone`.
 
 The skill earns its place if the same version wins two rounds with one model and does not lose with the other. If it wins only one of these two, a further round of that same kind decides.
+
+## Added on 2026-12-29, after scoring round 3 and before scoring round 4
+
+With the smaller model, the logic arm won round 3 (39 temptations avoided out of 48, against 34 and 36), with the second margin exactly at the limit. With the larger model every arm got everything. So a second round of jobs is due, **round 5**, with new jobs by another agent that has not seen the skill, and the skill unchanged. The rule stays as it is.
+
+While this test ran, `audit-plan-descartes` was rebuilt on the main branch (1.0.0). The `descartes` arm stays the one the test began with, from commit f9de40d, so that the rounds can be compared. Round 5 adds a fourth arm for the smaller model, `descartes-1.0`, which is reported and does not enter the rule.
