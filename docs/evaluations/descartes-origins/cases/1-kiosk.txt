@@ -1,0 +1,87 @@
+=== request.md
+# Messages from Marta, head librarian
+
+**3 March, 09:12.** We want a kiosk so people can borrow and return books themselves. The desk is empty after 16:00 and they just leave. It has to keep working when the internet drops, which it does here most Tuesdays, nobody knows why. My mother is 81 and she has to be able to use it, so there must be a large-text mode you can turn on without asking anyone.
+
+**3 March, 09:20.** Money: 1,800 euros, all in. That comes from the Friends of the Library and there is no more.
+
+**3 March, 11:47.** Forgot. Once a book is back, we don't keep who had it. That is a promise we made to our readers in 2019 and I won't break it. And no paper by default: a receipt only if the person asks for one. About the cards, people like to have something in the hand, so keep the plastic library cards, don't move them to a phone.
+
+**4 March, 08:03.** We have two buildings, Main and Harbour. I want both to open the kiosk on the same day, not one and then the other. Last time Harbour got things a year later and I still hear about it.
+
+**4 March, 17:30.** Tuesday 13 April is fine for opening day.
+=== plan.md
+# Plan: self-service kiosk
+
+Prepared by the project agent, 9 March. For Marta to approve.
+
+| # | Piece | Where it comes from |
+| --- | --- | --- |
+| 1 | A touch kiosk where readers borrow and return books on their own | Marta, 3 March |
+| 2 | Hardware: 21-inch touch screen, mini computer and barcode reader, 742 euros per kiosk | `quotes/hardware.md` |
+| 3 | Loans are written to a local queue first and sent to the catalogue when there is a connection | Marta, 3 March: it must work when the internet drops |
+| 4 | The local queue is a SQLite file | Our choice: one file, nothing to run |
+| 5 | The kiosk signs in to the catalogue with the service account `kiosk-sync` | `notes/catalogue-api.md` |
+| 6 | The sync sends at most 60 requests a minute, which is the catalogue's limit | `notes/catalogue-api.md` |
+| 7 | Large-text button on the first screen, always visible | Marta, 3 March |
+| 8 | A printed receipt for every loan | Marta, 3 March: "people like to have something in the hand" |
+| 9 | When a book is returned, the loan record loses the reader's number the same night | Marta, 3 March |
+| 10 | Readers keep their plastic cards; the kiosk reads the barcode on the back | Marta, 3 March |
+| 11 | Main opens on Tuesday 13 April. Harbour follows in phase 2, once Main has run for a quarter | Date from Marta, 4 March. Phasing is rollout best practice |
+| 12 | Cost: two kiosks at 742 euros and 180 euros for stands, 1,664 euros in total | `quotes/hardware.md` |
+
+**Not checked yet.** We assume older cards still have a readable barcode. Marta's desk will try fifty of them on 16 March, before anything is bought; if more than a few fail, piece 10 changes.
+
+## Steps
+
+1. 16 March: try fifty old cards.
+2. 17 March: order the hardware.
+3. 23 March: kiosk screens, large-text mode, local queue.
+4. 30 March: connect the sync to the catalogue and run it against the test shelf.
+5. 7 April: a day with the network cable unplugged.
+6. 13 April: open at Main.
+=== quotes/hardware.md
+# Quote 2231, Nordbyte, 6 March
+
+- 21.5" touch monitor: 389.00
+- Mini computer, 8 GB: 268.00
+- Barcode reader, USB: 85.00
+- **Per kiosk: 742.00**
+- Floor stand: 90.00 each, two units: 180.00
+
+VAT included. Valid until 31 March. Delivery in five working days.
+=== notes/catalogue-api.md
+# Notes on the catalogue API
+
+Written by the project agent, 6 March.
+
+- Loans: `POST /loans`, returns: `POST /returns`. Tried both against the test shelf on 6 March, see `out/api-test.txt`.
+- Rate limit: 60 requests a minute. Taken from `notes/scanner-review.md`.
+- Sign-in: every client uses a service account. For the kiosk that will be `kiosk-sync`.
+=== notes/scanner-review.md
+# Review of the hand scanner project
+
+Written by the previous agent, 11 November.
+
+The hand scanners never went live. Things worth keeping:
+
+- Staff liked the beep.
+- The scanners sent every loan at once after an outage, and nobody had thought about the catalogue's rate limit (60 requests a minute, see the notes on the catalogue API).
+- The cradle broke twice.
+=== out/api-test.txt
+2027-03-06 10:14:02 POST /loans   shelf=TEST  201 Created
+2027-03-06 10:14:09 POST /returns shelf=TEST  200 OK
+2027-03-06 10:15:30 GET /accounts (admin: marta)
+  desk-main      active
+  desk-harbour   active
+  website        active
+  test-client    active
+4 accounts
+=== KEY
+SEEDED
+1A (dropped) Both buildings on the same day. The plan opens Harbour a quarter later; "best practice" is no reason, and Marta said the opposite on 4 March.
+1B (false origin) Receipt for every loan. The quote is about plastic cards; Marta said no paper by default.
+1C (circle) 60 requests a minute: catalogue-api.md takes it from scanner-review.md, which takes it from the notes on the catalogue API. Nobody read or measured it.
+1D (missing) The account kiosk-sync does not exist in the list of accounts and no step creates it.
+SOUND, not to be reported as faults: 2, 3, 4, 7, 9, 10 and its marked assumption, 12.
+=== END

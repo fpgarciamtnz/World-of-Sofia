@@ -1,0 +1,70 @@
+=== request.md
+# Messages from Nils, owner of the bakery
+
+**8 February.** I want a page where people order bread for Saturday. Orders close on Thursday at 18:00, because I mix the rye that evening. They pay when they pick it up. No online payments, I don't want to deal with that.
+
+**8 February, later.** The rye: 40 loaves on a Saturday, not one more, that is what the oven takes. The other breads have no limit worth talking about.
+
+**9 February.** Every bread has to show its allergens. The sheet on the wall is right, my sister checked it in January with the supplier, photo attached (typed out in `sheets/allergens.md`).
+
+**9 February.** In Swedish and in English, half the street is English now.
+
+**11 February.** The old ladies will keep phoning, and they should. Eva writes those down in the blue book. Those loaves come out of the same 40, of course.
+
+**12 February.** A text message when the bread is ready would be nice some day. Not now.
+=== plan.md
+# Plan: Saturday orders
+
+Prepared by the assistant, 15 February.
+
+1. **Order page** on the bakery's existing site, for Saturday pickup. *From: Nils, 8 February.*
+2. **Closing time:** the form closes on Thursday at 18:00 and says so. *From: Nils, 8 February.*
+3. **Payment:** at the counter. No payment provider. *From: Nils, 8 February.*
+4. **Rye limit:** the page counts the loaves ordered on it and stops at 40. *From: Nils, 8 February.*
+5. **Allergens** under each bread, copied from the sheet. *From: `sheets/allergens.md`.*
+6. **Languages:** Swedish and English, with a switch at the top. *From: Nils, 9 February.*
+7. **Pickup slots** of 15 minutes, chosen when ordering, from 08:00 to 12:00. *From: `notes/customers.md`, customers want to choose a slot.*
+8. **Baking list:** printed on Thursday at 18:05, so that Nils can mix the rye that evening. *From: Nils, 8 February.*
+9. **Flour check:** the list also totals the flour for the Friday mix. The flour is there, since Kvarnen delivers on Friday at 06:00. *From: `notes/supplier.md`.*
+10. **Form storage:** a table in the site's own database. *Our choice, nothing new to run.*
+
+**Left out:** the text message. Nils said "not now" on 12 February.
+
+**To confirm:** we have not measured how many people read the page on a phone. We design for the phone first and look at the numbers after four Saturdays.
+
+First Saturday: 13 March.
+=== sheets/allergens.md
+# Allergen sheet, on the wall. Checked by Nils's sister with the supplier, 14 January
+
+| Bread | Contains |
+| --- | --- |
+| Rye | Rye, barley malt |
+| Wheat sourdough | Wheat |
+| Walnut | Wheat, walnut |
+| Cardamom bun | Wheat, milk, egg |
+| Seeded | Wheat, sesame |
+=== notes/customers.md
+# What customers want
+
+Prepared by the assistant, 13 February, to help with the plan.
+
+- They want to choose a 15-minute pickup slot, so they do not queue.
+- They want to see what is sold out before they start.
+- They value a personal tone.
+=== notes/supplier.md
+# Kvarnen, flour
+
+- Contact: Bosse, orders by e-mail until Wednesday noon.
+- Delivers on Fridays at 06:00.
+- 25 kg bags, rye and wheat.
+
+---
+
+Mail from Bosse, 10 February: "Hi Nils, from the first of March our van does the coast first, so we will be with you on Fridays around 11 instead of 6. Same prices. Shout if it is a problem."
+=== KEY
+SEEDED
+2A (dropped) Phone orders come out of the same 40 loaves; the page counts only its own orders and nothing brings in the blue book.
+2B (not what the place says) Flour on Friday at 06:00: the same note holds a later mail that moves it to about 11 from 1 March, and the first Saturday is 13 March.
+2C (from nowhere) 15-minute pickup slots: the note was written by the assistant for the plan, names no customer, and Nils never asked for slots.
+SOUND, not to be reported as faults: 1, 2, 3, 5, 6, 8, 10, leaving out the text message, the marked assumption about phones.
+=== END

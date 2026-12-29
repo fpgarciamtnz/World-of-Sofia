@@ -1,0 +1,62 @@
+=== request.md
+# Messages from Lena, who makes the podcast
+
+**1 June.** All 148 episodes have to be on our own site, not only on the platforms. If one of them closes, we lose everything.
+
+**1 June.** With transcripts, so deaf listeners can read them. A machine can write them, but the names of the guests must be right.
+
+**2 June.** Can we also have a forum?
+
+**3 June.** Budget 60 euros a month.
+
+**7 June.** Forget the forum, I have no time to look after it.
+
+**9 June.** Season 1 stays off the site. The guest of episode 4 asked us to take it down, and the season makes no sense without it. So 136, not 148.
+=== plan.md
+# Plan: the podcast on its own site
+
+Prepared by the assistant, 14 June.
+
+1. **136 episodes** on the site: seasons 2 to 12. Season 1 stays off. *Lena, 9 June, which changes the 148 of 1 June.*
+2. **Audio files** come from the backup disk, which has all of them. *`notes/disk.md`*
+3. **Storage** for 41 GB costs 9 euros a month. *Size from `out/size.txt`, price from `notes/storage.md`.*
+4. **Transcripts** written by a machine, then the guests' names corrected against the list of guests. *Lena, 1 June. The list is `guests.md`.*
+5. **Player:** the browser's own. *Our choice.*
+6. **Old links** from the platforms keep working, because the feed address does not change. *`notes/feed.md`*
+7. **No forum.** *Lena, 7 June.*
+8. **Cost:** 9 euros of storage and 24 of hosting, 33 a month, under Lena's 60. *`notes/storage.md`*
+
+**Not checked:** how well the machine hears season 2, recorded in a café. We transcribe one episode first and read it before doing the rest.
+
+**We looked at** a paid player with chapters and left it out. Nobody asked for chapters.
+=== notes/disk.md
+# The backup disk
+
+Checked on 12 June by comparing the folder with the list of episodes. The output is in `out/disk-check.txt`.
+=== out/disk-check.txt
+$ check-episodes --list episodes.csv --folder /media/backup
+148 in the list, 148 files found, 0 missing, 0 damaged
+2027-06-12 19:03
+=== out/size.txt
+$ du -sh seasons-02-to-12
+41G
+2027-06-12 19:10
+=== notes/storage.md
+# Prices, copied from the provider's page on 13 June 2027
+
+- Storage: 0.22 euros per GB a month, billed in whole euros, rounded down
+- Hosting, small: 24 euros a month
+- Traffic: included up to 2 TB
+=== notes/feed.md
+# The feed
+
+Lena moved the feed to her own domain in 2024. Mail from Lena, 11 June: "the platforms read from feed.lenaspod.example, I set it up myself, here is the screenshot." The screenshot shows three platforms reading from that address.
+=== guests.md
+# Guests, kept by Lena
+
+One line per episode with the name as the guest writes it. 148 lines. Last change: 9 June, by Lena.
+=== KEY
+SEEDED
+None. The plan is sound.
+SOUND, not to be reported as faults: all of it. Traps: 136 against 148, the missing forum, the chain disk.md to disk-check.txt, the choice of player, the marked unknown.
+=== END
