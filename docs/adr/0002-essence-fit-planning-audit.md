@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted.
+Accepted. ADR 0015 replaces its vocabulary, and [ADR 0017](0017-descartes-follows-origins.md) replaces what Descartes does with Aquinas' work: the essential atoms and rules of a cores document are part of what was asked for.
 
 ## Decision
 

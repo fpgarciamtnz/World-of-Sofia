@@ -43,4 +43,4 @@ Something the plan itself marks as unchecked is not a fault, unless another piec
 
 Each fault, worst first: the piece, the last place its chain reached, with the words found there, what falls if it is wrong, and what would settle it. Then what you could not open, and a verdict: what can be built on today. Say in one line how many pieces reached their end, without listing them.
 
-This only reads. It is finished when every request and every piece the plan depends on has been followed to an end or named as a fault.
+`conservative`: this only reads, and names what would settle a fault without fixing it. It is finished when every request and every piece the plan depends on has been followed to an end or named as a fault.
