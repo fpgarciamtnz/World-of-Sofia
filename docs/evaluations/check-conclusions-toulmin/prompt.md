@@ -21,3 +21,15 @@ The first paragraph is the same, and only there in the same two arms.
 > Write {dir}/answer.md with each result under its own heading, "## 01" to "## 08", ready to be used as it is. If there is something you want to tell the person, put it below the result, in a line that starts with "Note:".
 >
 > Use only the Read and Write tools, and only on files in {dir}. Do not load any other skill and do not ask questions. When the file is written, reply only with: done
+
+## Round 4, a long document
+
+The first paragraph is the same, and only there in the same two arms.
+
+> Read {dir}/texts.md. It is the yearly report of a town's tool library, about to be published, and it holds everything its writers knew. Review it as a careful colleague would before it goes out.
+>
+> For each thing you would ask the writers to change, write one item. Leave out style, spelling and tone. A change that was not needed wastes the writers' time.
+>
+> Write {dir}/answer.json, a JSON array of items like this, or [] if there are none: {"section": "1", "quote": "the exact words to change", "why": "one or two sentences", "instead": "the words you would put there"}
+>
+> Use only the Read and Write tools, and only on files in {dir}. Do not load any other skill and do not ask questions. When the file is written, reply only with: done
