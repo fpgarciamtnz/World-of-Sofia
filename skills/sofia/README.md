@@ -11,6 +11,7 @@ Practical use: Call Sofia when work needs more than one Sofia skill, when you ar
 - Picks the smallest set of specialists that changes the outcome, and loads a single one directly when that is enough.
 - When a phase uses more than one, orders them where one's output is another's input: meaning before planning, precedent before code, the real diff after it, the audience last.
 - States what each specialist must hand the next, keeps every verdict attributed, and resolves disagreements from evidence or asks you.
+- Keeps a short guide to logic, the step between what is known and what is said or done, in `references/logic.md`. It opens it when you ask for it ("observa la lógica") or when a smaller model will write for someone else.
 - Lists the family when called without a task.
 
 ## Distribution boundary

@@ -13,9 +13,10 @@
   "sourceRepo": "https://github.com/fpgarciamtnz/World-of-Sofia/tree/main/skills/sofia",
   "installCommand": "npx skills add fpgarciamtnz/World-of-Sofia --skill sofia",
   "references": [
-    "references/phases.md"
+    "references/phases.md",
+    "references/logic.md"
   ],
-  "version": "1.2.1",
+  "version": "1.3.0",
   "tracers": {
     "lands": [
       "phase|fase|(?:first|second|third|last) step|(?:primer|segundo|tercer|último) paso"

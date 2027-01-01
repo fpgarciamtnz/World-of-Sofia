@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted by the rule fixed before the test, 2026-12-29. The user can still decide otherwise; the last section says how.
+Accepted by the rule fixed before the test, 2026-12-29. Confirmed by the user on 2027-01-01, who also placed the guide inside Sofia: see [ADR 0018](0018-logic-guide-in-sofia.md), which replaces "no other skill takes it in".
 
 ## Context
 

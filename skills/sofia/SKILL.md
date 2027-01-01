@@ -1,6 +1,6 @@
 ---
 name: sofia
-description: "Coordinate the Sofia skills by phase: tell whether the work must first work, then become efficient, then look right, choose and order the skills that phase needs, look for its gaps, and hand back one result. Use when the user calls Sofia, asks which Sofia skill fits, or a task spans several concerns and their order matters."
+description: "Coordinate the Sofia skills by phase: tell whether the work must first work, then become efficient, then look right, choose and order the skills that phase needs, look for its gaps, and hand back one result. Use when the user calls Sofia, asks which Sofia skill fits, or says 'observa la lógica', or when a task spans several concerns and their order matters."
 ---
 
 # Sofia
@@ -49,6 +49,15 @@ When a phase uses more than one specialist, order matters where one's output is 
 - Cost before structure: Kondo runs before adding structure that may not earn its place, and on any rebuild, to decide what must survive.
 - Audience last: Ciceron reviews what the audience will actually see, so it runs on the finished message or the rendered screen.
 - Ortega runs where the work leaves this conversation: a prompt, a handoff, a document, or a skill that someone will read without its context.
+
+## Logic
+
+Sofia keeps one guide of her own, [references/logic.md](references/logic.md), about the step between what is known and what is said or done. Its question is: if what I know is true, could what I say be false? It is a guide and not a specialist, because a large model already asks itself this. Read it in two cases:
+
+- The user asks for it, as in "observa la lógica".
+- A smaller model will write screens, notices, or reports. Give it the text of the guide with the task, since that is where it was seen to help.
+
+Logic takes the facts as given. Whether they are true, and where they come from, stays with Descartes.
 
 ## Handoffs
 
